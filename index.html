@@ -128,9 +128,13 @@ var CARDS=[
 {id:'asset',name:'자산관리',desc:'월별 예산과 자산 흐름',zone:'frequent'},
 {id:'brief',name:'포트폴리오 브리핑',desc:'화~토 아침 일간 브리핑',zone:'periodic'},
 {id:'card',name:'카드 소비 분석',desc:'카드 거래와 소비 분류',zone:'periodic'},
+{id:'salary',name:'급여',desc:'급여 시뮬레이션과 명세 관리',zone:'periodic'},
+{id:'equity',name:'종목 분석',desc:'기업분석과 적정주가',zone:'periodic'},
 {id:'market',name:'마켓브리핑',desc:'급등락·경제지표·실적 보고서',zone:'periodic'},
 {id:'library',name:'서재와 극장',desc:'읽은 책과 본 영화 기록',zone:'archive'},
-{id:'travel',name:'타이중 여행',desc:'일정·경비·장소 모음',zone:'archive'},
+{id:'travel',name:'여행 허브',desc:'여행 기록과 대시보드 모음',zone:'archive'},
+{id:'insurance',name:'보험',desc:'우리 가족 보험 현황',zone:'archive'},
+{id:'archive',name:'지식 아카이브',desc:'링크 핵심을 카드로 보관',zone:'archive'},
 {id:'clothes',name:'옷장 사이즈 & 핏',desc:'실측 기준으로 사이즈 판정',zone:'archive'},
 {id:'coupon',name:'쿠폰함',desc:'기프티콘·상품권 보관',zone:'archive'}
 ];
@@ -149,6 +153,10 @@ library:'<path d="M5 5h6a2 2 0 012 2v12a2 2 0 00-2-2H5zM19 5h-6a2 2 0 00-2 2v12a
 travel:'<path d="M3 13l18-7-6 14-3-6z"/>',
 clothes:'<path d="M8 4L3 7l2 4 3-1v9h8v-9l3 1 2-4-5-3a4 4 0 01-8 0z"/>',
 coupon:'<path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 7v10"/>',
+salary:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h5M3 10h18"/>',
+insurance:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+equity:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4M8 12v-2M11 12V8M14 12v-1"/>',
+archive:'<path d="M4 7h16v3H4zM5 10v9h14v-9M10 14h4"/>',
 search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',
 moon:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>'
 };
@@ -195,5 +203,5 @@ document.addEventListener('keydown',function(e){
   var its=$$('.sp-it',res);if(!its.length)return;var i=its.findIndex(function(x){return x.classList.contains('on')});
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(its[i])its[i].classList.remove('on');i=(i+(e.key==='ArrowDown'?1:-1)+its.length)%its.length;its[i].classList.add('on');its[i].scrollIntoView({block:'nearest'})}
   if(e.key==='Enter'&&its[i]){e.preventDefault();its[i].click()}});
-T.forEach(function(x){L[x.k]=PORTAL+'?app='+x.k});paint();
+T.forEach(function(x){L[x.k]=PORTAL+'?app='+x.k});var D={"salary": "https://salary-dashboard-11cb5.web.app/", "insurance": "https://limpkiller-collab.github.io/insurance-dashboard/", "equity": "https://limpkiller-collab.github.io/equity-lens-dashboard/", "archive": "https://limpkiller-collab.github.io/knowledge-archive/", "travel": "https://limpkiller-collab.github.io/travel/"};Object.keys(D).forEach(function(k){L[k]=D[k]});paint();
 </script>
