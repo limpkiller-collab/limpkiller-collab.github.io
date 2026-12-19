@@ -4,7 +4,7 @@
 
 - **접속 URL**: https://limpkiller-collab.github.io/
 
-## 주요 구성
+## 주요 구성 (총 16개)
 - **주요 대시보드**: 주식 포트폴리오 · 자산관리
 - **투자 · 시장**: 포트폴리오 브리핑 · 종목 분석 · 마켓브리핑
 - **가계 · 금융**: 카드 소비 분석 · 급여 · 보험
@@ -17,3 +17,4 @@ Safari에서 https://limpkiller-collab.github.io/ 접속 → 공유 버튼 → *
 ## 보안 구조 및 자동 갱신
 이 저장소는 정적 화면(런처)과 공개 비민감 요약(`feed.json`)만 제공합니다. 실제 개인 데이터와 인증은 서버(포털·개별 앱)에서만 처리되며, 이 저장소에는 개인정보나 인증 토큰이 저장되지 않습니다.
 - `feed.json`은 GitHub Actions(`Update DashHome Feed`)가 **매일 오전 09:20 KST**에 공개 출처(마켓브리핑 · 부동산 지표 API · 지식 아카이브)를 조회해 변경분이 있을 때만 자동 갱신합니다.
+- 모든 배포는 GitHub Actions 회귀 가드(`scripts/check_home.py`)를 통과해야만 GitHub Pages에 반영됩니다.
