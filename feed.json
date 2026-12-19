@@ -1,0 +1,233 @@
+{
+ "updated": "2026-12-20T02:09:06+09:00",
+ "counts": {
+  "invest": 11,
+  "realestate": 5,
+  "knowledge": 3
+ },
+ "latestByApp": {
+  "market": {
+   "date": "2026-12-19",
+   "tag": "급등락"
+  },
+  "realestate": {
+   "date": "2026-12-19",
+   "tag": "부동산"
+  },
+  "archive": {
+   "date": "2026-04-22",
+   "tag": "아카이브"
+  }
+ },
+ "items": [
+  {
+   "id": "mover:SMR:2026-12-19",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-19",
+   "title": "SMR +15.67% ($3.10) · 변동성",
+   "summary": "회사 뉴스 없이 15.67% 올랐어요. 거래량이 20일 평균의 2.06배로 늘었어요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_SMR_2026.12.19.html"
+  },
+  {
+   "id": "mover:IONQ:2026-12-19",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-19",
+   "title": "IONQ +11.10% ($36.72) · 업종 반등 (📎 후속)",
+   "summary": "양자주와 함께 이틀 연속 10% 넘게 올랐고 회사 단독 뉴스는 없어요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
+  },
+  {
+   "id": "re:volume:41117:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "수원 영통 거래량 상승 신호 (202610 601건)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "up",
+   "url": ""
+  },
+  {
+   "id": "re:price:C051:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "광교중흥S클래스 84㎡대 중위가 +12.1% (최근 3개월 대 직전 3개월)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "up",
+   "url": ""
+  },
+  {
+   "id": "mover:CRWV:2026-12-19",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-19",
+   "title": "CRWV +7.56% ($55.51) · 업종 반등 (📎 후속)",
+   "summary": "사흘 연속 올라 12월 3일 종가 $54.62를 넘었어요. 새 재료는 찾지 못했어요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_CRWV_2026.12.17.html"
+  },
+  {
+   "id": "mover:PLTR:2026-12-19",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-19",
+   "title": "PLTR +4.86% ($204.26) · 업종 반등 (📎 후속)",
+   "summary": "단독 뉴스 없이 올라 20거래일 최고 종가를 썼어요. 12월 7일 종가 $177.56은 지켰어요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
+  },
+  {
+   "id": "re:price:C091:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "목련3단지 59㎡대 중위가 +10.6% (최근 3개월 대 직전 3개월)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "up",
+   "url": ""
+  },
+  {
+   "id": "re:upRatio:11440:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "마포 상승 거래 비중 53% → 27%",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "down",
+   "url": ""
+  },
+  {
+   "id": "re:upRatio:11200:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "성동 상승 거래 비중 37% → 62%",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "up",
+   "url": ""
+  },
+  {
+   "id": "earn:MU:FY2027 Q1:2026-12-18",
+   "source": "market",
+   "tag": "실적",
+   "cat": "invest",
+   "date": "2026-12-18",
+   "title": "MU FY2027 Q1 실적 · 서프라이즈",
+   "summary": "매출 $63.6B로 예상을 2.3% 웃돌고 2분기 전망 $68.0B도 올렸지만 시간외 주가는 6% 내렸어요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/실적브리핑/실적브리핑_MU_FY2027Q1_2026.12.18.html"
+  },
+  {
+   "id": "macro:RETAIL:2026-12-16",
+   "source": "market",
+   "tag": "경제지표",
+   "cat": "invest",
+   "date": "2026-12-16",
+   "title": "소매판매 2026년 11월 · 부합",
+   "summary": "전체는 0.0%로 제자리였지만 컨트롤 그룹은 +0.7%로 예상(+0.4%)을 크게 웃돌았어요.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_RETAIL_2026.11_2026.12.16.html"
+  },
+  {
+   "id": "macro:PPI:2026-12-15",
+   "source": "market",
+   "tag": "경제지표",
+   "cat": "invest",
+   "date": "2026-12-15",
+   "title": "생산자물가지수(PPI) 2026년 11월 · 혼조",
+   "summary": "휘발유 급락에 전체는 -0.1%였지만 근원은 +0.4%로 예상의 두 배였어요.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_PPI_2026.11_2026.12.15.html"
+  },
+  {
+   "id": "weekly:2026년 50주차:2026-12-13",
+   "source": "market",
+   "tag": "위클리",
+   "cat": "invest",
+   "date": "2026-12-13",
+   "title": "위클리 2026년 50주차 · AI 데이터센터 자금 걱정에 지수가 밀렸어요.",
+   "summary": "S&P 500이 -3.16%, 나스닥이 -2.48% 내렸어요. 연준이 금리를 올리고 데이터센터 공사 중단 소식이 겹쳤어요.",
+   "tone": "down",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/위클리리뷰/위클리리뷰_2026_50주차_2026.12.13.html"
+  },
+  {
+   "id": "macro:CPI:2026-12-10",
+   "source": "market",
+   "tag": "경제지표",
+   "cat": "invest",
+   "date": "2026-12-10",
+   "title": "소비자물가지수(CPI) 2026년 11월 · 부합",
+   "summary": "전체 물가가 -0.1%로 다섯 달 만에 내려갔어요. 근원은 +0.2%로 예상을 밑돌았어요.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_CPI_2026.11_2026.12.10.html"
+  },
+  {
+   "id": "earn:NVDA:FY2027 Q3:2026-11-18",
+   "source": "market",
+   "tag": "실적",
+   "cat": "invest",
+   "date": "2026-11-18",
+   "title": "NVDA FY2027 Q3 실적 · 서프라이즈",
+   "summary": "매출 $115.8B(+103%)로 컨센 6.3% 상회, 내년 성장 전망도 70%에서 75%로 올렸어요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/실적브리핑/실적브리핑_NVDA_FY2027Q3_2026.11.18.html"
+  },
+  {
+   "id": "guru:PTJ:2026-11-01",
+   "source": "market",
+   "tag": "구루",
+   "cat": "invest",
+   "date": "2026-11-01",
+   "title": "폴 튜더 존스 · 2027년 주식 1년 내내 숏",
+   "summary": "AI 상장·증자·락업 해제로 새 주식이 쏟아진다며 2027년엔 1년 내내 숏 하겠대요. 원유는 롱이에요.",
+   "tone": "down",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/구루전망/구루전망_PTJ_2026.11.01.html"
+  },
+  {
+   "id": "arch:government-bond-yields:2026-04-22",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-04-22",
+   "title": "국채 금리 — 돈의 흐름이 바뀌는 신호를 읽는 법",
+   "summary": "국채 금리는 무위험 수익률 기준으로, 변동 시 주식·부동산·환율 등 모든 자산이 재평가되는 시장의 핵심 시그널",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/government-bond-yields.html"
+  },
+  {
+   "id": "arch:nvidia-ising-quantum-platform:2026-04-16",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-04-16",
+   "title": "NVIDIA Ising — 양자컴퓨팅의 CUDA가 되려는 엔비디아의 전략",
+   "summary": "엔비디아가 양자컴퓨터의 2대 난제(보정·오류수정)를 오픈소스로 풀어, CUDA 때처럼 플랫폼 종속을 만드는 장기 포석 — 2035년 $720억 시장 선점 전략",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/nvidia-ising-quantum-platform.html"
+  },
+  {
+   "id": "arch:renewable-energy-salvation:2026-04-15",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-04-15",
+   "title": "재생에너지가 인류를 구원할 수 있을까 — 기후 이탈과 에너지 전환의 딜레마",
+   "summary": "2047년 기후 이탈 시점과 화석연료 59% 의존도의 모순 — 태양광·풍력·배터리 3대 축으로 탄소 감축과 성장을 동시에 달성할 수 있는지 탐구한 KBS 기자의 연재 개막",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/renewable-energy-salvation.html"
+  }
+ ]
+}

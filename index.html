@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>대시보드 홈</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -23,8 +23,8 @@ input{font:inherit;color:inherit}
 .mono{font-family:var(--fam);font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 ::selection{background:var(--acc);color:var(--bg)}
-[data-theme=light]{--bg:#e6eaf2;--w1:#dbe6f6;--w2:#efe0e8;--ink:#14202a;--ink2:#44546a;--line:rgba(20,32,42,.11);--acc:#0a6d9e;--acc-fg:#ffffff;--glass:rgba(255,255,255,.64);--gl:rgba(255,255,255,.88);--hi:rgba(255,255,255,.92);--hair:rgba(20,32,42,.08);--s1:rgba(255,255,255,.82);--s2:rgba(255,255,255,.58);--s3:rgba(255,255,255,.86)}
-[data-theme=dark]{--bg:#0d1420;--w1:#13213a;--w2:#1f1a33;--ink:#edf2f8;--ink2:#a3b2c6;--line:rgba(255,255,255,.11);--acc:#7cc4f2;--acc-fg:#09131f;--glass:rgba(30,40,62,.54);--gl:rgba(255,255,255,.15);--hi:rgba(255,255,255,.20);--hair:rgba(0,0,0,.38);--s1:rgba(30,40,60,.88);--s2:rgba(255,255,255,.06);--s3:rgba(255,255,255,.11)}
+[data-theme=light]{--bg:#e6eaf2;--w1:#dbe6f6;--w2:#efe0e8;--ink:#14202a;--ink2:#44546a;--line:rgba(20,32,42,.11);--acc:#0a6d9e;--acc-fg:#ffffff;--glass:rgba(255,255,255,.64);--gl:rgba(255,255,255,.88);--hi:rgba(255,255,255,.92);--hair:rgba(20,32,42,.08);--s1:rgba(255,255,255,.82);--s2:rgba(255,255,255,.58);--s3:rgba(255,255,255,.86);--up:#047857;--up-bg:rgba(5,150,105,.12);--dn:#c81e1e;--dn-bg:rgba(220,38,38,.11);--in-bg:rgba(10,109,158,.11)}
+[data-theme=dark]{--bg:#0d1420;--w1:#13213a;--w2:#1f1a33;--ink:#edf2f8;--ink2:#a3b2c6;--line:rgba(255,255,255,.11);--acc:#7cc4f2;--acc-fg:#09131f;--glass:rgba(30,40,62,.54);--gl:rgba(255,255,255,.15);--hi:rgba(255,255,255,.20);--hair:rgba(0,0,0,.38);--s1:rgba(30,40,60,.88);--s2:rgba(255,255,255,.06);--s3:rgba(255,255,255,.11);--up:#5eead4;--up-bg:rgba(94,234,212,.14);--dn:#fca5a5;--dn-bg:rgba(248,113,113,.16);--in-bg:rgba(124,196,242,.15)}
 body{background:linear-gradient(165deg,var(--w1),var(--w2));background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(400px 400px at 10% 12%,rgba(90,150,255,.46),transparent 70%),radial-gradient(440px 440px at 90% 86%,rgba(255,140,170,.34),transparent 70%)}
 .shell{display:flex;max-width:1440px;margin:0 auto}
@@ -90,6 +90,44 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .tile .tn{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
 .tile .td{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none;opacity:.85}
+.tile .fnew{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--in-bg);color:var(--acc);white-space:nowrap}
+.feed{border-radius:24px;overflow:hidden}
+.feed[hidden]{display:none}
+.feed-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 12px 18px;min-height:54px}
+.feed-ht{display:flex;align-items:center;gap:8px;min-width:0;text-align:left;flex:1}
+.feed-ht b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.feed-ub{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--in-bg);color:var(--acc);white-space:nowrap}
+.feed-ub.done{background:var(--s2);color:var(--ink2);font-weight:500}
+.feed-act{display:flex;align-items:center;gap:6px;flex:none}
+.fbtn{min-height:34px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;color:var(--ink2);background:var(--s2);border:1px solid var(--line)}
+.fbtn:hover{color:var(--ink);background:var(--s3)}
+.fbtn[hidden]{display:none}
+.feed-tgl{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}
+.feed-tgl:hover{background:var(--s2);color:var(--ink)}
+.feed.col .feed-tgl .chev{transform:rotate(-90deg)}
+.feed-b{padding:0 12px 14px}
+.feed.col .feed-b{display:none}
+.ftabs{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 4px 10px}
+.ftabs::-webkit-scrollbar{display:none}
+.ftab{min-height:32px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--s2);border:1px solid var(--line);white-space:nowrap}
+.ftab.on{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
+.flist{display:flex;flex-direction:column;gap:6px}
+.fi{display:flex;align-items:center;gap:10px;min-height:56px;padding:9px 12px;border-radius:14px;background:var(--s2);border:1px solid var(--line);transition:background .15s,transform .15s;text-align:left;width:100%}
+.fi:hover{background:var(--s3)}
+.fi:active{transform:scale(.99)}
+.fi.read{opacity:.72}
+.fdot{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+.fi.read .fdot{opacity:0}
+.ftag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;flex:none;background:var(--in-bg);color:var(--acc)}
+.ftag.up{background:var(--up-bg);color:var(--up)}
+.ftag.down{background:var(--dn-bg);color:var(--dn)}
+.fbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ftitle{font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsum{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmeta{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);white-space:nowrap;flex:none}
+.fmore{width:100%;min-height:38px;margin-top:8px;border-radius:12px;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--s2);border:1px solid var(--line)}
+.fmore:hover{color:var(--ink);background:var(--s3)}
+.fmore[hidden]{display:none}
 .soon .ti{color:var(--ink2)}
 .soon .tn{color:var(--ink2)}
 @media(hover:hover){.hero:not(.soon):hover,.tile:not(.soon):hover{transform:translateY(-2px)}.tile:not(.soon):hover{background:var(--s3)}}
@@ -133,6 +171,17 @@ body{font-synthesis:none}
 <div class="main" id="main">
   <section id="z-pinned" aria-label="주요 대시보드">
     <div class="pinned" id="pinned"></div>
+  </section>
+  <section class="feed gl" id="feed" aria-label="최근 업데이트" hidden>
+    <div class="feed-h">
+      <button type="button" class="feed-ht" id="feed-ht"><b>최근 업데이트</b><span class="feed-ub mono" id="feed-ub"></span></button>
+      <div class="feed-act"><button type="button" class="fbtn" id="feed-readall">모두 읽음</button><button type="button" class="feed-tgl" id="feed-tgl" aria-label="피드 접기 또는 펼치기" aria-expanded="true"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    </div>
+    <div class="feed-b">
+      <div class="ftabs" id="ftabs" role="tablist" aria-label="피드 필터"></div>
+      <div class="flist" id="flist"></div>
+      <button type="button" class="fmore" id="fmore" hidden></button>
+    </div>
   </section>
   <section aria-label="주제별 대시보드">
     <div class="bar"><div class="chips" id="chips" role="tablist" aria-label="주제 필터"></div><button type="button" class="allbtn" id="allbtn">모두 접기</button></div>
@@ -178,10 +227,80 @@ function byGroup(g){return CARDS.filter(function(a){return a.group===g})}
 function toast(m){var t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2600)}
 
 var STORE_KEY='dashhome:collapsed';
+var READ_KEY='dashhome:read';
+var FEED_COL_KEY='dashhome:feedCol';
 var collapsed={};
 try{JSON.parse(localStorage.getItem(STORE_KEY)||'[]').forEach(function(id){collapsed[id]=1})}catch(e){}
 function saveCollapsed(){try{localStorage.setItem(STORE_KEY,JSON.stringify(Object.keys(collapsed).filter(function(k){return collapsed[k]})))}catch(e){}}
+var readMap={};
+try{JSON.parse(localStorage.getItem(READ_KEY)||'[]').forEach(function(id){readMap[id]=1})}catch(e){}
+function saveRead(){try{localStorage.setItem(READ_KEY,JSON.stringify(Object.keys(readMap).slice(-120)))}catch(e){}}
+var feedCol=false;
+try{feedCol=localStorage.getItem(FEED_COL_KEY)==='1'}catch(e){}
+function saveFeedCol(){try{localStorage.setItem(FEED_COL_KEY,feedCol?'1':'0')}catch(e){}}
+var feedData=null,feedCat='all',feedExpanded=false;
 var activeFilter='all';
+
+function fmtFeedDate(iso){
+  if(!iso)return '';
+  var now=new Date();
+  var t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var p=iso.split('-');if(p.length!==3)return iso;
+  var d=new Date(+p[0],+p[1]-1,+p[2]);
+  var diff=Math.round((t-d)/86400000);
+  if(diff===0)return '오늘';
+  if(diff===1)return '어제';
+  return (+p[1])+'.'+('0'+p[2]).slice(-2);
+}
+function isRecent(iso,days){
+  if(!iso)return false;
+  var p=iso.split('-');if(p.length!==3)return false;
+  var diff=(Date.now()-new Date(+p[0],+p[1]-1,+p[2]).getTime())/86400000;
+  return diff>=0&&diff<=days;
+}
+function escHtml(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+function paintFeed(){
+  var box=$('#feed');
+  if(!feedData||!feedData.items||!feedData.items.length){box.hidden=true;return}
+  box.hidden=false;
+  box.classList.toggle('col',feedCol);
+  var all=feedData.items;
+  var unread=all.filter(function(x){return !readMap[x.id]}).length;
+  var ub=$('#feed-ub');
+  ub.textContent=unread?('안 읽음 '+unread):'모두 확인됨';
+  ub.className='feed-ub mono'+(unread?'':' done');
+  $('#feed-readall').hidden=!unread;
+  $('#feed-tgl').setAttribute('aria-expanded',String(!feedCol));
+  var tabs=[['all','전체',all.length],['invest','시장·주식',(feedData.counts&&feedData.counts.invest)||0],['realestate','부동산',(feedData.counts&&feedData.counts.realestate)||0],['knowledge','지식',(feedData.counts&&feedData.counts.knowledge)||0]];
+  $('#ftabs').innerHTML=tabs.filter(function(t){return t[0]==='all'||t[2]>0}).map(function(t){
+    var on=feedCat===t[0];
+    return '<button type="button" class="ftab'+(on?' on':'')+'" data-fcat="'+t[0]+'" aria-pressed="'+on+'">'+t[1]+' <span class="mono">'+t[2]+'</span></button>';
+  }).join('');
+  var list=feedCat==='all'?all:all.filter(function(x){return x.cat===feedCat});
+  var limit=feedExpanded?list.length:4;
+  var shown=list.slice(0,limit);
+  $('#flist').innerHTML=shown.map(function(x){
+    var isR=!!readMap[x.id];
+    var tagCls='ftag'+(x.tone==='up'?' up':x.tone==='down'?' down':'');
+    var inner='<span class="fdot" aria-hidden="true"></span>'
+      +'<span class="'+tagCls+'">'+escHtml(x.tag)+'</span>'
+      +'<span class="fbody"><span class="ftitle">'+escHtml(x.title)+'</span>'+(x.summary?'<span class="fsum">'+escHtml(x.summary)+'</span>':'')+'</span>'
+      +'<span class="fmeta mono">'+fmtFeedDate(x.date)+(x.url?' ›':'')+'</span>';
+    if(x.url)return '<a class="fi'+(isR?' read':'')+'" data-fid="'+escHtml(x.id)+'" href="'+escHtml(x.url)+'" target="_top">'+inner+'</a>';
+    return '<button type="button" class="fi'+(isR?' read':'')+'" data-fid="'+escHtml(x.id)+'" data-fmsg="'+escHtml(x.title+(x.summary?' — '+x.summary:''))+'">'+inner+'</button>';
+  }).join('');
+  var fm=$('#fmore');
+  if(list.length>4){fm.hidden=false;fm.textContent=feedExpanded?'간략히 보기':'더보기 (+'+(list.length-4)+'건)'}else{fm.hidden=true}
+}
+function loadFeed(){
+  fetch('feed.json',{"cache":"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;
+    feedData=d;
+    paintFeed();
+    paintGroups();
+  }).catch(function(){});
+}
 
 function heroCard(a){
   var st=L[a.id]?'<span class="st live"><i></i>연결됨</span>':'<span class="st manual">준비 중</span>';
@@ -190,7 +309,9 @@ function heroCard(a){
     +'<div><h2>'+a.name+'</h2><p>'+a.desc+'</p></div></a>';
 }
 function tileCard(a){
-  var r=L[a.id]?'<span class="dot" aria-label="연결됨"></span>':'<span class="st manual">준비 중</span>';
+  var latest=feedData&&feedData.latestByApp&&feedData.latestByApp[a.id];
+  var fresh=(latest&&isRecent(latest.date,7))?'<span class="fnew mono">'+fmtFeedDate(latest.date)+'</span>':'';
+  var r=L[a.id]?(fresh+'<span class="dot" aria-label="연결됨"></span>'):(fresh+'<span class="st manual">준비 중</span>');
   return '<a class="tile'+cls(a)+'" data-app="'+a.id+'"'+href(a)+'>'
     +'<span class="ti">'+icon(a.id)+'</span>'
     +'<span class="tx"><span class="tn">'+a.name+'</span><span class="td">'+a.desc+'</span></span>'
@@ -249,6 +370,13 @@ function reset(){hq.value='';hq.blur();show('')}
 
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-theme-toggle]')){var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';return}
+  if(e.target.closest('#feed-tgl')||e.target.closest('#feed-ht')){feedCol=!feedCol;saveFeedCol();paintFeed();return}
+  if(e.target.closest('#feed-readall')){if(feedData&&feedData.items){feedData.items.forEach(function(x){readMap[x.id]=1});saveRead();paintFeed()}return}
+  var fc=e.target.closest('[data-fcat]');
+  if(fc){feedCat=fc.dataset.fcat;feedExpanded=false;paintFeed();return}
+  if(e.target.closest('#fmore')){feedExpanded=!feedExpanded;paintFeed();return}
+  var fi=e.target.closest('[data-fid]');
+  if(fi){readMap[fi.dataset.fid]=1;saveRead();paintFeed();if(fi.dataset.fmsg){toast(fi.dataset.fmsg)}return}
   var fb=e.target.closest('[data-filter]');
   if(fb){activeFilter=fb.dataset.filter;if(activeFilter!=='all')delete collapsed[activeFilter];paintNav();paintChips();paintGroups();return}
   var tg=e.target.closest('[data-toggle-grp]');
@@ -275,6 +403,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&its[i]){e.preventDefault();its[i].click()}
 });
 paint();
+loadFeed();
 
 </script>
 </body></html>
