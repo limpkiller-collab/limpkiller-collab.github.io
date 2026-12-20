@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:19:05+09:00",
+ "updated": "2026-12-20T02:09:06+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
@@ -7,11 +7,11 @@
  },
  "latestByApp": {
   "market": {
-   "date": "2026-12-20",
-   "tag": "위클리"
+   "date": "2026-12-19",
+   "tag": "급등락"
   },
   "realestate": {
-   "date": "2026-12-20",
+   "date": "2026-12-19",
    "tag": "부동산"
   },
   "archive": {
@@ -20,72 +20,6 @@
   }
  },
  "items": [
-  {
-   "id": "weekly:2026년 51주차:2026-12-20",
-   "source": "market",
-   "tag": "위클리",
-   "cat": "invest",
-   "date": "2026-12-20",
-   "title": "위클리 2026년 51주차 · AI 반도체 반등에 지수가 낙폭을 되찾았어요.",
-   "summary": "S&P 500이 +3.33%, 나스닥이 +5.51% 올랐어요. 월·화 물가 걱정에 밀렸다가 엔비디아가 이끈 반도체 반등으로 목요일 하루에만 +3.19% 올랐어요.",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/위클리리뷰/위클리리뷰_2026_51주차_2026.12.20.html"
-  },
-  {
-   "id": "re:volume:41117:202610",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-20",
-   "title": "수원 영통 거래량 상승 신호 (202610 601건)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
-   "tone": "up",
-   "url": ""
-  },
-  {
-   "id": "re:price:C051:202610",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-20",
-   "title": "광교중흥S클래스 84㎡대 중위가 +12.1% (최근 3개월 대 직전 3개월)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
-   "tone": "up",
-   "url": ""
-  },
-  {
-   "id": "re:price:C091:202610",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-20",
-   "title": "목련3단지 59㎡대 중위가 +10.6% (최근 3개월 대 직전 3개월)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
-   "tone": "up",
-   "url": ""
-  },
-  {
-   "id": "re:upRatio:11440:202610",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-20",
-   "title": "마포 상승 거래 비중 53% → 27%",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
-   "tone": "down",
-   "url": ""
-  },
-  {
-   "id": "re:upRatio:11200:202610",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-20",
-   "title": "성동 상승 거래 비중 37% → 62%",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
-   "tone": "up",
-   "url": ""
-  },
   {
    "id": "mover:SMR:2026-12-19",
    "source": "market",
@@ -107,6 +41,28 @@
    "summary": "양자주와 함께 이틀 연속 10% 넘게 올랐고 회사 단독 뉴스는 없어요.",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
+  },
+  {
+   "id": "re:volume:41117:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "수원 영통 거래량 상승 신호 (202610 601건)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "up",
+   "url": ""
+  },
+  {
+   "id": "re:price:C051:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "광교중흥S클래스 84㎡대 중위가 +12.1% (최근 3개월 대 직전 3개월)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "up",
+   "url": ""
   },
   {
    "id": "mover:CRWV:2026-12-19",
@@ -131,13 +87,46 @@
    "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
   },
   {
+   "id": "re:price:C091:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "목련3단지 59㎡대 중위가 +10.6% (최근 3개월 대 직전 3개월)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "up",
+   "url": ""
+  },
+  {
+   "id": "re:upRatio:11440:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "마포 상승 거래 비중 53% → 27%",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "down",
+   "url": ""
+  },
+  {
+   "id": "re:upRatio:11200:202610",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-19",
+   "title": "성동 상승 거래 비중 37% → 62%",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "tone": "up",
+   "url": ""
+  },
+  {
    "id": "earn:MU:FY2027 Q1:2026-12-18",
    "source": "market",
    "tag": "실적",
    "cat": "invest",
    "date": "2026-12-18",
    "title": "MU FY2027 Q1 실적 · 서프라이즈",
-   "summary": "매출 $63.6B로 예상을 웃돌고 2027년 HBM은 완판. 중국은 한 자릿수 %로 줄었고 시간외 주가는 6% 내렸어요.",
+   "summary": "매출 $63.6B로 예상을 2.3% 웃돌고 2분기 전망 $68.0B도 올렸지만 시간외 주가는 6% 내렸어요.",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/실적브리핑/실적브리핑_MU_FY2027Q1_2026.12.18.html"
   },
@@ -162,6 +151,17 @@
    "summary": "휘발유 급락에 전체는 -0.1%였지만 근원은 +0.4%로 예상의 두 배였어요.",
    "tone": "info",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_PPI_2026.11_2026.12.15.html"
+  },
+  {
+   "id": "weekly:2026년 50주차:2026-12-13",
+   "source": "market",
+   "tag": "위클리",
+   "cat": "invest",
+   "date": "2026-12-13",
+   "title": "위클리 2026년 50주차 · AI 데이터센터 자금 걱정에 지수가 밀렸어요.",
+   "summary": "S&P 500이 -3.16%, 나스닥이 -2.48% 내렸어요. 연준이 금리를 올리고 데이터센터 공사 중단 소식이 겹쳤어요.",
+   "tone": "down",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/위클리리뷰/위클리리뷰_2026_50주차_2026.12.13.html"
   },
   {
    "id": "macro:CPI:2026-12-10",

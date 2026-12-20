@@ -31,6 +31,7 @@ required_markers = [
     ("connect-src 'self'", "CSP connect-src 'self' 누락"),
     ('href="favicon-32.png"', 'favicon-32.png 링크 누락'),
     ('href="icon-180.png"', 'apple-touch-icon 링크 누락'),
+    ('dashhome-auth.limpkiller.workers.dev/go/', 'auth-worker(/go/) 보안 SSO 진입 링크 누락'),
 ]
 for marker, msg in required_markers:
     check(marker in html, msg)
