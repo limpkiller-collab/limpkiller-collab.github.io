@@ -7,10 +7,10 @@
     "card",
     "coupon",
     "clothes",
-    "health"
+    "health",
+    "salary"
   ],
   "direct": {
-    "salary": "https://salary-dashboard-11cb5.web.app/",
     "insurance": "https://limpkiller-collab.github.io/insurance-dashboard/",
     "equity": "https://limpkiller-collab.github.io/equity-lens-dashboard/",
     "market": "https://limpkiller-collab.github.io/earnings-briefing/",
