@@ -54,12 +54,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .sp-e{padding:28px 12px;text-align:center;color:var(--ink2)}
 .main{margin-top:18px;display:flex;flex-direction:column;gap:18px}
 .sec-h{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px;font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:.01em}
-.pinned{display:grid;grid-template-columns:1fr;gap:12px}
-.hero{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:26px;min-height:148px;transition:transform .16s,border-color .16s}
-.hero .r{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.hero .ci{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--acc)}
-.hero h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
-.hero p{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.pinned{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px;border-radius:22px;min-height:118px;transition:transform .16s,border-color .16s}
+.hero .r{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.hero .ci{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--acc)}
+.hero h2{font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.hero p{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.35}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--ink2);white-space:nowrap}
 .st.live i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .st.manual{padding:2px 8px;border:1px dashed var(--line);border-radius:99px;font-size:12px}
@@ -136,7 +136,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 #toast{position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;max-width:min(92vw,420px);padding:12px 18px;border-radius:99px;background:#16201f;color:#f2f7f6;font-size:13.5px;text-align:center;transition:.25s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-@media(min-width:640px){.pinned{grid-template-columns:repeat(2,1fr);gap:14px}.grp-sub{display:inline}.allbtn{display:inline-flex;align-items:center}}
+@media(min-width:640px){.pinned{grid-template-columns:repeat(2,1fr);gap:14px}.hero{gap:14px;padding:18px 20px;border-radius:26px;min-height:148px}.hero .r{gap:8px}.hero .ci{width:42px;height:42px;border-radius:14px}.hero h2{font-size:20px}.hero p{font-size:13.5px;margin-top:3px}.grp-sub{display:inline}.allbtn{display:inline-flex;align-items:center}}
 @media(min-width:720px){.home{padding:24px 28px 56px}.tiles{grid-template-columns:repeat(2,1fr);gap:10px}}
 @media(min-width:1000px){
 .rail{display:flex;flex-direction:column;gap:4px;width:236px;flex:none;position:sticky;top:0;height:100dvh;padding:28px 16px}
@@ -193,7 +193,7 @@ body{font-synthesis:none}
 <script>
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var GROUPS=[{"id": "invest", "name": "투자 · 시장", "sub": "시황 · 브리핑 · 리서치"}, {"id": "finance", "name": "가계 · 금융", "sub": "소비 · 소득 · 보장"}, {"id": "life", "name": "라이프 · 건강", "sub": "여행 · 일상 관리"}, {"id": "knowledge", "name": "서재 · 지식", "sub": "아카이브 · 기록"}];
-var CARDS=[{"id": "port", "name": "주식 포트폴리오", "desc": "보유 종목 손익과 시세", "group": "pinned"}, {"id": "asset", "name": "자산관리", "desc": "월별 예산과 자산 흐름", "group": "pinned"}, {"id": "brief", "name": "포트폴리오 브리핑", "desc": "화~토 아침 일간 브리핑", "group": "invest"}, {"id": "equity", "name": "종목 분석", "desc": "기업분석과 적정주가", "group": "invest"}, {"id": "market", "name": "마켓브리핑", "desc": "급등락·경제지표·실적 보고서", "group": "invest"}, {"id": "realestate", "name": "부동산 시세", "desc": "서울·수도권 실거래와 지역 신호", "group": "invest"}, {"id": "card", "name": "카드 소비 분석", "desc": "카드 거래와 소비 분류", "group": "finance"}, {"id": "salary", "name": "급여", "desc": "급여 시뮬레이션과 명세 관리", "group": "finance"}, {"id": "insurance", "name": "보험", "desc": "우리 가족 보험 현황", "group": "finance"}, {"id": "travel", "name": "여행 허브", "desc": "여행 기록과 대시보드 모음", "group": "life"}, {"id": "coupon", "name": "쿠폰함", "desc": "기프티콘·상품권 보관", "group": "life"}, {"id": "clothes", "name": "옷장 사이즈 & 핏", "desc": "실측 기준으로 사이즈 판정", "group": "life"}, {"id": "health", "name": "건강검진 결과", "desc": "연도별 검진 수치와 관찰대상 추적", "group": "life"}, {"id": "archive", "name": "지식 아카이브", "desc": "링크 핵심을 카드로 보관", "group": "knowledge"}, {"id": "library", "name": "서재와 극장", "desc": "읽은 책과 본 영화 기록", "group": "knowledge"}, {"id": "podcast", "name": "팟캐스트 기록", "desc": "출근길 팟캐스트 에피소드 기록", "group": "knowledge"}, {"id": "recommend", "name": "도서/영화 추천 목록", "desc": "sam 책과 넷플릭스 영화 추천", "group": "knowledge"}];
+var CARDS=[{"id": "port", "name": "주식 포트폴리오", "desc": "보유 종목 손익과 시세", "group": "pinned"}, {"id": "asset", "name": "자산관리", "desc": "월별 예산과 자산 흐름", "group": "pinned"}, {"id": "brief", "name": "포트폴리오 브리핑", "desc": "화~토 아침 일간 브리핑", "group": "invest"}, {"id": "market", "name": "마켓브리핑", "desc": "급등락·경제지표·실적 보고서", "group": "invest"}, {"id": "equity", "name": "종목 분석", "desc": "기업분석과 적정주가", "group": "invest"}, {"id": "realestate", "name": "부동산 시세", "desc": "서울·수도권 실거래와 지역 신호", "group": "invest"}, {"id": "card", "name": "카드 소비 분석", "desc": "카드 거래와 소비 분류", "group": "finance"}, {"id": "salary", "name": "급여", "desc": "급여 시뮬레이션과 명세 관리", "group": "finance"}, {"id": "insurance", "name": "보험", "desc": "우리 가족 보험 현황", "group": "finance"}, {"id": "travel", "name": "여행 허브", "desc": "여행 기록과 대시보드 모음", "group": "life"}, {"id": "coupon", "name": "쿠폰함", "desc": "기프티콘·상품권 보관", "group": "life"}, {"id": "clothes", "name": "옷장 사이즈 & 핏", "desc": "실측 기준으로 사이즈 판정", "group": "life"}, {"id": "health", "name": "건강검진 결과", "desc": "연도별 검진 수치와 관찰대상 추적", "group": "life"}, {"id": "archive", "name": "지식 아카이브", "desc": "링크 핵심을 카드로 보관", "group": "knowledge"}, {"id": "library", "name": "서재와 극장", "desc": "읽은 책과 본 영화 기록", "group": "knowledge"}, {"id": "podcast", "name": "팟캐스트 기록", "desc": "출근길 팟캐스트 에피소드 기록", "group": "knowledge"}, {"id": "recommend", "name": "도서/영화 추천 목록", "desc": "sam 책과 넷플릭스 영화 추천", "group": "knowledge"}];
 var AUTH_GO="https://dashhome-auth.limpkiller.workers.dev/go/";
 var PORTAL_APPS=["port", "asset", "brief", "card", "coupon", "clothes", "health", "salary"];
 var DIRECT={"insurance": "https://limpkiller-collab.github.io/insurance-dashboard/", "equity": "https://limpkiller-collab.github.io/equity-lens-dashboard/", "market": "https://limpkiller-collab.github.io/earnings-briefing/", "archive": "https://limpkiller-collab.github.io/knowledge-archive/", "library": "https://limpkiller-collab.github.io/library-theater/", "podcast": "https://limpkiller-collab.github.io/podcast-record/", "recommend": "https://limpkiller-collab.github.io/recommendations/", "travel": "https://limpkiller-collab.github.io/travel/", "realestate": "https://limpkiller-collab.github.io/realestate-web/"};
@@ -329,9 +329,8 @@ function paintNav(){
   $('#nav').innerHTML=html;
 }
 function paintChips(){
-  var totalCat=CARDS.filter(function(a){return a.group!=='pinned'}).length;
-  var html='<button type="button" class="chip'+(activeFilter==='all'?' on':'')+'" data-filter="all" aria-pressed="'+(activeFilter==='all')+'">전체<em>'+totalCat+'</em></button>'
-    +GROUPS.map(function(g){var on=activeFilter===g.id;return '<button type="button" class="chip'+(on?' on':'')+'" data-filter="'+g.id+'" aria-pressed="'+on+'">'+g.name+'<em>'+byGroup(g.id).length+'</em></button>'}).join('');
+  var html='<button type="button" class="chip'+(activeFilter==='all'?' on':'')+'" data-filter="all" aria-pressed="'+(activeFilter==='all')+'">전체</button>'
+    +GROUPS.map(function(g){var on=activeFilter===g.id;return '<button type="button" class="chip'+(on?' on':'')+'" data-filter="'+g.id+'" aria-pressed="'+on+'">'+g.name+'</button>'}).join('');
   $('#chips').innerHTML=html;
   var allCol=GROUPS.every(function(g){return !!collapsed[g.id]});
   var ab=$('#allbtn');

@@ -11,7 +11,7 @@ RE_API = 'https://script.google.com/macros/s/AKfycbzIZg3r3531wxSjnIDr4WhQpyYyjP0
 
 
 def local_projects_root():
-    # .../02-projects/[2026-12]통합대시보드포털/output/운영소스/home/update_feed.py
+    # .../02-projects/[2026-12]대시보드 홈/output/운영소스/home/update_feed.py
     if len(H.parents) >= 4 and H.parents[3].name == '02-projects':
         return H.parents[3]
     return None
