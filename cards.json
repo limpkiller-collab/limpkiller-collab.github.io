@@ -18,7 +18,8 @@
     "library": "https://limpkiller-collab.github.io/library-theater/",
     "podcast": "https://limpkiller-collab.github.io/podcast-record/",
     "recommend": "https://limpkiller-collab.github.io/recommendations/",
-    "travel": "https://limpkiller-collab.github.io/travel/"
+    "travel": "https://limpkiller-collab.github.io/travel/",
+    "realestate": "https://limpkiller-collab.github.io/realestate-web/"
   },
   "groups": [
     { "id": "invest", "name": "투자 · 시장", "sub": "시황 · 브리핑 · 리서치" },
@@ -32,6 +33,7 @@
     { "id": "brief", "name": "포트폴리오 브리핑", "desc": "화~토 아침 일간 브리핑", "group": "invest" },
     { "id": "equity", "name": "종목 분석", "desc": "기업분석과 적정주가", "group": "invest" },
     { "id": "market", "name": "마켓브리핑", "desc": "급등락·경제지표·실적 보고서", "group": "invest" },
+    { "id": "realestate", "name": "부동산 시세", "desc": "서울·수도권 실거래와 지역 신호", "group": "invest" },
     { "id": "card", "name": "카드 소비 분석", "desc": "카드 거래와 소비 분류", "group": "finance" },
     { "id": "salary", "name": "급여", "desc": "급여 시뮬레이션과 명세 관리", "group": "finance" },
     { "id": "insurance", "name": "보험", "desc": "우리 가족 보험 현황", "group": "finance" },

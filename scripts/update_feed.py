@@ -6,6 +6,7 @@ import argparse, datetime, json, pathlib, re, subprocess, urllib.request
 H = pathlib.Path(__file__).parent
 MARKET_BASE = 'https://limpkiller-collab.github.io/earnings-briefing/'
 ARCHIVE_BASE = 'https://limpkiller-collab.github.io/knowledge-archive/'
+REALESTATE_URL = 'https://limpkiller-collab.github.io/realestate-web/'
 RE_API = 'https://script.google.com/macros/s/AKfycbzIZg3r3531wxSjnIDr4WhQpyYyjP0KMV_09DonXWykKP92HEE4cFnss0fZniivEVp38g/exec?v=summary'
 
 
@@ -236,7 +237,7 @@ def load_realestate_items(re_json_path: str, out_path: pathlib.Path):
             'title': text,
             'summary': sub_meta,
             'tone': tone,
-            'url': '',
+            'url': REALESTATE_URL,
         })
     return items
 
