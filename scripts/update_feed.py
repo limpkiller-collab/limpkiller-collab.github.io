@@ -89,13 +89,31 @@ def load_market_html(remote: bool) -> str:
 
 def load_archive_html(remote: bool) -> str:
     root = local_projects_root()
-    local_p = (root / '[2026-04]지식 Archive' / 'output' / 'index.html') if root else None
+    local_p = (root / '[2026-04]지식 Archive' / 'output' / '운영소스' / 'knowledge-archive' / 'index.html') if root else None
     if not remote and local_p and local_p.exists():
         return local_p.read_text(encoding='utf-8')
     try:
         return fetch_text(ARCHIVE_BASE + 'index.html')
     except Exception:
         return ''
+
+
+def load_archive_scraps(remote: bool):
+    root = local_projects_root()
+    local_p = (root / '[2026-04]지식 Archive' / 'output' / '운영소스' / 'knowledge-archive' / 'scraps.json') if root else None
+    raw = ''
+    if not remote and local_p and local_p.exists():
+        raw = local_p.read_text(encoding='utf-8')
+    else:
+        try:
+            raw = fetch_text(ARCHIVE_BASE + 'scraps.json')
+        except Exception:
+            return []
+    try:
+        data = json.loads(raw)
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
 
 
 def load_market_items(remote: bool, out_path: pathlib.Path):
@@ -243,15 +261,29 @@ def load_realestate_items(re_json_path: str, out_path: pathlib.Path):
 
 
 def load_archive_items(remote: bool, out_path: pathlib.Path):
+    scraps = load_archive_scraps(remote)
     txt = load_archive_html(remote)
-    if not txt:
+    legacy = extract_js_array(txt, 'KNOWLEDGE_DB') if txt else []
+    if not scraps and not legacy:
         return load_prev_items(out_path, 'knowledge')[:3]
-    rows = extract_js_array(txt, 'KNOWLEDGE_DB')
-    rows.sort(key=lambda r: norm_date(r.get('date')), reverse=True)
+
+    by_id = {}
+    for r in legacy:
+        rid = str(r.get('id') or '').strip()
+        if rid:
+            by_id[rid] = r
+    for r in scraps:
+        rid = str(r.get('id') or '').strip()
+        if rid:
+            by_id[rid] = r
+
+    rows = list(by_id.values())
+    rows.sort(key=lambda r: (norm_date(r.get('date')), str(r.get('id') or '')), reverse=True)
     items = []
     for r in rows[:3]:
         d = norm_date(r.get('date'))
-        if not d:
+        title = (r.get('title') or '').strip()
+        if not d or not title:
             continue
         tags = r.get('tags') or []
         summary = (r.get('summary') or r.get('source') or (' · '.join(tags[:3]) if tags else '')).strip()
@@ -261,7 +293,7 @@ def load_archive_items(remote: bool, out_path: pathlib.Path):
             'tag': '아카이브',
             'cat': 'knowledge',
             'date': d,
-            'title': (r.get('title') or '').strip(),
+            'title': title,
             'summary': summary,
             'tone': 'info',
             'url': ARCHIVE_BASE + r['file'] if r.get('file') else ARCHIVE_BASE,

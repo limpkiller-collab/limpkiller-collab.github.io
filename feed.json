@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T14:54:44+09:00",
+ "updated": "2026-12-22T01:12:14+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
@@ -10,13 +10,13 @@
    "date": "2026-12-21",
    "tag": "부동산"
   },
+  "archive": {
+   "date": "2026-12-21",
+   "tag": "아카이브"
+  },
   "market": {
    "date": "2026-12-20",
    "tag": "위클리"
-  },
-  "archive": {
-   "date": "2026-04-22",
-   "tag": "아카이브"
   }
  },
  "items": [
@@ -74,6 +74,39 @@
    "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
+  },
+  {
+   "id": "arch:scrap-20261221-grok-developer-prompt-tips:2026-12-21",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-21",
+   "title": "그록 개발자 로렌 탄이 추천하는 핵심 AI 프롬프트 팁",
+   "summary": "스페이스X에서 AI 비서 그록봇을 개발하는 로렌 탄이 효율적인 AI 결과 도출을 위해 사용하는 실전 프롬프트 노하우와 스킬 세트를 소개합니다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261221-grok-developer-prompt-tips.html"
+  },
+  {
+   "id": "arch:scrap-20261221-claude-code-iphone-home-screen:2026-12-21",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-21",
+   "title": "클로드 코드와 애플 컨피규레이터로 아이폰 홈화면 정리하기",
+   "summary": "맥에 아이폰을 연결하고 클로드 코드와 애플 컨피규레이터를 이용해 자연어 명령으로 홈화면 앱을 자동 정리할 수 있다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261221-claude-code-iphone-home-screen.html"
+  },
+  {
+   "id": "arch:scrap-20261221-claude-code-doctor-prompt-audit:2026-12-21",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-21",
+   "title": "클로드 코드(Claude Code) 필수 명령어 /doctor prompt-audit 활용 가이드",
+   "summary": "클로드 코드에서 오래된 프로젝트 지침과 스킬을 점검해 불필요한 토큰 낭비와 충돌 규칙을 최적화해 주는 프롬프트 감사 명령어 안내.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261221-claude-code-doctor-prompt-audit.html"
   },
   {
    "id": "weekly:2026년 51주차:2026-12-20",
@@ -195,39 +228,6 @@
    "summary": "AI 상장·증자·락업 해제로 새 주식이 쏟아진다며 2027년엔 1년 내내 숏 하겠대요. 원유는 롱이에요.",
    "tone": "down",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/구루전망/구루전망_PTJ_2026.11.01.html"
-  },
-  {
-   "id": "arch:government-bond-yields:2026-04-22",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-04-22",
-   "title": "국채 금리 — 돈의 흐름이 바뀌는 신호를 읽는 법",
-   "summary": "국채 금리는 무위험 수익률 기준으로, 변동 시 주식·부동산·환율 등 모든 자산이 재평가되는 시장의 핵심 시그널",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/government-bond-yields.html"
-  },
-  {
-   "id": "arch:nvidia-ising-quantum-platform:2026-04-16",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-04-16",
-   "title": "NVIDIA Ising — 양자컴퓨팅의 CUDA가 되려는 엔비디아의 전략",
-   "summary": "엔비디아가 양자컴퓨터의 2대 난제(보정·오류수정)를 오픈소스로 풀어, CUDA 때처럼 플랫폼 종속을 만드는 장기 포석 — 2035년 $720억 시장 선점 전략",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/nvidia-ising-quantum-platform.html"
-  },
-  {
-   "id": "arch:renewable-energy-salvation:2026-04-15",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-04-15",
-   "title": "재생에너지가 인류를 구원할 수 있을까 — 기후 이탈과 에너지 전환의 딜레마",
-   "summary": "2047년 기후 이탈 시점과 화석연료 59% 의존도의 모순 — 태양광·풍력·배터리 3대 축으로 탄소 감축과 성장을 동시에 달성할 수 있는지 탐구한 KBS 기자의 연재 개막",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/renewable-energy-salvation.html"
   }
  ]
 }
