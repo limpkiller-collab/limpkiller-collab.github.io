@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T01:12:14+09:00",
+ "updated": "2026-12-22T15:51:54+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
@@ -7,11 +7,11 @@
  },
  "latestByApp": {
   "realestate": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "tag": "부동산"
   },
   "archive": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "tag": "아카이브"
   },
   "market": {
@@ -25,9 +25,9 @@
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "title": "수원 영통 거래량 상승 신호 (202610 601건)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
@@ -36,9 +36,9 @@
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "title": "광교중흥S클래스 84㎡대 중위가 +12.1% (최근 3개월 대 직전 3개월)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
@@ -47,9 +47,9 @@
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "title": "목련3단지 59㎡대 중위가 +10.6% (최근 3개월 대 직전 3개월)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
@@ -58,9 +58,9 @@
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "title": "마포 상승 거래 비중 53% → 27%",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
    "tone": "down",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
@@ -69,11 +69,22 @@
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "title": "성동 상승 거래 비중 37% → 62%",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-16",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
+  },
+  {
+   "id": "arch:scrap-20261222-ai-group-chat-setup:2026-12-22",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-22",
+   "title": "Muse와 Antigravity CLI를 활용해 여러 AI가 회의하는 단톡방 만드는 법",
+   "summary": "Muse의 가상머신 환경과 Antigravity CLI를 활용해 Gemini, Claude, Muse 등이 협업 회의를 진행하는 AI 단톡방을 구축하는 방법입니다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261222-ai-group-chat-setup.html"
   },
   {
    "id": "arch:scrap-20261221-grok-developer-prompt-tips:2026-12-21",
@@ -96,17 +107,6 @@
    "summary": "맥에 아이폰을 연결하고 클로드 코드와 애플 컨피규레이터를 이용해 자연어 명령으로 홈화면 앱을 자동 정리할 수 있다.",
    "tone": "info",
    "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261221-claude-code-iphone-home-screen.html"
-  },
-  {
-   "id": "arch:scrap-20261221-claude-code-doctor-prompt-audit:2026-12-21",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-12-21",
-   "title": "클로드 코드(Claude Code) 필수 명령어 /doctor prompt-audit 활용 가이드",
-   "summary": "클로드 코드에서 오래된 프로젝트 지침과 스킬을 점검해 불필요한 토큰 낭비와 충돌 규칙을 최적화해 주는 프롬프트 감사 명령어 안내.",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261221-claude-code-doctor-prompt-audit.html"
   },
   {
    "id": "weekly:2026년 51주차:2026-12-20",
