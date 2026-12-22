@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T15:51:54+09:00",
+ "updated": "2026-12-22T23:11:25+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
@@ -76,6 +76,17 @@
    "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
   {
+   "id": "arch:scrap-20261222-swiss-grid-ui-design-rules:2026-12-22",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-22",
+   "title": "스위스 그리드로 AI UI 디자인 개선하는 4가지 규칙",
+   "summary": "AI가 생성한 디자인의 가운데 정렬 한계를 개선하기 위해 스위스 그리드 기반의 4가지 정렬 규칙과 AI 요청 프롬프트를 소개한다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261222-swiss-grid-ui-design-rules.html"
+  },
+  {
    "id": "arch:scrap-20261222-ai-group-chat-setup:2026-12-22",
    "source": "archive",
    "tag": "아카이브",
@@ -96,17 +107,6 @@
    "summary": "스페이스X에서 AI 비서 그록봇을 개발하는 로렌 탄이 효율적인 AI 결과 도출을 위해 사용하는 실전 프롬프트 노하우와 스킬 세트를 소개합니다.",
    "tone": "info",
    "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261221-grok-developer-prompt-tips.html"
-  },
-  {
-   "id": "arch:scrap-20261221-claude-code-iphone-home-screen:2026-12-21",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-12-21",
-   "title": "클로드 코드와 애플 컨피규레이터로 아이폰 홈화면 정리하기",
-   "summary": "맥에 아이폰을 연결하고 클로드 코드와 애플 컨피규레이터를 이용해 자연어 명령으로 홈화면 앱을 자동 정리할 수 있다.",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261221-claude-code-iphone-home-screen.html"
   },
   {
    "id": "weekly:2026년 51주차:2026-12-20",
