@@ -1,33 +1,55 @@
 {
- "updated": "2026-12-22T23:11:25+09:00",
+ "updated": "2026-12-23T15:16:28+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
   "knowledge": 3
  },
  "latestByApp": {
+  "market": {
+   "date": "2026-12-23",
+   "tag": "급등락"
+  },
   "realestate": {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "tag": "부동산"
   },
   "archive": {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "tag": "아카이브"
-  },
-  "market": {
-   "date": "2026-12-20",
-   "tag": "위클리"
   }
  },
  "items": [
+  {
+   "id": "mover:MARKET:2026-12-23",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-23",
+   "title": "MARKET 3종목 -3.3 ~ -5.2% (반도체ETF -4.68% · 나스닥100 ETF -1.30%) · 수출통제 법안 통과",
+   "summary": "미 하원의 AI 칩 수출통제 법안 통과에 엔비디아 신용등급 하향이 겹쳐 반도체가 내렸어요.",
+   "tone": "down",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.23.html"
+  },
+  {
+   "id": "mover:IONQ:2026-12-23",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-23",
+   "title": "IONQ -9.74% ($32.70) · 업종 약세 (📎 후속)",
+   "summary": "양자주와 함께 내려 이틀 오른 폭의 절반 넘게 되돌렸어요. 단독 뉴스는 없어요.",
+   "tone": "down",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
+  },
   {
    "id": "re:volume:41117:202610",
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "title": "수원 영통 거래량 상승 신호 (202610 601건)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
@@ -36,20 +58,42 @@
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "title": "광교중흥S클래스 84㎡대 중위가 +12.1% (최근 3개월 대 직전 3개월)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
+  },
+  {
+   "id": "mover:SMR:2026-12-23",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-23",
+   "title": "SMR -9.30% ($2.73) · 변동성 (📎 후속)",
+   "summary": "12월 18일 급등분을 모두 되돌렸어요. 12월 9일 종가 $3.07 아래예요.",
+   "tone": "down",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_SMR_2026.12.19.html"
+  },
+  {
+   "id": "mover:CRWV:2026-12-23",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-23",
+   "title": "CRWV -4.72% ($52.27) · 업종 약세 (📎 후속)",
+   "summary": "네오클라우드가 함께 내려 12월 3일 고점 $54.62를 넘지 못했어요.",
+   "tone": "down",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_CRWV_2026.12.17.html"
   },
   {
    "id": "re:price:C091:202610",
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "title": "목련3단지 59㎡대 중위가 +10.6% (최근 3개월 대 직전 3개월)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
@@ -58,9 +102,9 @@
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "title": "마포 상승 거래 비중 53% → 27%",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
    "tone": "down",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
@@ -69,44 +113,44 @@
    "source": "realestate",
    "tag": "부동산",
    "cat": "realestate",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "title": "성동 상승 거래 비중 37% → 62%",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-17",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
   {
-   "id": "arch:scrap-20261222-swiss-grid-ui-design-rules:2026-12-22",
+   "id": "arch:scrap-20261223-apple-liquid-glass-guide:2026-12-23",
    "source": "archive",
    "tag": "아카이브",
    "cat": "knowledge",
-   "date": "2026-12-22",
-   "title": "스위스 그리드로 AI UI 디자인 개선하는 4가지 규칙",
-   "summary": "AI가 생성한 디자인의 가운데 정렬 한계를 개선하기 위해 스위스 그리드 기반의 4가지 정렬 규칙과 AI 요청 프롬프트를 소개한다.",
+   "date": "2026-12-23",
+   "title": "애플 스타일 리퀴드 글래스 UI 구현 가이드",
+   "summary": "단순한 CSS 블러 효과를 넘어 WebGL 기반의 리퀴드 글래스 라이브러리를 통해 실제 유리처럼 배경이 굴절되는 효과를 웹페이지에 쉽게 적용하는 방법을 소개한다.",
    "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261222-swiss-grid-ui-design-rules.html"
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261223-apple-liquid-glass-guide.html"
   },
   {
-   "id": "arch:scrap-20261222-ai-group-chat-setup:2026-12-22",
+   "id": "arch:scrap-20261223-apple-design-skills-claude-code:2026-12-23",
    "source": "archive",
    "tag": "아카이브",
    "cat": "knowledge",
-   "date": "2026-12-22",
-   "title": "Muse와 Antigravity CLI를 활용해 여러 AI가 회의하는 단톡방 만드는 법",
-   "summary": "Muse의 가상머신 환경과 Antigravity CLI를 활용해 Gemini, Claude, Muse 등이 협업 회의를 진행하는 AI 단톡방을 구축하는 방법입니다.",
+   "date": "2026-12-23",
+   "title": "클로드 코드로 애플 스타일 UI/UX를 구현하는 디자인 스킬 3가지",
+   "summary": "애플 휴먼 인터페이스 가이드라인(HIG)과 유체 인터페이스 모션 규칙을 클로드 코드에 주입해 AI 생성 앱과 웹 디자인의 완성도를 높이는 방법을 소개한다.",
    "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261222-ai-group-chat-setup.html"
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261223-apple-design-skills-claude-code.html"
   },
   {
-   "id": "arch:scrap-20261221-grok-developer-prompt-tips:2026-12-21",
+   "id": "arch:scrap-20261223-app-button-interaction-patterns:2026-12-23",
    "source": "archive",
    "tag": "아카이브",
    "cat": "knowledge",
-   "date": "2026-12-21",
-   "title": "그록 개발자 로렌 탄이 추천하는 핵심 AI 프롬프트 팁",
-   "summary": "스페이스X에서 AI 비서 그록봇을 개발하는 로렌 탄이 효율적인 AI 결과 도출을 위해 사용하는 실전 프롬프트 노하우와 스킬 세트를 소개합니다.",
+   "date": "2026-12-23",
+   "title": "AI 티를 벗겨내는 완성도 높은 앱 버튼 인터랙션과 프롬프트",
+   "summary": "정적인 버튼 반응으로 인한 어색함을 없애고 완성도를 높이기 위해 즉각적인 피드백을 주는 10가지 인터랙션 패턴과 AI 코딩 툴용 프롬프트를 소개한다.",
    "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261221-grok-developer-prompt-tips.html"
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261223-app-button-interaction-patterns.html"
   },
   {
    "id": "weekly:2026년 51주차:2026-12-20",
@@ -118,50 +162,6 @@
    "summary": "S&P 500이 +3.33%, 나스닥이 +5.51% 올랐어요. 월·화 물가 걱정에 밀렸다가 엔비디아가 이끈 반도체 반등으로 목요일 하루에만 +3.19% 올랐어요.",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/위클리리뷰/위클리리뷰_2026_51주차_2026.12.20.html"
-  },
-  {
-   "id": "mover:SMR:2026-12-19",
-   "source": "market",
-   "tag": "급등락",
-   "cat": "invest",
-   "date": "2026-12-19",
-   "title": "SMR +15.67% ($3.10) · 변동성",
-   "summary": "회사 뉴스 없이 15.67% 올랐어요. 거래량이 20일 평균의 2.06배로 늘었어요.",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_SMR_2026.12.19.html"
-  },
-  {
-   "id": "mover:IONQ:2026-12-19",
-   "source": "market",
-   "tag": "급등락",
-   "cat": "invest",
-   "date": "2026-12-19",
-   "title": "IONQ +11.10% ($36.72) · 업종 반등 (📎 후속)",
-   "summary": "양자주와 함께 이틀 연속 10% 넘게 올랐고 회사 단독 뉴스는 없어요.",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
-  },
-  {
-   "id": "mover:CRWV:2026-12-19",
-   "source": "market",
-   "tag": "급등락",
-   "cat": "invest",
-   "date": "2026-12-19",
-   "title": "CRWV +7.56% ($55.51) · 업종 반등 (📎 후속)",
-   "summary": "사흘 연속 올라 12월 3일 종가 $54.62를 넘었어요. 새 재료는 찾지 못했어요.",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_CRWV_2026.12.17.html"
-  },
-  {
-   "id": "mover:PLTR:2026-12-19",
-   "source": "market",
-   "tag": "급등락",
-   "cat": "invest",
-   "date": "2026-12-19",
-   "title": "PLTR +4.86% ($204.26) · 업종 반등 (📎 후속)",
-   "summary": "단독 뉴스 없이 올라 20거래일 최고 종가를 썼어요. 12월 7일 종가 $177.56은 지켰어요.",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
   },
   {
    "id": "earn:MU:FY2027 Q1:2026-12-18",
