@@ -1,7 +1,7 @@
 # 대시보드 홈 공개 업데이트 피드(feed.json)를 생성한다.
 # 로컬(02-projects) 또는 원격 HTTPS(--remote, GitHub Actions) 양쪽에서 동일하게 동작한다.
 # 개인 금융·건강 수치는 절대 포함하지 않는다.
-import argparse, datetime, json, pathlib, re, subprocess, urllib.request
+import argparse, datetime, hashlib, json, pathlib, re, subprocess, urllib.request
 
 H = pathlib.Path(__file__).parent
 MARKET_BASE = 'https://limpkiller-collab.github.io/earnings-briefing/'
@@ -247,11 +247,14 @@ def load_realestate_items(re_json_path: str, out_path: pathlib.Path):
             tone = 'down'
         key = c.get('id') or c.get('gu') or str(c.get('rank', ''))
         items.append({
-            'id': f"re:{c.get('type','')}:{key}:{base_m}",
+            # 수치가 바뀌면 id가 바뀌어 다시 '안 읽음'이 된다
+            'id': f"re:{c.get('type','')}:{key}:{base_m}:"
+                  + hashlib.sha1(f"{text}|{c.get('from')}|{c.get('to')}".encode()).hexdigest()[:8],
             'source': 'realestate',
             'tag': '부동산',
             'cat': 'realestate',
-            'date': gen,
+            # 날짜는 계산일이 아니라 실거래일(신고가는 그 계약일, 나머지는 최근 계약일)
+            'date': norm_date(c.get('date') or latest_c) or gen,
             'title': text,
             'summary': sub_meta,
             'tone': tone,
