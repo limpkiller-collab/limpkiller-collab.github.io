@@ -19,7 +19,8 @@
     "podcast": "https://limpkiller-collab.github.io/podcast-record/",
     "recommend": "https://limpkiller-collab.github.io/recommendations/",
     "travel": "https://limpkiller-collab.github.io/travel/",
-    "realestate": "https://limpkiller-collab.github.io/realestate-web/"
+    "realestate": "https://limpkiller-collab.github.io/realestate-web/",
+    "uiwiki": "https://limpkiller-collab.github.io/ui-wiki/"
   },
   "groups": [
     { "id": "invest", "name": "투자 · 시장", "sub": "시황 · 브리핑 · 리서치" },
@@ -44,6 +45,7 @@
     { "id": "archive", "name": "지식 아카이브", "desc": "링크 핵심을 카드로 보관", "group": "knowledge" },
     { "id": "library", "name": "서재와 극장", "desc": "읽은 책과 본 영화 기록", "group": "knowledge" },
     { "id": "podcast", "name": "팟캐스트 기록", "desc": "출근길 팟캐스트 에피소드 기록", "group": "knowledge" },
-    { "id": "recommend", "name": "도서/영화 추천 목록", "desc": "sam 책과 넷플릭스 영화 추천", "group": "knowledge" }
+    { "id": "recommend", "name": "도서/영화 추천 목록", "desc": "sam 책과 넷플릭스 영화 추천", "group": "knowledge" },
+    { "id": "uiwiki", "name": "UI wiki", "desc": "UI 이름을 모양으로 찾는 사전", "group": "knowledge" }
   ]
 }
