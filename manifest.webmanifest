@@ -1,11 +1,11 @@
 {
- "name": "대시보드 홈",
- "short_name": "대시보드 홈",
+ "name": "DashHome",
+ "short_name": "DashHome",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#0d1420",
- "theme_color": "#0d1420",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
  "icons": [
   {
    "src": "icon-180.png",

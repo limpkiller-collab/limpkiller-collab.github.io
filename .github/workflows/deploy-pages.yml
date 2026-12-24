@@ -32,7 +32,7 @@ jobs:
       - name: Stage static site artifacts
         run: |
           mkdir -p _site
-          cp index.html manifest.webmanifest feed.json favicon-32.png icon-180.png icon-192.png icon-512.png _site/
+          cp index.html sw.js manifest.webmanifest feed.json favicon-32.png icon-180.png icon-192.png icon-512.png _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

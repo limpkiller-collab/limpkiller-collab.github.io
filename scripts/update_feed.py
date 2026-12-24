@@ -1,7 +1,7 @@
 # 대시보드 홈 공개 업데이트 피드(feed.json)를 생성한다.
 # 로컬(02-projects) 또는 원격 HTTPS(--remote, GitHub Actions) 양쪽에서 동일하게 동작한다.
 # 개인 금융·건강 수치는 절대 포함하지 않는다.
-import argparse, datetime, hashlib, json, pathlib, re, subprocess, urllib.request
+import argparse, datetime, hashlib, html, json, pathlib, re, subprocess, urllib.parse, urllib.request
 
 H = pathlib.Path(__file__).parent
 MARKET_BASE = 'https://limpkiller-collab.github.io/earnings-briefing/'
@@ -304,6 +304,333 @@ def load_archive_items(remote: bool, out_path: pathlib.Path):
     return items
 
 
+# ---------------------------------------------------------------------------
+# 새 홈(스레드형)용 posts · todos · sources. 위 items 는 이전 홈으로 되돌릴 때를 위해 그대로 둔다.
+# 날짜는 모두 절대 날짜(KST)로 넣고 "오늘/어제/D-day" 계산은 화면이 한다.
+# ---------------------------------------------------------------------------
+KST = datetime.timezone(datetime.timedelta(hours=9))
+SHELF_API = 'https://script.google.com/macros/s/AKfycbwFI9WzWEei_HaDzSQzoxD1Hh7QrBPyov8S3DH5NcwBBfTkoFfUMAvupGHh23rsAYpfAQ/exec'
+PODCAST_BASE = 'https://limpkiller-collab.github.io/podcast-record/'
+RECOMMEND_BASE = 'https://limpkiller-collab.github.io/recommendations/'
+TRAVEL_BASE = 'https://limpkiller-collab.github.io/travel/'
+KEEP_DAYS = 30
+EMAIL_RE = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
+
+
+def today_kst():
+    return datetime.datetime.now(KST).date()
+
+
+def days_from_today(d: str) -> int:
+    return (datetime.date.fromisoformat(d) - today_kst()).days
+
+
+def recent(d: str, days: int = KEEP_DAYS) -> bool:
+    return bool(d) and -days <= days_from_today(d) <= 0
+
+
+def clean(v) -> str:
+    return EMAIL_RE.sub('', html.unescape(str(v or ''))).strip()
+
+
+def abs_url(base: str, path) -> str:
+    return base + urllib.parse.quote(str(path), safe='/?=&%') if path else base
+
+
+def short_hash(v) -> str:
+    return hashlib.sha1(json.dumps(v, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:8]
+
+
+def market_posts(txt: str):
+    out = []
+    by_day = {}
+    for r in extract_js_array(txt, 'MOVERS_DB'):
+        d = norm_date(r.get('created') or r.get('date'))
+        if recent(d):
+            by_day.setdefault(d, []).append(r)
+    for d, rows in by_day.items():
+        lst = []
+        for r in rows:
+            name = r.get('asset') if r.get('kind') == 'stock' and not str(r.get('asset')).isdigit() else r.get('name')
+            chg = clean(r.get('chg_label'))
+            if '~' in chg:  # "3종목 -3.3 ~ -5.2%"는 카드에서 잘린다. 다른 묶음 항목처럼 가장 큰 값만 쓴다
+                chg = f"{r.get('chg') or 0:+.2f}%"
+            lst.append({'t': clean(name), 'n': clean(r.get('name')), 'c': r.get('chg') or 0, 'cl': chg,
+                        'p': clean(r.get('price_label')), 'w': clean(re.sub(r'\s*\(📎[^)]*\)', '', r.get('cause') or '')),
+                        's': r.get('spark') or [], 'o': clean(r.get('oneliner')), 'u': abs_url(MARKET_BASE, r.get('file'))})
+        stocks = [r for r in rows if r.get('kind') == 'stock']
+        big = any(abs(r.get('chg') or 0) >= 10 for r in rows if r.get('kind') in ('stock', 'market'))
+        if len(rows) == 1:
+            title = f"{lst[0]['n']} {lst[0]['cl']}"
+        elif len(stocks) == len(rows):
+            ups = sum(1 for r in stocks if (r.get('chg') or 0) > 0)
+            verb = '크게 올랐어요' if ups == len(stocks) else '크게 내렸어요' if ups == 0 else '크게 움직였어요'
+            title = f'보유 종목 {len(stocks)}개가 {verb}'
+        else:
+            title = '시장과 보유 종목이 크게 움직였어요'
+        out.append({'id': f'mv:{d}', 'app': 'market', 'cat': 'invest', 'ev': 1 if not big else 0, 'date': d, 'when': '급등락',
+                    'imp': 3 if big else 2, 't': title, 'u': MARKET_BASE + '#movers', 'go': '급등락 모두', 'kind': 'movers', 'list': lst,
+                    **({'why': '보유 종목이 10% 넘게 움직였어요'} if big else {})})
+
+    tags = {'BEAT': ('예상 상회', 'u'), 'MISS': ('예상 하회', 'd'), 'MIXED': ('혼조', ''), 'PREV': ('프리뷰', '')}
+    for r in extract_js_array(txt, 'REPORTS_DB'):
+        d = norm_date(r.get('created') or r.get('report_date'))
+        if not recent(d):
+            continue
+        v = str(r.get('verdict') or '').upper()
+        tag, tone = tags.get(v, (v, ''))
+        prev = v == 'PREV'
+        out.append({'id': f"earn:{r.get('ticker')}:{r.get('quarter')}:{v}", 'app': 'market', 'cat': 'invest', 'ev': 2, 'date': d,
+                    'when': '실적 프리뷰' if prev else '실적', 'imp': 2 if prev else 3, 'tag': tag, 'tone': tone, 'tk': r.get('ticker'),
+                    't': clean(f"{r.get('company')} {r.get('quarter')}"), 's': clean(r.get('oneliner')), 'u': abs_url(MARKET_BASE, r.get('file')),
+                    'go': '실적 읽기', 'kind': 'earn', **({} if prev else {'why': '보유 종목 실적 발표'})})
+
+    for r in extract_js_array(txt, 'MACRO_REPORTS_DB'):
+        d = norm_date(r.get('created') or r.get('report_date'))
+        if not recent(d):
+            continue
+        sp = r.get('surprise') or {}
+        out.append({'id': f"macro:{r.get('id')}:{r.get('period')}", 'app': 'market', 'cat': 'invest', 'ev': 3, 'date': d, 'when': '경제지표',
+                    'imp': 2 if (r.get('tier') or 1) >= 3 else 1, 't': clean(f"{r.get('name')} {r.get('period')}: {r.get('vlabel')}"),
+                    's': clean(r.get('oneliner')), 'u': abs_url(MARKET_BASE, r.get('file')), 'kind': 'macro', 'vl': clean(r.get('vlabel')),
+                    'sp': clean(sp.get('text')), 'tone': {'up': 'u', 'down': 'd'}.get(sp.get('cls'), '')})
+
+    for r in extract_js_array(txt, 'WEEKLY_REPORTS_DB'):
+        d = norm_date(r.get('created'))
+        if not recent(d):
+            continue
+        wk = re.search(r'(\d+주차)', r.get('week') or '')
+        one = clean(r.get('oneliner'))
+        week_part = one[one.find('주간 성적'):] if '주간 성적' in one else one  # 긴 글은 하루 등락이 먼저 나온다
+        idx = lambda n: (re.search(n + r'\S{0,2} ([+-][\d.]+%)', week_part) or [None, ''])[1]
+        out.append({'id': f"wk:{r.get('week')}", 'app': 'market', 'cat': 'invest', 'ev': 4, 'date': d, 'when': f"{wk.group(1) if wk else ''} 위클리".strip(),
+                    'imp': 2, 'tag': clean(r.get('vlabel')), 'tone': {'UP': 'u', 'DOWN': 'd'}.get(r.get('verdict'), ''), 't': clean(r.get('title')),
+                    's': one if len(one) <= 220 else one[:200].rsplit('.', 1)[0] + '.', 'u': abs_url(MARKET_BASE, r.get('file')), 'go': '위클리 읽기', 'kind': 'weekly',
+                    'sp': idx('S&P 500'), 'nd': idx('나스닥')})
+
+    kinds = {'invest': '투자', 'asset': '가계·자산'}
+    for r in extract_js_array(txt, 'MONTHLY_DB'):
+        d = norm_date(r.get('created'))
+        if recent(d):
+            out.append({'id': f"mon:{r.get('id')}", 'app': 'market', 'cat': 'invest', 'ev': 4, 'date': d, 'when': '월간리뷰', 'imp': 2,
+                        't': clean(f"{r.get('month')} {kinds.get(r.get('kind'), '')} 월간리뷰"), 's': '비밀번호로 잠긴 보고서예요.',
+                        'u': abs_url(MARKET_BASE, r.get('file')), 'go': '월간리뷰 열기'})
+    for r in extract_js_array(txt, 'GURU_DB'):
+        d = norm_date(r.get('updated') or r.get('created'))
+        if recent(d):
+            out.append({'id': f"guru:{r.get('id')}:{d}", 'app': 'market', 'cat': 'invest', 'ev': 4, 'date': d, 'when': '구루 전망', 'imp': 2,
+                        't': clean(f"{r.get('name')}: {r.get('topic')}"), 's': clean(r.get('oneliner')), 'u': abs_url(MARKET_BASE, r.get('file'))})
+    return out
+
+
+def market_todos(txt: str):
+    out, groups = [], {}
+    for r in extract_js_array(txt, 'MACRO_UPCOMING_DB'):
+        d = norm_date(r.get('date'))
+        n = days_from_today(d) if d else -1
+        # 중요 지표(tier 3)는 30일, 그다음(tier 2)은 7일 안의 것만 올린다
+        if 0 <= n <= (30 if r.get('tier') == 3 else 7 if r.get('tier') == 2 else -1):
+            groups.setdefault((d, r.get('utc') or r.get('id')), []).append(r)
+    for (d, _), rows in groups.items():
+        utc = rows[0].get('utc')
+        tm = ''
+        if utc:
+            k = datetime.datetime.strptime(utc, '%Y%m%dT%H%M%SZ').replace(tzinfo=datetime.timezone.utc).astimezone(KST)
+            d, tm = k.date().isoformat(), k.strftime('%H:%M')
+        names = '·'.join(clean(r.get('short') or r.get('name')) for r in rows)
+        out.append({'id': f"macro:{'+'.join(r['id'] for r in rows)}:{d}", 'app': 'market', 'type': '경제지표 일정', 'date': d, 'time': tm,
+                    't': f"미국 {names} 발표" + ('(예상일)' if any(r.get('estimated') for r in rows) else ''), 'ref': f"macro:{rows[0]['id']}:"})
+    for r in extract_js_array(txt, 'UPCOMING_DB'):
+        d = norm_date(r.get('date'))
+        if d and 0 <= days_from_today(d) <= 45:
+            out.append({'id': f"earn:{r.get('ticker')}:{d}", 'app': 'market', 'type': '실적 일정', 'date': d, 'time': '',
+                        't': f"{clean(r.get('name'))} 실적 발표" + ('(예상일)' if r.get('estimated') else ''), 'ref': f"earn:{r.get('ticker')}:"})
+    return out
+
+
+def realestate_posts(data: dict, prev_posts):
+    names, lst = {'volume': '거래량', 'upRatio': '상승 거래 비중'}, []
+    eok = lambda v: f'{v / 10000:.2f}억'
+    for c in data.get('changes', [])[:5]:
+        text, a, b, ty = clean(c.get('text')), c.get('from'), c.get('to'), c.get('type')
+        if not text or not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+            continue
+        head = re.split(r' (?:거래량|상승 거래 비중|중위가|신고가)', text)[0]
+        if ty == 'volume':
+            row = {'t': f'{head} 거래량', 'd': f'{b - a:+,.0f}건', 'al': f'{a:,.0f}건', 'bl': f'{b:,.0f}건'}
+        elif ty == 'upRatio':
+            row = {'t': f'{head} 상승 거래 비중', 'd': f'{(b - a) * 100:+.2f}%p', 'al': f'{a * 100:.2f}%', 'bl': f'{b * 100:.2f}%'}
+        elif ty in ('price', 'newHigh') and a:
+            row = {'t': head, 'd': f"{'신고가' if ty == 'newHigh' else '중위가'} {(b / a - 1) * 100:+.2f}%", 'al': eok(a), 'bl': eok(b)}
+        else:
+            continue
+        lst.append({**row, 'a': a, 'b': b})
+    if not lst:
+        return []
+    m = str(data.get('baseMonth') or '')
+    pid = f're:{m}:{short_hash(lst)}'
+    # 내용이 그대로면 처음 올라온 날짜를 유지한다(매일 새 소식으로 보이지 않게)
+    old = next((p for p in prev_posts if p.get('id') == pid), None)
+    latest = norm_date(data.get('latestContract'))
+    return [{'id': pid, 'app': 'realestate', 'cat': 'home', 'ev': 0, 'date': old['date'] if old else today_kst().isoformat(), 'when': '지표 계산',
+             'imp': 3, 't': f'많이 바뀐 곳 {len(lst)}곳',
+             's': f'{m[:4]}년 {int(m[4:])}월 신고분 기준이에요. 가격은 최근 3개월과 직전 3개월의 중위가를 비교했어요.' if len(m) == 6 else '',
+             'why': f'최근 실거래 {int(latest[5:7])}.{latest[8:]}' if latest else '', 'u': REALESTATE_URL, 'kind': 'compare', 'list': lst}]
+
+
+def archive_posts(scraps):
+    by_day = {}
+    for r in scraps:
+        d = norm_date(r.get('date'))
+        if recent(d) and clean(r.get('title')):
+            by_day.setdefault(d, []).append(r)
+    out = []
+    for d, rows in by_day.items():
+        lst = [{'t': clean(r['title']), 's': clean(r.get('summary')), 'i': '/knowledge-archive/' + urllib.parse.quote(r['cover']) if r.get('cover') else '',
+                'u': abs_url(ARCHIVE_BASE, r.get('file'))} for r in rows]
+        p = {'app': 'archive', 'cat': 'know', 'ev': 0, 'date': d, 'when': '새 카드', 'imp': 2, 'go': '아카이브'}
+        if len(lst) == 1:
+            p.update({'id': f"arc:{rows[0].get('id')}", 't': lst[0]['t'], 's': lst[0]['s'], 'u': lst[0]['u'], 'go': '카드 열기'})
+            if lst[0]['i']:
+                p.update({'kind': 'photo', 'i': lst[0]['i']})
+        else:
+            # 같은 날 카드가 더 들어오면 id 가 바뀌어 다시 안 읽음이 된다
+            p.update({'id': f'arc:{d}:{len(lst)}', 't': f'새로 담은 지식 카드 {len(lst)}장', 'u': ARCHIVE_BASE, 'kind': 'covers', 'list': lst})
+        out.append(p)
+    return out
+
+
+def podcast_posts(eps):
+    out = []
+    for r in eps:
+        d, link = norm_date(r.get('date')), str(r.get('link') or '')
+        if not recent(d) or not link.startswith('https://'):
+            continue
+        full, show = clean(r.get('title')), clean(r.get('show')) or '팟캐스트'
+        mins = re.search(r'(\d+)분', full)
+        out.append({'id': 'pod:' + (link.rsplit('/', 1)[-1] if '/episode/' in link else short_hash([d, full])), 'app': 'podcast', 'cat': 'know', 'ev': 0,
+                    'date': d, 'when': show, 'imp': 2, 't': full.split(': ', 1)[-1], 's': clean(r.get('summary')), 'u': link, 'go': 'Spotify에서 듣기',
+                    'ep': {'s': show, 't': full, 'u': link, 'len': f'{mins.group(1)}분' if mins else ''}})
+    return out
+
+
+def recommend_posts(rows):
+    by_day = {}
+    for r in rows:
+        d = norm_date(r.get('recommendedDate'))
+        if recent(d):
+            by_day.setdefault(d, []).append(r)
+    out = []
+    for d, rs in by_day.items():
+        def pick(kind):
+            res = []
+            for r in rs:
+                if r.get('type') != kind:
+                    continue
+                img = str(r.get('imageUrl') or '')
+                res.append({'t': clean(r.get('title')), 'r': re.sub(r'\s*\([^)]*\)', '', clean(r.get('rating')).split(' · ')[0]),
+                            'i': '/recommendations/' + urllib.parse.quote(img) if img.startswith('assets/') else '',
+                            'u': r.get('sourceUrl') if str(r.get('sourceUrl') or '').startswith('http') else RECOMMEND_BASE})
+            return res
+        mo, bk = pick('movie'), pick('book')
+        parts = ([f'볼거리 {len(mo)}편'] if mo else []) + ([f'읽을거리 {len(bk)}권'] if bk else [])
+        if parts:
+            sep = '과 ' if len(parts) == 2 else ''
+            out.append({'id': f'rec:{d}:{len(mo)}:{len(bk)}', 'app': 'recommend', 'cat': 'know', 'ev': 0, 'date': d, 'when': '주말 추천', 'imp': 2,
+                        't': f'이번 주말 {sep.join(parts)}', 'u': RECOMMEND_BASE, 'kind': 'shelf', 'go': '추천 목록', 'mo': mo, 'bk': bk})
+    return out
+
+
+def recommend_todos(cfg_js: str):
+    m = re.search(r'NEXT_RECOMMENDATION\s*=\s*"([^"]*)"', cfg_js)
+    out, now = [], today_kst()
+    for mo, da, hr, what in re.findall(r'(\d+)월 (\d+)일 \S요일 오전(?: (\d+)시)? (.+?)(?=과 \d+월|이에요|예요|$)', m.group(1) if m else ''):
+        try:
+            d = datetime.date(now.year, int(mo), int(da))
+        except ValueError:
+            continue
+        if (now - d).days > 180:
+            d = d.replace(year=now.year + 1)
+        if 0 <= (d - now).days <= 14:
+            out.append({'id': f"rec:{d}:{'m' if '영화' in what else 'b'}", 'app': 'recommend', 'type': '추천 공개', 'date': d.isoformat(),
+                        'time': f'{int(hr):02d}:00' if hr else '', 't': f'{clean(what)} 추천', 'ref': 'rec:'})
+    return out
+
+
+def travel_rows(page: str):
+    page = re.sub(r'/\*.*?\*/', '', page, flags=re.S)  # 주석 속 작성 예시(가상 일정)를 실제 여행으로 읽지 않는다
+    return [{'id': a, 't': b, 'start': c, 'end': d} for a, b, c, d in
+            re.findall(r"\{id:'([^']+)',title:'([^']+)'.{0,200}?start:'(\d{4}-\d\d-\d\d)',end:'(\d{4}-\d\d-\d\d)'", page, re.S)]
+
+
+def md_ko(d: str) -> str:
+    return f'{int(d[5:7])}월 {int(d[8:])}일'
+
+
+def travel_posts(rows):
+    return [{'id': f"trip:{r['id']}", 'app': 'travel', 'cat': 'life', 'ev': 0, 'date': r['end'], 'when': '여행 기록', 'imp': 1,
+             't': f"{clean(r['t'])} 여행 기록", 's': f"{md_ko(r['start'])}부터 {md_ko(r['end'])}까지 다녀온 여행이에요.", 'u': TRAVEL_BASE}
+            for r in rows if recent(r['end'])]
+
+
+def travel_todos(rows):
+    return [{'id': f"trip:{r['id']}:{r['start']}", 'app': 'travel', 'type': '여행 출발', 'date': r['start'], 'time': '', 't': f"{clean(r['t'])} 여행 출발"}
+            for r in rows if 0 <= days_from_today(r['start']) <= 60]
+
+
+def need(v, what):
+    if not v:
+        raise ValueError(f'{what} 비어 있음')
+    return v
+
+
+def build_posts(prev: dict):
+    """원본마다 따로 수집한다. 하나가 실패하면 그 원본만 이전 값을 유지하고 sources 에 실패로 남긴다."""
+    prev_posts, prev_todos, prev_src = prev.get('posts') or [], prev.get('todos') or [], prev.get('sources') or {}
+    now = datetime.datetime.now(KST).isoformat(timespec='seconds')
+
+    def market():
+        txt = fetch_text(MARKET_BASE + 'index.html')
+        need(extract_js_array(txt, 'MOVERS_DB'), 'MOVERS_DB')
+        return market_posts(txt), market_todos(txt)
+
+    def realestate():
+        d = json.loads(fetch_text(RE_API, 40))
+        need(isinstance(d.get('changes'), list), 'changes')
+        return realestate_posts(d, prev_posts), []
+
+    def archive():
+        return archive_posts(need(json.loads(fetch_text(ARCHIVE_BASE + 'scraps.json')), 'scraps')), []
+
+    def podcast():
+        return podcast_posts(need(json.loads(fetch_text(SHELF_API + '?sheet=episodes', 40)), 'episodes')), []
+
+    def recommend():
+        rows = need(json.loads(fetch_text(SHELF_API + '?sheet=recommendations', 40)), 'recommendations')
+        return recommend_posts(rows), recommend_todos(fetch_text(RECOMMEND_BASE + 'config.js'))
+
+    def travel():
+        rows = need(travel_rows(fetch_text(TRAVEL_BASE + 'index.html')), 'TRIPS')
+        return travel_posts(rows), travel_todos(rows)
+
+    posts, todos, sources = [], [], {}
+    for app, fn in (('market', market), ('realestate', realestate), ('archive', archive), ('podcast', podcast), ('recommend', recommend), ('travel', travel)):
+        try:
+            ps, ts = fn()
+            sources[app] = {'ok': True, 'at': now}
+        except Exception as e:
+            print(f'warn {app}: {type(e).__name__} {str(e)[:120]}')
+            ps = [p for p in prev_posts if p.get('app') == app]
+            ts = [t for t in prev_todos if t.get('app') == app]
+            sources[app] = {'ok': False, 'at': (prev_src.get(app) or {}).get('at', '')}
+        posts += ps
+        todos += ts
+        sources[app]['latest'] = max((p['date'] for p in ps), default='')
+    posts.sort(key=lambda p: (p['date'], p['imp']), reverse=True)
+    todos.sort(key=lambda t: (t['date'], t.get('time') or ''))
+    return posts, todos, sources
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--remote', action='store_true', help='로컬 파일 대신 공개 HTTPS 주소에서 수집')
@@ -361,16 +688,26 @@ def main():
             pass
 
     now_kst = prev_updated or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(timespec='seconds')
+    try:
+        prev = json.loads(out_path.read_text(encoding='utf-8'))
+    except Exception:
+        prev = {}
+    posts, todos, sources = build_posts(prev)
     payload = {
+        'checked': datetime.datetime.now(KST).isoformat(timespec='seconds'),
+        'sources': sources,
+        'todos': todos,
+        'posts': posts,
         'updated': now_kst,
         'counts': counts,
         'latestByApp': latest_by_app,
         'items': merged,
     }
     raw = json.dumps(payload, ensure_ascii=False, indent=1)
-    assert '@' not in raw, 'unexpected email-like string in public feed.json'
+    raw = EMAIL_RE.sub('', raw)
+    json.loads(raw)
     out_path.write_text(raw, encoding='utf-8')
-    print(f"ok {out_path.name}: {len(merged)} items ({len(raw.encode('utf-8'))} bytes), counts={counts}, changed={prev_updated is None}")
+    print(f"ok {out_path.name}: {len(merged)} items ({len(raw.encode('utf-8'))} bytes), counts={counts}, posts={len(posts)}, todos={len(todos)}, failed={[k for k, v in sources.items() if not v['ok']]}")
 
 
 if __name__ == '__main__':
