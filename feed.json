@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T23:43:21+09:00",
+ "updated": "2026-12-24T15:24:31+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
@@ -7,62 +7,95 @@
  },
  "latestByApp": {
   "market": {
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "tag": "급등락"
   },
   "archive": {
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "tag": "아카이브"
   },
   "realestate": {
-   "date": "2026-12-19",
+   "date": "2026-12-22",
    "tag": "부동산"
   }
  },
  "items": [
   {
-   "id": "mover:MARKET:2026-12-23",
+   "id": "mover:CRWV:2026-12-24",
    "source": "market",
    "tag": "급등락",
    "cat": "invest",
-   "date": "2026-12-23",
-   "title": "MARKET 3종목 -3.3 ~ -5.2% (반도체ETF -4.68% · 나스닥100 ETF -1.30%) · 수출통제 법안 통과",
-   "summary": "미 하원의 AI 칩 수출통제 법안 통과에 엔비디아 신용등급 하향이 겹쳐 반도체가 내렸어요.",
-   "tone": "down",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.23.html"
+   "date": "2026-12-24",
+   "title": "CRWV +6.64% ($55.74) · 업종 반등 (📎 후속)",
+   "summary": "엔비디아와 함께 올라 12월 3일 고점 $54.62를 넘고 20거래일 최고 종가를 썼어요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_CRWV_2026.12.17.html"
   },
   {
-   "id": "mover:IONQ:2026-12-23",
+   "id": "mover:SMR:2026-12-24",
    "source": "market",
    "tag": "급등락",
    "cat": "invest",
-   "date": "2026-12-23",
-   "title": "IONQ -9.74% ($32.70) · 업종 약세 (📎 후속)",
-   "summary": "양자주와 함께 내려 이틀 오른 폭의 절반 넘게 되돌렸어요. 단독 뉴스는 없어요.",
+   "date": "2026-12-24",
+   "title": "SMR +4.76% ($2.86) · 변동성 (📎 후속)",
+   "summary": "전날 낙폭 일부를 되돌렸어요. 12월 16일 저점 $2.65 위, 12월 9일 종가 $3.07 아래예요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_SMR_2026.12.19.html"
+  },
+  {
+   "id": "mover:IONQ:2026-12-24",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-24",
+   "title": "IONQ -4.56% ($31.21) · 업종 약세 (📎 후속)",
+   "summary": "양자주가 함께 내렸어요. 12월 18일 종가보다 15.0% 낮고 11월 30일 $26.26은 지켰어요.",
    "tone": "down",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
   },
   {
-   "id": "mover:SMR:2026-12-23",
+   "id": "mover:NVDA:2026-12-24",
    "source": "market",
    "tag": "급등락",
    "cat": "invest",
-   "date": "2026-12-23",
-   "title": "SMR -9.30% ($2.73) · 변동성 (📎 후속)",
-   "summary": "12월 18일 급등분을 모두 되돌렸어요. 12월 9일 종가 $3.07 아래예요.",
-   "tone": "down",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_SMR_2026.12.19.html"
+   "date": "2026-12-24",
+   "title": "NVDA +4.36% ($140.81) · 칩 구매 보도 (📎 후속)",
+   "summary": "스페이스X의 칩 구매 보도에 전날 낙폭을 거의 되찾았어요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.23.html"
   },
   {
-   "id": "mover:CRWV:2026-12-23",
+   "id": "arch:scrap-20261224-ui-interaction-components:2026-12-24",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-24",
+   "title": "UX/UI 주요 알림 및 인터랙션 컴포넌트 8가지",
+   "summary": "사용자 인터랙션 상황에 맞춰 사용되는 토스트, 스낵바, 모달 등 8가지 대표적인 UI 컴포넌트와 구체적 활용 예시를 설명한다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261224-ui-interaction-components.html"
+  },
+  {
+   "id": "macro:PCE:2026-12-23",
    "source": "market",
-   "tag": "급등락",
+   "tag": "경제지표",
    "cat": "invest",
    "date": "2026-12-23",
-   "title": "CRWV -4.72% ($52.27) · 업종 약세 (📎 후속)",
-   "summary": "네오클라우드가 함께 내려 12월 3일 고점 $54.62를 넘지 못했어요.",
-   "tone": "down",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_CRWV_2026.12.17.html"
+   "title": "PCE 물가지수 2026년 11월 · 과열",
+   "summary": "근원이 3.4%로 2023년 11월 이후 가장 높아요. 월간은 예상대로인데 연간이 0.1%p 높았어요.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_PCE_2026.11_2026.12.23.html"
+  },
+  {
+   "id": "macro:GDP_3RD:2026-12-23",
+   "source": "market",
+   "tag": "경제지표",
+   "cat": "invest",
+   "date": "2026-12-23",
+   "title": "GDP 확정치 2026년 3분기 · 부합",
+   "summary": "성장률 4.3%는 그대로예요. 소비가 깎인 만큼 설비투자와 소득이 메웠어요.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_GDP_3RD_2026.3Q_2026.12.23.html"
   },
   {
    "id": "arch:scrap-20261223-voice-control-phone-stardive-joyride:2026-12-23",
@@ -87,15 +120,48 @@
    "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261223-muse-ai-coding-tools-setup.html"
   },
   {
-   "id": "arch:scrap-20261223-japan-city-charm-ranking-top10:2026-12-23",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-12-23",
-   "title": "일본 브랜드종합연구소 선정 일본 도시 매력도 순위",
-   "summary": "일본 브랜드종합연구소가 전국 1,000개 시구정촌을 대상으로 발표한 조사에서 삿포로가 1위를 탈환하고 하코다테와 오타루가 뒤를 이으며 홋카이도 도시들이 상위권을 휩쓸었습니다.",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261223-japan-city-charm-ranking-top10.html"
+   "id": "re:volume:41117:202610:33f4195e",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-22",
+   "title": "수원 영통 거래량 상승 신호 (202610 601건)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-22",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/realestate-web/"
+  },
+  {
+   "id": "re:price:C051:202610:fab7ade6",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-22",
+   "title": "광교중흥S클래스 84㎡대 중위가 +12.1% (최근 3개월 대 직전 3개월)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-22",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/realestate-web/"
+  },
+  {
+   "id": "re:price:C091:202610:f238c8b8",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-22",
+   "title": "목련3단지 59㎡대 중위가 +10.6% (최근 3개월 대 직전 3개월)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-22",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/realestate-web/"
+  },
+  {
+   "id": "re:upRatio:11440:202610:1f8003f3",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
+   "date": "2026-12-22",
+   "title": "마포 상승 거래 비중 53% → 27%",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-22",
+   "tone": "down",
+   "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
   {
    "id": "weekly:2026년 51주차:2026-12-20",
@@ -107,61 +173,6 @@
    "summary": "S&P 500이 +3.33%, 나스닥이 +5.51% 올랐어요. 월·화 물가 걱정에 밀렸다가 엔비디아가 이끈 반도체 반등으로 목요일 하루에만 +3.19% 올랐어요.",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/위클리리뷰/위클리리뷰_2026_51주차_2026.12.20.html"
-  },
-  {
-   "id": "re:volume:41117:202610:33f4195e",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-19",
-   "title": "수원 영통 거래량 상승 신호 (202610 601건)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/realestate-web/"
-  },
-  {
-   "id": "re:price:C051:202610:fab7ade6",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-19",
-   "title": "광교중흥S클래스 84㎡대 중위가 +12.1% (최근 3개월 대 직전 3개월)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/realestate-web/"
-  },
-  {
-   "id": "re:price:C091:202610:f238c8b8",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-19",
-   "title": "목련3단지 59㎡대 중위가 +10.6% (최근 3개월 대 직전 3개월)",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/realestate-web/"
-  },
-  {
-   "id": "re:upRatio:11440:202610:1f8003f3",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-19",
-   "title": "마포 상승 거래 비중 53% → 27%",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
-   "tone": "down",
-   "url": "https://limpkiller-collab.github.io/realestate-web/"
-  },
-  {
-   "id": "re:upRatio:11200:202610:fb127762",
-   "source": "realestate",
-   "tag": "부동산",
-   "cat": "realestate",
-   "date": "2026-12-19",
-   "title": "성동 상승 거래 비중 37% → 62%",
-   "summary": "기준월 2026.10 · 최근 실거래 2026-12-19",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
   {
    "id": "earn:MU:FY2027 Q1:2026-12-18",
@@ -186,26 +197,15 @@
    "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_RETAIL_2026.11_2026.12.16.html"
   },
   {
-   "id": "macro:PPI:2026-12-15",
-   "source": "market",
-   "tag": "경제지표",
-   "cat": "invest",
-   "date": "2026-12-15",
-   "title": "생산자물가지수(PPI) 2026년 11월 · 혼조",
-   "summary": "휘발유 급락에 전체는 -0.1%였지만 근원은 +0.4%로 예상의 두 배였어요.",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_PPI_2026.11_2026.12.15.html"
-  },
-  {
-   "id": "macro:CPI:2026-12-10",
-   "source": "market",
-   "tag": "경제지표",
-   "cat": "invest",
+   "id": "re:newHigh:C058:202610:6b06db57",
+   "source": "realestate",
+   "tag": "부동산",
+   "cat": "realestate",
    "date": "2026-12-10",
-   "title": "소비자물가지수(CPI) 2026년 11월 · 부합",
-   "summary": "전체 물가가 -0.1%로 다섯 달 만에 내려갔어요. 근원은 +0.2%로 예상을 밑돌았어요.",
+   "title": "고덕자이 전용 74㎡ 신고가 18.9억 (직전 17.9억)",
+   "summary": "기준월 2026.10 · 최근 실거래 2026-12-22",
    "tone": "info",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_CPI_2026.11_2026.12.10.html"
+   "url": "https://limpkiller-collab.github.io/realestate-web/"
   },
   {
    "id": "earn:NVDA:FY2027 Q3:2026-11-18",
