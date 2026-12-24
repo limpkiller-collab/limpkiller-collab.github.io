@@ -1180,8 +1180,9 @@ button.tb{cursor:pointer;font:inherit;color:inherit}
 .intro-anniv{position:absolute;inset:0;overflow:hidden;background:#f7ead9}
 .intro-anniv[hidden]{display:none}
 .intro-anniv-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(36px) saturate(1.1);opacity:.85}
-.intro-anniv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;animation:annivken 2.6s ease-out both}
-@keyframes annivken{from{transform:scale(1)}to{transform:scale(1.05)}}
+.intro-anniv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transform-origin:50% 82%;animation:annivken 2.6s ease-out both,annivbounce 1.15s ease-in-out .25s 2}
+@keyframes annivken{from{scale:1}to{scale:1.05}}
+@keyframes annivbounce{0%,100%{transform:translateY(0) rotate(0deg)}30%{transform:translateY(-7px) rotate(-.7deg)}55%{transform:translateY(0) rotate(.55deg)}78%{transform:translateY(-4px) rotate(-.35deg)}}
 .intro.anniv .intro-word{display:none}
 .intro.anniv{animation:introfade .3s ease 2s both}
 .intro-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
