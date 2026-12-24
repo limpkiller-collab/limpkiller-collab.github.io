@@ -3,7 +3,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://dashhome-auth.limpkiller.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: https://i.ytimg.com; frame-src https://www.instagram.com https://www.threads.com; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://dashhome-auth.limpkiller.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
@@ -1200,6 +1200,10 @@ button.tb{cursor:pointer;font:inherit;color:inherit}
 .now-rate.note{font-weight:500;color:var(--mu)}
 .now-rate.note b{font-weight:700;color:var(--tx)}
 @media (max-width:374px){.now.open .now-d{white-space:normal}}
+/* 2026-12-24: 구독 글의 서비스 로고, 유튜브 썸네일, 인스타그램·스레드 게시물 넣기 화면 */
+.p-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.sub-th .ph-img{aspect-ratio:16/9}
+.sub-em{display:block;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#fff;color-scheme:light}
 /* 2026-12-24: 할 일 행 구분선 없앰, 행 간격 통일 */
 .tsec .swipe,.tsec:first-of-type .swipe:first-of-type{border-bottom:0;margin-bottom:0}
 </style>
@@ -1245,13 +1249,15 @@ var CH = {
   archive:    { label:'지식',     mono:'지', c:'#1864AB' },
   brief:      { label:'브리핑',   mono:'브', c:'#0B7285' },
   market:     { label:'마켓',     mono:'마', c:'#C2255C' },
-  recommend:  { label:'추천',     mono:'추', c:'#5F3DC4' }
+  recommend:  { label:'추천',     mono:'추', c:'#5F3DC4' },
+  inbox:      { label:'구독',     mono:'구', c:'#364FC7' } /* 이름은 공개 파일에 적지 않고 로그인 뒤 서버에서 받는다 */
 };
-var CH_ORDER = ['podcast','realestate','archive','brief','market','recommend'];
+var CH_ORDER = ['podcast','realestate','archive','brief','market','recommend','inbox'];
 var DMONO = { home:'홈', brief:'브', coupon:'쿠', market:'마', realestate:'집', travel:'여', archive:'지', podcast:'팟', recommend:'추' };
 
 function chOf(app){ return CH[app] || { label: app, mono: '·', c: '#444444' }; }
-function appName(app){ return N[app] ? N[app].n : app; }
+function appName(app){ return N[app] ? N[app].n : app === 'inbox' ? '구독' : app; }
+function byName(p){ return p.by || appName(p.app); }
 function monoOfApp(id){
   if (DMONO[id]) return DMONO[id];
   var a = N[id]; if (!a) return String(id).slice(0, 1);
@@ -1347,7 +1353,7 @@ function hash(s){ var h = 5381; for (var i = 0; i < s.length; i++) h = (h * 33 ^
 /* 원본 글이 화면 코드로 섞여 들어오지 않게 id·주소·이미지 경로를 먼저 거른다 */
 function okId(v){ return String(v || '').replace(/[^\w가-힣:.+\-]/g, '_'); }
 function okUrl(v){ return /^https:\/\//.test(v || '') ? v : ''; }
-function okImg(v){ return /^\/(knowledge-archive|recommendations)\/[^"'<>]+$/.test(v || '') ? v : ''; }
+function okImg(v){ return /^(\/(knowledge-archive|recommendations)\/[^"'<>]+|https:\/\/i\.ytimg\.com\/vi\/[\w-]+\/hqdefault\.jpg)$/.test(v || '') ? v : ''; }
 function okRow(it){ return Object.assign({}, it, { u: okUrl(it.u), i: okImg(it.i) }); }
 function hydrate(p){
   if (!p || !p.id || !/^\d{4}-\d\d-\d\d$/.test(p.date || '')) return null;
@@ -1400,8 +1406,32 @@ function briefPost(){
   return { id: 'brief:' + d, app: 'brief', ev: 0, date: d, when: '아침', imp: 1, kind: 'brief', u: AUTH + '/go/brief',
     t: '아침 포트폴리오 브리핑을 확인해 보세요', s: '누적 수익률과 전일 대비 움직임을 아래 카드로 정리했어요.' };
 }
+/* 직접 담은 구독 글: 로고는 서비스, 발행자는 채널명·닉네임. 제목은 메모리에만 둔다 */
+var OK_EMBED = /^https:\/\/www\.(instagram\.com\/p\/[\w-]+\/embed\/|threads\.com\/[@\w.\/-]+\/embed)$/;
+function inboxPosts(){
+  var x = LIVE && LIVE.inbox;
+  return ((x && x.items) || []).map(function(it){
+    var k = kst(it.at), sv = (x.services || {})[it.svc] || { name: '구독' };
+    return { id: 'inbox:' + hash(it.url), app: 'inbox', ev: 0, date: k.slice(0, 10), when: k.slice(11, 16), imp: 1, kind: 'sub', u: it.url,
+      by: it.author || sv.name, svc: sv.name, logo: /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(sv.logo || '') ? sv.logo : '',
+      t: it.title || sv.name + ' 새 게시물', s: '', i: it.thumb, embed: OK_EMBED.test(it.embed || '') ? it.embed : '' };
+  });
+}
+/* 인스타그램·스레드는 공식 '게시물 넣기' 화면으로 사진을 보여준다. 높이는 그 화면이 알려 준다 */
+var EMH = {};
+function subAtt(p){
+  if (p.embed) return '<iframe class="sub-em" src="' + E(p.embed) + '" title="' + E(p.by + '의 ' + p.svc + ' 게시물') + '" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="height:' + (EMH[p.embed] || 320) + 'px"></iframe>';
+  return p.i ? '<figure class="ph sub-th"><div class="ph-img" data-openpost="' + p.id + '">' + imgHTML(p.i, 'alt="' + E(p.t) + '" decoding="async" loading="lazy" referrerpolicy="no-referrer"') + '</div></figure>' : '';
+}
+window.addEventListener('message', function(e){
+  if (!/^https:\/\/www\.(instagram|threads)\.com$/.test(e.origin)) return;
+  var h = e.data;
+  if (typeof h === 'string'){ try { h = JSON.parse(h); h = h.type === 'MEASURE' && h.details.height; } catch(_){ return; } }
+  if (typeof h !== 'number' || !(h > 0)) return;
+  $$('.sub-em').forEach(function(f){ if (f.contentWindow === e.source){ EMH[f.getAttribute('src')] = h = Math.max(80, Math.min(1200, Math.ceil(h))); f.style.height = h + 'px'; } });
+});
 function buildPosts(){
-  D.posts = ((FEED && FEED.posts) || []).concat(briefPost() || []).map(hydrate).filter(Boolean)
+  D.posts = ((FEED && FEED.posts) || []).concat(briefPost() || [], inboxPosts()).map(hydrate).filter(Boolean)
     .sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : CH_ORDER.indexOf(a.app) - CH_ORDER.indexOf(b.app); });
 }
 function applyFeed(){
@@ -1414,7 +1444,7 @@ function applyFeed(){
     else { delete S.tmr[id]; delete S.read[id]; TOP[id] = 1; }
   });
   D.posts.forEach(function(p){ ids[p.id] = 1; });
-  Object.keys(S.read).forEach(function(id){ if (!ids[id] && !S.saved[id] && id.indexOf('brief:') !== 0) delete S.read[id]; });
+  Object.keys(S.read).forEach(function(id){ if (!ids[id] && !S.saved[id] && id.indexOf('brief:') !== 0 && (id.indexOf('inbox:') !== 0 || (LIVE && LIVE.inbox))) delete S.read[id]; });
   SEEN0 = Object.assign({}, S.read);
   buildTodos(); setStatus();
 }
@@ -1429,17 +1459,24 @@ function loadFeed(){
 }
 
 /* ---- 할 일 ---- */
+function checkTodo(){
+  var x = LIVE && LIVE.inbox; if (!x) return [];
+  /* 오늘 지난 회차 중 가장 최근 것 하나만. id 는 시각이 아니라 회차로 정해 시각을 바꿔도 완료가 풀리지 않는다 */
+  var now = kst().slice(11, 16), d = today();
+  return [['a', C.chkA], ['b', C.chkB]].filter(function(c){ return c[1] <= now; }).sort(function(p, q){ return p[1] < q[1] ? 1 : -1; }).slice(0, 1)
+    .map(function(c){ return { id: 'chk:' + d + ':' + c[0], app: 'inbox', type: '새 글 확인', date: d, time: c[1], t: x.name + ' 새 글 확인', u: x.url }; });
+}
 function rawTodos(){
   var cps = ((LIVE && LIVE.coupons) || []).filter(function(c){ return /^\d{4}-\d\d-\d\d$/.test(c.expiry); }).map(function(c){
     return { id: 'cp:' + hash(c.key + c.name + c.expiry), app: 'coupon', type: '쿠폰 만료', date: c.expiry, t: c.name + ' 사용 기한' };
   });
-  return ((FEED && FEED.todos) || []).concat(cps, S.user);
+  return ((FEED && FEED.todos) || []).concat(cps, checkTodo(), S.user);
 }
 function buildTodos(){
   D.todo = rawTodos().map(function(t){
     var id = okId(t.id), ref = t.ref ? okId(t.ref) : '';
     var hit = t.user ? byId(id.slice(2)) : ref ? D.posts.filter(function(p){ return p.id.indexOf(ref) === 0; })[0] : null;
-    return { id: id, d: dLeft(S.due[id] || t.date), t: t.t, type: t.type, user: !!t.user, feed: hit ? hit.id : '',
+    return { id: id, d: dLeft(S.due[id] || t.date), t: t.t, type: t.type, user: !!t.user, feed: hit ? hit.id : '', u: okUrl(t.u),
       s: appName(t.app) + ' · ' + (t.user ? '피드에서 추가' : mdKo(t.date) + '(' + wdOf(t.date) + ')' + (t.app === 'coupon' ? '까지' : t.time ? ' ' + t.time : '')) };
   }).filter(function(t){
     if (own(S.del, t.id)) return false;
@@ -1543,14 +1580,14 @@ var APP_ICON = {
   home:'home', port:'chart', brief:'doc', market:'pulse', equity:'target',
   realestate:'building', asset:'wallet', card:'card', salary:'cash', insurance:'shield',
   travel:'plane', coupon:'ticket', clothes:'shirt', health:'heartPulse',
-  archive:'archiveBox', library:'book', podcast:'mic', recommend:'film'
+  archive:'archiveBox', library:'book', podcast:'mic', recommend:'film', inbox:'bell'
 };
 var APP_C = { port:'#0B7285', equity:'#1864AB', asset:'#2B8A3E', card:'#1971C2', salary:'#E67700',
   insurance:'#0CA678', travel:'#1098AD', coupon:'#F08C00', clothes:'#9775FA', health:'#E03131', library:'#5F3DC4' };
 function appIcon(id){ return APP_ICON[id] || 'grid'; }
 function appColor(id){ return CH[id] ? CH[id].c : (APP_C[id] || '#444444'); }
-function avHTML(app, sm){
-  return '<button type="button" class="p-av' + (sm ? ' sm' : '') + '" style="--ch:' + appColor(app) + '" data-appinfo="' + E(app) + '" aria-label="' + E(appName(app)) + ' 정보와 모아보기">' + ic(appIcon(app)) + '</button>';
+function avHTML(app, sm, logo){
+  return '<button type="button" class="p-av' + (sm ? ' sm' : '') + '" style="--ch:' + appColor(app) + '" data-appinfo="' + E(app) + '" aria-label="' + E(appName(app)) + ' 정보와 모아보기">' + (logo ? '<img src="' + E(logo) + '" alt="">' : ic(appIcon(app))) + '</button>';
 }
 
 /* ==========================================================================
@@ -1636,7 +1673,7 @@ function fbarHTML(){
   var h = '<div class="fbar' + (S.tab === 'ch' ? ' ch' : '') + '" role="group" aria-label="채널 필터">';
   h += chip('all', '전체');
   h += chip('imp', '중요', 'fb-imp');
-  CH_ORDER.forEach(function(a){ h += chip(a, CH[a].label); });
+  CH_ORDER.forEach(function(a){ if (a !== 'inbox' || D.posts.some(function(p){ return p.app === a; })) h += chip(a, CH[a].label); });
   return h + '</div>';
 }
 function headHTML(){
@@ -1847,10 +1884,11 @@ function feedSegs(p){
 }
 function actHTML(p){
   var saved = !!S.saved[p.id], tmr = !!S.tmr[p.id], added = !!S.added[p.id];
+  var keep = p.app !== 'inbox';
   return '<footer class="p-act"><div class="p-act-l">'
-    + '<button class="act save" data-save="' + p.id + '" aria-pressed="' + saved + '" aria-label="' + (saved ? '저장 취소' : '저장') + '" title="저장">' + ic(saved ? 'saveF' : 'save') + '</button>'
+    + (!keep ? '' : '<button class="act save" data-save="' + p.id + '" aria-pressed="' + saved + '" aria-label="' + (saved ? '저장 취소' : '저장') + '" title="저장">' + ic(saved ? 'saveF' : 'save') + '</button>')
     + '<button class="act tmr" data-tmr="' + p.id + '" aria-pressed="' + tmr + '" aria-label="내일 다시 보기" title="내일 다시">' + ic('clock') + '</button>'
-    + '<button class="act" data-addtodo="' + p.id + '" aria-pressed="' + added + '" aria-label="할 일 목록 추가" title="할 일 추가">' + ic(added ? 'todoF' : 'todoAdd') + '</button>'
+    + (!keep ? '' : '<button class="act" data-addtodo="' + p.id + '" aria-pressed="' + added + '" aria-label="할 일 목록 추가" title="할 일 추가">' + ic(added ? 'todoF' : 'todoAdd') + '</button>')
     + '</div>'
     + '<a class="act" href="' + E(p.u) + '" target="_blank" rel="noopener" aria-label="원본 열기" title="원본">' + ic('ext') + '</a>'
     + '</footer>';
@@ -1861,13 +1899,13 @@ function actHTML(p){
    ========================================================================== */
 function postHTML(p, i, inHome){
   var un = inHome && !S.read[p.id];
-  var name = appName(p.app);
+  var name = byName(p);
   var segs = feedSegs(p);
   var h = '';
   segs.forEach(function(sg, si){
     var first = si === 0, last = si === segs.length - 1;
     h += '<div class="seg">'
-      + '<div class="p-l">' + avHTML(p.app) + (first ? '<span class="dot" aria-hidden="true"></span>' : '') + (last ? '' : '<span class="thr" aria-hidden="true"></span>') + '</div>'
+      + '<div class="p-l">' + avHTML(p.app, false, p.logo) + (first ? '<span class="dot" aria-hidden="true"></span>' : '') + (last ? '' : '<span class="thr" aria-hidden="true"></span>') + '</div>'
       + '<div class="p-b">'
       + '<div class="p-h"><button type="button" class="p-n" data-appinfo="' + E(p.app) + '" aria-label="' + E(name) + ' 정보와 모아보기">' + E(name) + '</button><span class="p-t">' + E(first ? pTime(p) : '이어서') + '</span>'
       + (first ? '<button class="p-more" data-menu="' + p.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="더보기">' + ic('dots') + '</button>' : '')
@@ -1927,7 +1965,7 @@ function searchResults(){
   var ps = allPosts().filter(function(p){
     if (!q) return true;
     var inner = [].concat(p.list || [], p.mo || [], p.bk || []).map(function(it){ return [it.t, it.n, it.o, it.w, it.s].filter(function(x){ return typeof x === 'string'; }).join(' '); }).join(' ');
-    return (p.t + ' ' + (p.s || '') + ' ' + appName(p.app) + ' ' + (p.why || '') + ' ' + (p.tag || '') + ' ' + (p.when || '') + ' ' + inner).toLowerCase().indexOf(q) >= 0;
+    return (p.t + ' ' + (p.s || '') + ' ' + byName(p) + ' ' + (p.svc || appName(p.app)) + ' ' + (p.why || '') + ' ' + (p.tag || '') + ' ' + (p.when || '') + ' ' + inner).toLowerCase().indexOf(q) >= 0;
   });
   var psHTML = ps.map(function(p){
     var c = chOf(p.app);
@@ -1986,6 +2024,7 @@ function todoRow(t, kind){
     + '<div class="sw-front trow' + (on ? ' done' : '') + '">'
     + '<span class="tday' + (t.d <= 3 ? ' hot' : '') + '">' + ddayT(t) + '</span>'
     + (feed ? '<button type="button" class="tb" data-todofeed="' + feed + '" aria-label="' + E(t.t) + ' 피드 펼치기">' + body + '</button>'
+     : t.u ? '<a class="tb" draggable="false" href="' + E(t.u) + '" target="_blank" rel="noopener" aria-label="' + E(t.t) + ' 사이트 열기">' + body + '</a>'
             : '<div class="tb">' + body + '</div>')
     + '<button class="tck" data-done="' + t.id + '" aria-pressed="' + on + '" aria-label="' + E(t.t) + ' 완료"><span class="tckc" aria-hidden="true">' + ic('check') + '</span></button>'
     + '</div></div>';
@@ -2177,7 +2216,12 @@ function toggleRepost(id){
   $$('[data-repost="' + id + '"]').forEach(function(b){ b.setAttribute('aria-pressed', String(on)); });
   toast(on ? '다시 공유했어요' : '다시 공유를 취소했어요');
 }
+function noKeep(id){
+  if (id.indexOf('inbox:') !== 0) return false;
+  toast('구독 글은 이 기기에 저장하지 않아요'); return true;
+}
 function toggleSave(id){
+  if (noKeep(id)) return;
   var on = !S.saved[id]; if (on) S.saved[id] = 1; else delete S.saved[id];
   $$('[data-save="' + id + '"]').forEach(function(b){
     b.setAttribute('aria-pressed', String(on));
@@ -2201,6 +2245,7 @@ function toggleTmr(id){
   toast(on ? '내일 다시 보여줄게요' : '내일 다시를 취소했어요');
 }
 function toggleAddTodo(id){
+  if (noKeep(id)) return;
   var p = byId(id); if (!p) return;
   var on = !S.added[id];
   if (on){
@@ -2260,7 +2305,7 @@ function openMenu(btn, id){
   var m = $('#pmenu'); menuFor = id;
   var read = !!S.read[id], saved = !!S.saved[id];
   m.innerHTML = '<button class="mi" role="menuitem" data-mact="read">' + ic(read ? 'eyeOff' : 'eye') + (read ? '안 읽음으로' : '읽음으로') + '</button>'
-    + '<button class="mi" role="menuitem" data-mact="save">' + ic(saved ? 'saveF' : 'save') + (saved ? '저장 취소' : '저장') + '</button>'
+    + (p.app === 'inbox' ? '' : '<button class="mi" role="menuitem" data-mact="save">' + ic(saved ? 'saveF' : 'save') + (saved ? '저장 취소' : '저장') + '</button>')
     + '<button class="mi" role="menuitem" data-mact="later">' + ic('clock') + '내일 아침에 다시 보기</button>'
     + '<button class="mi" role="menuitem" data-mact="only">' + ic(appIcon(p.app)) + E(appName(p.app)) + ' 소식만 보기</button>'
     + '<a class="mi" role="menuitem" href="' + E(p.u) + '" target="_blank" rel="noopener">' + ic('ext') + E(p.go || '원본 열기') + '</a>'
@@ -2290,6 +2335,7 @@ function detailAtt(p){
   if (p.kind === 'earn') return quoteMu(p);
   if (p.kind === 'macro') return quoteRt(p);
   if (p.kind === 'photo') return photoCard(p);
+  if (p.kind === 'sub') return subAtt(p);
   if (p.app === 'podcast') return playCard(p);
   return '';
 }
@@ -2329,8 +2375,8 @@ function detailReplies(p){
 function detailHTML(p){
   var h = '<div class="sh-h"><button class="ib" data-close aria-label="닫기">' + ic('close') + '</button><h2 id="sht">스레드</h2><span></span></div><div class="sh-b">';
   h += '<article class="dt-main" data-imp="' + p.imp + '"><div class="seg">'
-    + '<div class="p-l">' + avHTML(p.app) + '</div>'
-    + '<div class="p-b"><div class="p-h"><button type="button" class="p-n" data-appinfo="' + E(p.app) + '">' + E(appName(p.app)) + '</button><span class="p-t">' + E(pTime(p)) + '</span></div>'
+    + '<div class="p-l">' + avHTML(p.app, false, p.logo) + '</div>'
+    + '<div class="p-b"><div class="p-h"><button type="button" class="p-n" data-appinfo="' + E(p.app) + '">' + E(byName(p)) + '</button><span class="p-t">' + E(pTime(p)) + '</span></div>'
     + '<p class="p-x">' + E(p.t) + '</p>'
     + (p.s ? '<p class="p-s">' + E(p.s) + '</p>' : '')
     + (p.why ? '<div class="p-why">' + E(p.why) + '</div>' : '')
@@ -2420,7 +2466,7 @@ var COLLECT = ['home','brief','coupon','market','realestate','travel','archive',
 function defs(){
   var pre = {};
   CF.forEach(function(c){ pre[c[0]] = c[2]; });
-  return { dev:0, dnd:1, view:'main', title:false, from:'23:00', to:'07:00', q:'', open:{}, pre:pre, ov:{} };
+  return { dev:0, dnd:1, view:'main', title:false, from:'23:00', to:'07:00', chkA:'08:00', chkB:'18:00', q:'', open:{}, pre:pre, ov:{} };
 }
 function cf(id){ return CF.filter(function(c){ return c[0] === id; })[0]; }
 function nm(c){ return c[1] || (N[c[0]] ? N[c[0]].n : c[0]); }
@@ -2504,6 +2550,8 @@ function settingsHTML(){
     + setRow('device', '알림 받기', '<span id="dev-sm">' + devText() + '</span>', C.dev)
     + setRow('dnd', '방해금지', C.from + '~' + C.to + '에는 아침에 모아 보내요', C.dnd)
     + (C.dnd ? '<div class="set-times"><span>시작</span><select data-c="from" aria-label="방해금지 시작">' + hrs(C.from) + '</select><span>끝</span><select data-c="to" aria-label="방해금지 끝">' + hrs(C.to) + '</select></div>' : '')
+    + (LIVE && LIVE.inbox ? '<div class="set-trow"><div class="grow"><div class="st-t">구독 새 글 확인</div><div class="st-s">하루 두 번 할 일에 넣어요</div></div></div>'
+      + '<div class="set-times"><span>첫 번째</span><select data-c="chkA" aria-label="첫 번째 확인 시각">' + hrs(C.chkA) + '</select><span>두 번째</span><select data-c="chkB" aria-label="두 번째 확인 시각">' + hrs(C.chkB) + '</select></div>' : '')
     + setRow('preview', '잠금화면에 제목 표시', '금액은 켜도 넣지 않아요', C.title)
     + setRow('dark', '어두운 화면', '<span id="dark-sm">' + (S.dark ? '어두운 화면을 쓰고 있어요' : '밝은 화면을 쓰고 있어요') + '</span>', S.dark)
     + '<button type="button" class="sheet-item" id="dev-btn">' + ic('bell') + '<span id="dev-label">' + (C.dev ? '테스트 알림 보내기' : '알림 켜기') + '</span></button>'
@@ -2886,6 +2934,7 @@ document.addEventListener('click', function(e){
 });
 var lastTap = {};
 function savePop(id, art){
+  if (noKeep(id)) return;
   if (!S.saved[id]) toggleSave(id);
   else toast('이미 저장했어요');
   if (!art || !art.isConnected) art = $('#col .p[data-id="' + id + '"]');
@@ -2905,7 +2954,7 @@ document.addEventListener('input', function(e){
 });
 document.addEventListener('change', function(e){
   var t = e.target;
-  if (t && t.dataset && t.dataset.c && C){ C[t.dataset.c] = t.value; }
+  if (t && t.dataset && t.dataset.c && C){ C[t.dataset.c] = t.value; if (/^chk/.test(t.dataset.c)){ buildTodos(); render(true); persist(); } }
 });
 
 document.addEventListener('pointerdown', function(e){
