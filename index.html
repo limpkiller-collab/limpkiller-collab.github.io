@@ -1200,6 +1200,8 @@ button.tb{cursor:pointer;font:inherit;color:inherit}
 .now-rate.note{font-weight:500;color:var(--mu)}
 .now-rate.note b{font-weight:700;color:var(--tx)}
 @media (max-width:374px){.now.open .now-d{white-space:normal}}
+/* 2026-12-24: 할 일 행 구분선 없앰, 행 간격 통일 */
+.tsec .swipe,.tsec:first-of-type .swipe:first-of-type{border-bottom:0;margin-bottom:0}
 </style>
 </head>
 <body>
@@ -1493,7 +1495,7 @@ function loadLive(token){
   }).then(function(d){
     LIVE = d; liveState = 'on'; S.show = !S.hide; setAuto('1');
   }).catch(function(){
-    liveState = 'err'; S.show = false; toast('금액을 불러오지 못했어요. 눈 아이콘을 다시 눌러 주세요');
+    liveState = 'err'; S.show = false; toast('금액을 불러오지 못했어요. 설정에서 금액 보기를 다시 켜 주세요');
   }).then(function(){
     clearTimeout(tm); buildLive();
     if (FEED){ buildPosts(); buildTodos(); setStatus(); }
@@ -1596,10 +1598,9 @@ function sideHTML(){
    ========================================================================== */
 var VIEW_TITLE = { home:'', dash:'전체 대시보드', todo:'할 일', saved:'저장한 소식' };
 
-/* 상단 오른쪽: 검색 · 금액 가림 · 설정 */
+/* 상단 오른쪽: 검색 · 설정 (금액 보기는 설정 안에 있다) */
 function topBtnsHTML(){
-  return '<button class="ib" data-eye aria-label="개인 금액 보기" aria-pressed="' + !!S.show + '">' + (S.show ? ic('eye') : ic('eyeOff')) + '</button>'
-    + '<button class="ib" data-search aria-label="검색">' + ic('search') + '</button>'
+  return '<button class="ib" data-search aria-label="검색">' + ic('search') + '</button>'
     + '<button class="ib" data-set aria-label="설정">' + ic('gear') + '</button>';
 }
 function sheadHTML(){
@@ -1659,7 +1660,7 @@ function nowHTML(){
     }
     if (l.goal) rate = ' <span class="now-rate note">목표 달성률 <b class="amt fnum">' + E(l.goal) + '</b></span>';
     var val = '<span class="now-v' + (dir ? ' ' + dir : '') + '"><span class="now-amt">'
-      + (dir === 'dn' ? '<span class="tri" aria-hidden="true">△</span>' : dir === 'up' ? '<span class="tri" aria-hidden="true">▲</span>' : '')
+      + (dir === 'dn' ? '<span class="tri" aria-hidden="true">△</span>' : '')
       + '<span class="amt fnum">' + E(v) + '</span></span>' + rate + '</span>';
     var sub;
     if (l.sc){
@@ -1973,13 +1974,31 @@ function dashHTML(){
   });
   return h + '</div></div>';
 }
+/* kind: todo(할 일) · saved(저장한 소식, 밀어서 저장에서 빼기만) */
+function todoRow(t, kind){
+  var on = !!S.done[t.id];
+  var feed = t.feed;
+  var body = '<div class="tt">' + E(t.t) + '</div><div class="ts">' + E(t.s) + '</div>';
+  return '<div class="swipe" data-swipe="' + kind + '" data-sid="' + t.id + '">'
+    + (kind === 'saved' ? '' : '<div class="sw-under sw-left"><button type="button" class="sw-save" data-swsave aria-label="할 일 저장">' + ic('save') + '저장</button>'
+    + '<button type="button" class="sw-edit" data-swedit aria-label="할 일 편집">' + ic('gear') + '편집</button></div>')
+    + '<div class="sw-under sw-right"><button type="button" class="sw-del" data-swdel aria-label="' + (kind === 'saved' ? '저장한 할 일 삭제' : '할 일 삭제') + '">' + ic('close') + '삭제</button></div>'
+    + '<div class="sw-front trow' + (on ? ' done' : '') + '">'
+    + '<span class="tday' + (t.d <= 3 ? ' hot' : '') + '">' + ddayT(t) + '</span>'
+    + (feed ? '<button type="button" class="tb" data-todofeed="' + feed + '" aria-label="' + E(t.t) + ' 피드 펼치기">' + body + '</button>'
+            : '<div class="tb">' + body + '</div>')
+    + '<button class="tck" data-done="' + t.id + '" aria-pressed="' + on + '" aria-label="' + E(t.t) + ' 완료"><span class="tckc" aria-hidden="true">' + ic('check') + '</span></button>'
+    + '</div></div>';
+}
 function savedHTML(){
-  var ps = allPosts().filter(function(p){ return S.saved[p.id]; });
+  var ps = allPosts().filter(function(p){ return S.saved[p.id]; }), ts = D.todo.filter(function(t){ return S.todoSaved[t.id]; });
+  var cnt = [ps.length ? '소식 ' + ps.length + '개' : '', ts.length ? '할 일 ' + ts.length + '개' : ''].filter(Boolean).join(' · ');
   var h = '<div class="vbody"><div class="phead sm"><span class="phead-av" aria-hidden="true">' + ic('save') + '</span><div class="phead-t">'
-    + '<h1 class="phead-n">저장한 소식</h1><p class="phead-s">' + (ps.length ? ps.length + '개 소식' : '다시 볼 소식을 모아 둬요') + '</p></div></div>';
-  if (!ps.length){
+    + '<h1 class="phead-n">저장한 소식</h1><p class="phead-s">' + (cnt || '다시 볼 소식과 할 일을 모아 둬요') + '</p></div></div>';
+  if (!cnt){
     return h + '<div class="empty"><span class="e-ic">' + ic('save') + '</span><b>저장한 소식이 없어요</b><span>포스트의 북마크를 누르면 여기에 모여요.</span></div></div>';
   }
+  if (ts.length) h += '<section class="tsec"><h2>할 일</h2>' + ts.map(function(t){ return todoRow(t, 'saved'); }).join('') + '</section>' + (ps.length ? '<section class="tsec"><h2>소식</h2></section>' : '');
   h += '<div class="feed">' + ps.map(function(p, i){
     return '<div class="swipe" data-swipe="saved" data-sid="' + p.id + '">'
       + '<div class="sw-under sw-right"><button type="button" class="sw-del" data-swdel aria-label="저장한 소식 삭제">' + ic('close') + '삭제</button></div>'
@@ -1990,25 +2009,10 @@ function savedHTML(){
 function todoHTML(){
   var wk = D.todo.filter(function(t){ return t.d <= 7; }), far = D.todo.filter(function(t){ return t.d > 7; });
   var dn = D.todo.filter(function(t){ return S.done[t.id]; }).length;
-  function row(t){
-    var on = !!S.done[t.id];
-    var feed = t.feed;
-    var body = '<div class="tt">' + E(t.t) + '</div><div class="ts">' + E(t.s) + '</div>';
-    return '<div class="swipe" data-swipe="todo" data-sid="' + t.id + '">'
-      + '<div class="sw-under sw-left"><button type="button" class="sw-save" data-swsave aria-label="할 일 저장">' + ic('save') + '저장</button>'
-      + '<button type="button" class="sw-edit" data-swedit aria-label="할 일 편집">' + ic('gear') + '편집</button></div>'
-      + '<div class="sw-under sw-right"><button type="button" class="sw-del" data-swdel aria-label="할 일 삭제">' + ic('close') + '삭제</button></div>'
-      + '<div class="sw-front trow' + (on ? ' done' : '') + '">'
-      + '<span class="tday' + (t.d <= 3 ? ' hot' : '') + '">' + ddayT(t) + '</span>'
-      + (feed ? '<button type="button" class="tb" data-todofeed="' + feed + '" aria-label="' + E(t.t) + ' 피드 펼치기">' + body + '</button>'
-              : '<div class="tb">' + body + '</div>')
-      + '<button class="tck" data-done="' + t.id + '" aria-pressed="' + on + '" aria-label="' + E(t.t) + ' 완료"><span class="tckc" aria-hidden="true">' + ic('check') + '</span></button>'
-      + '</div></div>';
-  }
   return '<div class="vbody"><h1 class="vh">할 일</h1>'
     + '<p class="vsub" id="todo-sub">기한이 가까운 순서 · 완료 ' + dn + '/' + D.todo.length + '</p>'
-    + '<section class="tsec"><h2>이번 주</h2>' + (wk.length ? wk.map(row).join('') : '<div class="empty"><b>이번 주 챙길 일을 모두 끝냈어요</b></div>') + '</section>'
-    + '<section class="tsec"><h2>나중에</h2>' + far.map(row).join('') + '</section></div>';
+    + '<section class="tsec"><h2>이번 주</h2>' + (wk.length ? wk.map(function(t){ return todoRow(t, 'todo'); }).join('') : '<div class="empty"><b>이번 주 챙길 일을 모두 끝냈어요</b></div>') + '</section>'
+    + '<section class="tsec"><h2>나중에</h2>' + far.map(function(t){ return todoRow(t, 'todo'); }).join('') + '</section></div>';
 }
 function viewBody(){
   if (S.searchOpen) return searchHTML();
@@ -2042,14 +2046,17 @@ function render(keep){
 /* ---------- eye toggle (전 뷰포트 동기화) ---------- */
 function syncEye(){
   document.body.classList.toggle('showamt', !!S.show);
-  $$('[data-eye]').forEach(function(b){
-    b.setAttribute('aria-pressed', String(!!S.show));
-    b.innerHTML = S.show ? ic('eye') : ic('eyeOff');
-  });
+  $$('[data-setkey="amt"]').forEach(function(b){ b.setAttribute('aria-checked', String(!!S.show)); });
+  var am = $('#amt-sm'); if (am) am.textContent = amtText();
   $$('.now-cell[data-tip]').forEach(function(el){
     if (S.show){ el.classList.add('tip'); el.setAttribute('title', el.getAttribute('data-tip')); }
     else { el.classList.remove('tip'); el.removeAttribute('title'); }
   });
+}
+function amtText(){
+  if (liveState === 'load') return '금액을 불러오고 있어요';
+  if (!LIVE) return '켜면 로그인하고, 30일 동안 자동으로 보여요';
+  return S.show ? '금액을 보여주고 있어요' : '금액을 가리고 있어요';
 }
 function toggleEye(){
   /* 금액을 아직 받지 않았으면 로그인 서버에 다녀온다(로그인된 기기는 바로 돌아온다) */
@@ -2493,6 +2500,7 @@ function settingsHTML(){
   }
   return '<h3 class="set-title" id="sht" tabindex="-1">설정</h3>'
     + '<div class="sh-b setb">'
+    + setRow('amt', '금액 보기', '<span id="amt-sm">' + amtText() + '</span>', S.show)
     + setRow('device', '알림 받기', '<span id="dev-sm">' + devText() + '</span>', C.dev)
     + setRow('dnd', '방해금지', C.from + '~' + C.to + '에는 아침에 모아 보내요', C.dnd)
     + (C.dnd ? '<div class="set-times"><span>시작</span><select data-c="from" aria-label="방해금지 시작">' + hrs(C.from) + '</select><span>끝</span><select data-c="to" aria-label="방해금지 끝">' + hrs(C.to) + '</select></div>' : '')
@@ -2651,11 +2659,11 @@ function deleteTodo(id){
   });
 }
 function deleteSaved(id){
-  if (!S.saved[id]) return;
-  delete S.saved[id];
+  var m = S.saved[id] ? S.saved : S.todoSaved; if (!m[id]) return;
+  delete m[id];
   render(true); persist();
   toast('저장한 소식에서 삭제했어요', function(){
-    S.saved[id] = 1;
+    m[id] = 1;
     render(true);
   });
 }
@@ -2716,7 +2724,6 @@ document.addEventListener('click', function(e){
 
   var el;
   if ((el = t.closest('[data-close]'))){ closeLayer(); return; }
-  if ((el = t.closest('[data-eye]'))){ toggleEye(); return; }
   if ((el = t.closest('[data-search]'))){ openSearch(); return; }
   if ((el = t.closest('[data-searchclose]'))){ closeSearch(); return; }
   if ((el = t.closest('[data-set]'))){ openSettings(); return; }
@@ -2746,7 +2753,7 @@ document.addEventListener('click', function(e){
   }
   if ((el = t.closest('[data-swsave]'))){
     var sws = el.closest('[data-swipe]');
-    if (sws){ S.todoSaved[sws.dataset.sid] = 1; snapSwipe(sws, 0); toast('할 일을 저장했어요'); }
+    if (sws){ S.todoSaved[sws.dataset.sid] = 1; snapSwipe(sws, 0); toast('저장한 소식에 담았어요'); }
     return;
   }
   if ((el = t.closest('[data-swedit]'))){
@@ -2844,7 +2851,8 @@ document.addEventListener('click', function(e){
   if ((el = t.closest('[data-setkey]'))){
     if (!C) return;
     var sk = el.dataset.setkey;
-    if (sk === 'device'){
+    if (sk === 'amt') toggleEye();
+    else if (sk === 'device'){
       if (C.dev){ C.dev = 0; refreshDev(); syncSetCtl(); }
       else devClick($('#dev-btn'));
     }
@@ -3306,7 +3314,7 @@ function start(){
   maybeIntro();
   if (homeTok.indexOf('.') > 0) loadLive(homeTok);
   else if (homeTok === 'none'){
-    if (getAuto() === '1') toast('로그인이 끝났어요. 눈 아이콘을 눌러 다시 로그인해 주세요');
+    if (getAuto() === '1') toast('로그인이 끝났어요. 설정에서 금액 보기를 켜면 다시 로그인해요');
     setAuto('0');
   } else if (homeTok) liveState = 'err';
   render();
