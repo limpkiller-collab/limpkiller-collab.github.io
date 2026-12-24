@@ -1206,6 +1206,23 @@ button.tb{cursor:pointer;font:inherit;color:inherit}
 .sub-em{display:block;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#fff;color-scheme:light}
 /* 2026-12-24: 할 일 행 구분선 없앰, 행 간격 통일 */
 .tsec .swipe,.tsec:first-of-type .swipe:first-of-type{border-bottom:0;margin-bottom:0}
+
+/* 유튜브 채널 관리 (2026-12-24 시안 v1.1) */
+.sheet-item .cnt{margin-left:auto;color:var(--mu);font-size:13px}
+.sheet-item .cnt + .ic{width:18px;height:18px;color:var(--mu);margin-left:-8px}
+.yt-add{display:flex;gap:8px;margin:0 20px}
+.sheet.set .yt-add .sfield{flex:1;min-width:0;margin:0}
+.yt-add .sfield input{font-size:16px} /* 16px 미만이면 아이폰에서 누를 때 화면이 확대된다 */
+.yt-btn{min-height:46px;padding:0 16px;border-radius:12px;background:var(--tx);color:var(--col);font-size:14px;font-weight:700;flex:none}
+.yt-btn:disabled{background:var(--hov2);color:var(--mu)}
+.yt-msg{padding:6px 20px 8px;font-size:12.5px;color:var(--mu);line-height:1.5}
+.yt-msg.err{color:var(--dn)}
+.yt-found{display:flex;align-items:center;gap:10px;margin:2px 20px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.yt-found .yt-btn{min-height:44px}
+.dsh-m.yt{background:var(--hov2);color:var(--tx);font-size:15px;font-weight:700}
+.seg3.four{grid-template-columns:repeat(4,1fr)}
+.yt-lb{padding:2px 0 8px;font-size:12.5px;color:var(--mu)}
+.yt-del{min-height:44px;margin-top:4px;color:var(--dn);font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -1293,6 +1310,7 @@ var P = {
   chevR: '<path d="m9.5 5 7 7-7 7"/>',
   chevD: '<path d="m5 9.5 7 7 7-7"/>',
   check: '<path d="m5 12.6 4.5 4.5L19 7.4"/>',
+  yt:    '<path stroke="none" fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
   play:  '<path d="M8 5.4v13.2L19 12z" fill="currentColor" stroke="none"/>',
   pause: '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" stroke="none"/>',
   clock: '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/>',
@@ -2530,7 +2548,97 @@ function setRow(key, title, sub, on){
   return '<div class="set-trow"><div class="grow"><div class="st-t">' + title + '</div><div class="st-s">' + sub + '</div></div>'
     + '<button type="button" class="swbtn" role="switch" aria-checked="' + !!on + '" data-setkey="' + key + '" aria-label="' + title + '"><span class="sw"></span></button></div>';
 }
+/* 유튜브 채널 관리: 목록은 로그인한 뒤 서버에서 받고(LIVE.yt), 고칠 때마다 목록 전체를 보낸다 */
+var YTO = '', YTF = null, YTM = ['', 0], YTB = 0, YTOK = null, YTQ = Promise.resolve(), YTN = 0;
+function ytItem(c){
+  var open = YTO === c.id, k = c.last ? kst(c.last) : '';
+  return '<div class="dsh"><button class="dsh-h" data-ytopen="' + E(c.id) + '" aria-expanded="' + open + '">'
+    + '<span class="dsh-m yt" aria-hidden="true">' + E(Array.from(c.name)[0]) + '</span>'
+    + '<span class="dsh-t"><b>' + E(c.name) + '</b><small>' + (c.max ? '하루 ' + c.max + '개까지' : '올라온 영상 모두') + ' · ' + (k ? '최근 영상 ' + (+k.slice(5, 7)) + '월 ' + (+k.slice(8, 10)) + '일' : c.last === 0 ? '최근 30일 영상 없음' : '영상을 읽고 있어요') + '</small></span>' + ic('chevD') + '</button>'
+    + (open ? '<div class="yt-lb" id="ytl">하루에 보여줄 영상</div><div class="seg3 four" role="group" aria-labelledby="ytl">'
+      + [1, 2, 3, 0].map(function(n){ return '<button type="button" data-ytmax="' + n + '" aria-pressed="' + (c.max === n) + '">' + (n ? n + '개' : '모두') + '</button>'; }).join('') + '</div>'
+      + '<button type="button" class="yt-del" data-ytdel="' + E(c.id) + '">목록에서 빼기</button>' : '') + '</div>';
+}
+function ytSum(){ return '채널 <b>' + LIVE.yt.channels.length + '개</b>의 새 영상을 30분마다 확인해요'; }
+function ytTop(){
+  return '<p class="yt-msg' + (YTM[1] ? ' err' : '') + '" role="status">' + E(YTM[0] || '채널 주소나 그 채널의 영상 주소를 넣으면 돼요') + '</p>'
+    + (YTF ? '<div class="yt-found"><span class="dsh-m yt" aria-hidden="true">' + E(Array.from(YTF.name)[0]) + '</span><span class="dsh-t"><b>' + E(YTF.name) + '</b><small>이 채널이 맞나요?</small></span><button type="button" class="yt-btn" data-ytok>추가</button></div>' : '');
+}
+function ytList(){ return LIVE.yt.channels.map(ytItem).join('') || '<div class="dsh-emp">아직 채널이 없어요. 위에 주소를 넣어 추가해 보세요.</div>'; }
+function ytHTML(){
+  return '<div class="set-title-row"><button class="ib" data-setback aria-label="설정으로 돌아가기">' + ic('chevL') + '</button><h3 class="set-title" id="sht" tabindex="-1">유튜브 채널 관리</h3></div>'
+    + '<div class="sh-b setb"><p class="set-sum" id="set-sum">' + ytSum() + '</p>'
+    + '<div class="yt-add"><div class="sfield sm"><input id="yt-q" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="유튜브 주소 붙여넣기" aria-label="유튜브 채널이나 영상 주소"></div><button type="button" class="yt-btn" data-ytfind>찾기</button></div>'
+    + '<div id="yt-top">' + ytTop() + '</div><div id="set-list">' + ytList() + '</div>'
+    + '<button type="button" class="sheet-item danger" data-close>닫기</button></div>';
+}
+function ytDraw(focusSel){
+  var top = $('#yt-top'); if (!top) return;
+  var act = document.activeElement, had = act && act.closest('#yt-top,#set-list') && ['ytopen','ytmax','ytdel'].filter(function(k){ return k in act.dataset; })[0];
+  if (!focusSel && had) focusSel = '[data-' + had + '="' + act.dataset[had] + '"]';
+  top.innerHTML = ytTop(); $('#set-sum').innerHTML = ytSum(); $('#set-list').innerHTML = ytList();
+  $('[data-ytfind]').disabled = !!YTB;
+  var f = focusSel && $(focusSel); if (f) f.focus({ preventScroll: true });
+}
+function ytCall(body){
+  return fetch(AUTH + '/api/yt', { method: 'POST', headers: { Authorization: 'Bearer ' + LIVE.yt.key }, body: JSON.stringify(body), signal: AbortSignal.timeout(25000) }).then(function(r){
+    return r.json().then(function(d){
+      if (r.ok) return d;
+      throw { msg: r.status === 401 ? '로그인 시간이 지났어요. 홈을 새로 열어 주세요' : d.message };
+    });
+  });
+}
+function ytSave(){
+  var n = ++YTN, list = LIVE.yt.channels.map(function(c){ return { id: c.id, name: c.name, max: c.max }; });
+  YTQ = YTQ.then(function(){ return n === YTN ? ytCall({ channels: list }) : null; }).then(function(d){
+    if (!d) return; /* 뒤에 더 고친 것이 있으면 이번 것은 보내지 않는다 */
+    YTOK = d.channels; LIVE.inbox = d.inbox;
+    if (n !== YTN) return; /* 그 사이 또 고쳤으면 마지막 저장 때 그린다 */
+    LIVE.yt.channels = d.channels; buildPosts(); render(true); ytDraw();
+  }).catch(function(e){
+    if (n !== YTN) return;
+    LIVE.yt.channels = YTOK; ytDraw(); toast((e && e.msg) || '저장하지 못해서 되돌렸어요. 연결을 확인하고 다시 해 주세요');
+  });
+}
+function ytFind(){
+  var v = $('#yt-q').value.trim(); if (YTB || !v) return;
+  if (LIVE.yt.channels.length >= 40){ YTM = ['40개까지 넣을 수 있어요. 안 보는 채널을 먼저 빼 주세요', 1]; ytDraw(); return; }
+  var me = YTB = Date.now(); YTF = null; YTM = ['채널을 찾고 있어요', 0]; ytDraw();
+  ytCall({ find: v }).then(function(d){
+    if (YTB !== me) return;
+    var dup = LIVE.yt.channels.some(function(c){ return c.id === d.channel.id; });
+    YTM = [dup ? d.channel.name + ' 채널은 이미 목록에 있어요' : '', 0]; YTF = dup ? null : d.channel;
+  }).catch(function(e){ if (YTB === me) YTM = [(e && e.msg) || '채널을 찾지 못했어요. 연결을 확인하고 다시 눌러 주세요', 1]; })
+    .then(function(){ if (YTB !== me) return; YTB = 0; ytDraw(YTF ? '[data-ytok]' : ''); });
+}
+function ytClick(t){
+  var el, list = LIVE && LIVE.yt && LIVE.yt.channels; if (!list) return false;
+  if (t.closest('[data-ytset]')){ C.view = 'yt'; YTO = ''; YTF = null; YTB = 0; YTM = ['', 0]; YTOK = YTOK || list.slice(); renderSettings(); return true; }
+  if (t.closest('[data-ytfind]')){ ytFind(); return true; }
+  if (t.closest('[data-ytok]')){
+    if (!YTF) return true;
+    var add = { id: YTF.id, name: YTF.name, max: 2 };
+    LIVE.yt.channels = [add].concat(list); YTF = null; $('#yt-q').value = ''; ytDraw('[data-ytopen="' + add.id + '"]'); toast(add.name + ' 채널을 추가했어요'); ytSave(); return true;
+  }
+  if ((el = t.closest('[data-ytopen]'))){ var id = el.dataset.ytopen; YTO = YTO === id ? '' : id; ytDraw('[data-ytopen="' + id + '"]'); return true; }
+  if ((el = t.closest('[data-ytmax]'))){
+    var max = +el.dataset.ytmax;
+    if (list.some(function(c){ return c.id === YTO && c.max === max; })) return true;
+    LIVE.yt.channels = list.map(function(c){ return c.id === YTO ? { id: c.id, name: c.name, max: max, last: c.last } : c; }); ytDraw(); ytSave(); return true;
+  }
+  if ((el = t.closest('[data-ytdel]'))){
+    var i = list.findIndex(function(c){ return c.id === el.dataset.ytdel; }), del = list[i]; if (!del) return true;
+    LIVE.yt.channels = list.filter(function(c){ return c !== del; }); YTO = ''; ytDraw('#sht'); ytSave();
+    toast(del.name + ' 채널을 뺐어요', function(){
+      if (LIVE.yt.channels.some(function(c){ return c.id === del.id; })) return;
+      var l = LIVE.yt.channels.slice(); l.splice(i, 0, del); LIVE.yt.channels = l; ytDraw('[data-ytopen="' + del.id + '"]'); ytSave();
+    });
+    return true;
+  }
+  return false;
+}
 function settingsHTML(){
+  if (C.view === 'yt' && LIVE && LIVE.yt) return ytHTML();
   if (C.view === 'dash'){
     var onlyC = C.only ? cf(C.only) : null;
     return '<div class="set-title-row"><button class="ib" data-setback aria-label="설정으로 돌아가기">' + ic('chevL') + '</button><h3 class="set-title" id="sht" tabindex="-1">' + (onlyC ? E(nm(onlyC)) + ' 알림 설정' : '대시보드별 알림') + '</h3></div>'
@@ -2555,6 +2663,7 @@ function settingsHTML(){
     + setRow('preview', '잠금화면에 제목 표시', '금액은 켜도 넣지 않아요', C.title)
     + setRow('dark', '어두운 화면', '<span id="dark-sm">' + (S.dark ? '어두운 화면을 쓰고 있어요' : '밝은 화면을 쓰고 있어요') + '</span>', S.dark)
     + '<button type="button" class="sheet-item" id="dev-btn">' + ic('bell') + '<span id="dev-label">' + (C.dev ? '테스트 알림 보내기' : '알림 켜기') + '</span></button>'
+    + (LIVE && LIVE.yt ? '<button type="button" class="sheet-item" data-ytset>' + ic('yt') + '유튜브 채널 관리<span class="cnt">' + LIVE.yt.channels.length + '개</span>' + ic('chevR') + '</button>' : '')
     + '<button type="button" class="sheet-item" data-dashset>' + ic('grid') + '대시보드별 알림 설정</button>'
     + '<button type="button" class="sheet-item danger" data-close>닫기</button>'
     + '</div>';
@@ -2894,6 +3003,7 @@ document.addEventListener('click', function(e){
     var eb = $('[data-ev="' + eid + '"][data-i="' + ei + '"][data-k="' + ek + '"]'); if (eb) eb.focus({ preventScroll: true });
     return;
   }
+  if (C && ytClick(t)) return;
   if ((el = t.closest('[data-dashset]'))){ if (!C) return; C.view = 'dash'; C.only = null; renderSettings(); return; }
   if ((el = t.closest('[data-setback]'))){ if (!C) return; C.view = 'main'; C.only = null; renderSettings(); return; }
   if ((el = t.closest('[data-setkey]'))){
@@ -2969,6 +3079,7 @@ document.addEventListener('pointerup', endHold);
 document.addEventListener('pointercancel', endHold);
 
 document.addEventListener('keydown', function(e){
+  if (e.key === 'Enter' && !e.isComposing && e.target.id === 'yt-q'){ e.preventDefault(); ytFind(); return; }
   var t = e.target;
   if (e.key === 'Escape'){
     if (!$('#pmenu').hidden){ closeMenu(); return; }
