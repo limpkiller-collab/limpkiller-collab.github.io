@@ -1176,6 +1176,20 @@ button.tb{cursor:pointer;font:inherit;color:inherit}
 .intro.play .il{animation:introroll .36s cubic-bezier(.55,.06,.68,.19) forwards;animation-delay:calc(530ms + var(--i)*40ms)}
 @keyframes introroll{0%{opacity:1;transform:none}55%{opacity:1}100%{opacity:0;transform:translateX(52px) rotate(320deg) scale(.5)}}
 @media (prefers-reduced-motion:reduce){.cmp-g .db-line,.cmp-g .db-new,.intro.play,.intro.play .il{animation:none}}
+/* 기념일 오프닝: D-7~D-Day 이미지 + 눈·반짝임·켄번스 (2026-12-24) */
+.intro-anniv{position:absolute;inset:0;overflow:hidden;background:#f7ead9}
+.intro-anniv[hidden]{display:none}
+.intro-anniv-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(36px) saturate(1.1);opacity:.85}
+.intro-anniv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;animation:annivken 2.6s ease-out both}
+@keyframes annivken{from{transform:scale(1)}to{transform:scale(1.05)}}
+.intro.anniv .intro-word{display:none}
+.intro.anniv{animation:introfade .3s ease 2s both}
+.intro-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.intro-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:0;animation:annivsnow linear infinite}
+@keyframes annivsnow{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--sway,18px),108vh,0);opacity:.25}}
+.intro-spark{position:absolute;color:#ffe9a8;text-shadow:0 0 12px rgba(255,210,110,.95);opacity:0;animation:annivspark 1.15s ease-in-out infinite;pointer-events:none}
+@keyframes annivspark{0%,100%{opacity:0;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(35deg)}}
+@media (prefers-reduced-motion:reduce){.intro.anniv,.intro-anniv img,.intro-snow i,.intro-spark{animation:none}}
 /* 상단 오른쪽 클러스터(검색·금액 가림·설정) */
 .th-r{display:flex;align-items:center}
 @media (min-width:768px){
@@ -1226,7 +1240,7 @@ button.tb{cursor:pointer;font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" hidden aria-hidden="true"><div class="intro-word"><span class="il intro-mark" style="--i:0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 20.4c-2-.8-2.2-2.6-2.2-4.8V6.4c0-2 1.2-3 3-3 6.4 0 11.2 3.8 11.2 8.6 0 3.4-2 6-5 6.8-2 .5-4-.4-4.4-2-.4-1.6.7-2.8 2.2-2.8 1.4 0 2.4 1 2.4 2.4"/></svg></span><span class="il" style="--i:0">d</span><span class="il" style="--i:1">a</span><span class="il" style="--i:2">s</span><span class="il" style="--i:3">h</span><span class="il" style="--i:4">h</span><span class="il" style="--i:5">o</span><span class="il" style="--i:6">m</span><span class="il" style="--i:7">e</span></div></div>
+<div class="intro" id="intro" hidden aria-hidden="true"><div class="intro-anniv" id="introAnniv" hidden><div class="intro-anniv-bg" id="introAnnivBg"></div><img id="introAnnivImg" alt=""><div class="intro-snow" id="introSnow"></div></div><div class="intro-word"><span class="il intro-mark" style="--i:0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 20.4c-2-.8-2.2-2.6-2.2-4.8V6.4c0-2 1.2-3 3-3 6.4 0 11.2 3.8 11.2 8.6 0 3.4-2 6-5 6.8-2 .5-4-.4-4.4-2-.4-1.6.7-2.8 2.2-2.8 1.4 0 2.4 1 2.4 2.4"/></svg></span><span class="il" style="--i:0">d</span><span class="il" style="--i:1">a</span><span class="il" style="--i:2">s</span><span class="il" style="--i:3">h</span><span class="il" style="--i:4">h</span><span class="il" style="--i:5">o</span><span class="il" style="--i:6">m</span><span class="il" style="--i:7">e</span></div></div>
 <a class="skip" href="#col">본문으로 건너뛰기</a>
 <nav class="rail" id="rail" aria-label="주 메뉴"></nav>
 <main class="col" id="col" tabindex="-1"></main>
@@ -3415,11 +3429,79 @@ function finishIntro(skip){
   if (skip){
     suppressClickUntil = Date.now() + 400;
     el.classList.add('skip');
-    setTimeout(function(){ el.hidden = true; el.classList.remove('skip', 'play'); }, 170);
+    setTimeout(function(){ el.hidden = true; el.classList.remove('skip', 'play', 'anniv'); }, 170);
   } else {
     el.hidden = true;
-    el.classList.remove('play');
+    el.classList.remove('play', 'anniv');
   }
+}
+/* 기념일 오프닝: anniversaries.json 기준 D-7~D-Day(KST), 겹치면 D-Day가 가까운 쪽, D+1 자동 복귀.
+   이미지가 없는 일자는 기본 오프닝으로 처리한다. */
+function kstToday(){
+  try {
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+    return Date.UTC(+o.year, +o.month - 1, +o.day);
+  } catch(_){ var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+}
+function pickAnniversary(data){
+  var today = kstToday(), lead = (data && data.leadDays) || 7, best = null, bestDiff = 1e9;
+  ((data && data.anniversaries) || []).forEach(function(a){
+    if (!a || !a.image) return;
+    var ranges = [];
+    if (a.dates) a.dates.forEach(function(r){ ranges.push([Date.parse(r.start + 'T00:00:00Z'), Date.parse(r.end + 'T00:00:00Z')]); });
+    else if (a.month && a.day){
+      var y = new Date(today).getUTCFullYear();
+      [y - 1, y, y + 1].forEach(function(yy){ var t = Date.UTC(yy, a.month - 1, a.day); ranges.push([t, t]); });
+    }
+    ranges.forEach(function(r){
+      var diff = Math.round((r[0] - today) / 864e5); /* 시작일까지 남은 날, 기간 안이면 음수 */
+      if (today <= r[1] && diff <= lead){
+        var score = Math.max(diff, 0);
+        if (score < bestDiff){ bestDiff = score; best = a; }
+      }
+    });
+  });
+  return best;
+}
+function showAnnivIntro(el, a){
+  var box = $('#introAnniv'), img = $('#introAnnivImg'), bg = $('#introAnnivBg'), snow = $('#introSnow');
+  if (!box || !img){ playDefaultIntro(el); return; }
+  img.onerror = function(){ box.hidden = true; el.classList.remove('anniv'); playDefaultIntro(el); };
+  img.src = a.image;
+  if (bg) bg.style.backgroundImage = 'url("' + a.image + '")';
+  if (snow && !snow.childNodes.length){
+    for (var i = 0; i < 42; i++){
+      var f = document.createElement('i'), sz = 3 + Math.random() * 6;
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.width = f.style.height = sz + 'px';
+      f.style.animationDuration = (2.2 + Math.random() * 2.6) + 's';
+      f.style.animationDelay = (-Math.random() * 3) + 's';
+      f.style.setProperty('--sway', ((Math.random() * 56) - 28) + 'px');
+      snow.appendChild(f);
+    }
+    for (var j = 0; j < 14; j++){
+      var sp = document.createElement('span');
+      sp.className = 'intro-spark'; sp.textContent = '\u2726';
+      sp.style.left = (4 + Math.random() * 92) + '%';
+      sp.style.top = (3 + Math.random() * 88) + '%';
+      sp.style.fontSize = (11 + Math.random() * 15) + 'px';
+      sp.style.animationDelay = (Math.random() * 1.15) + 's';
+      snow.appendChild(sp);
+    }
+  }
+  box.hidden = false;
+  el.classList.add('anniv');
+  introTimer = setTimeout(function(){ finishIntro(false); }, 2300);
+}
+function playDefaultIntro(el){
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      if (el.hidden) return;
+      el.classList.add('play');
+      introTimer = setTimeout(function(){ finishIntro(false); }, 1200);
+    });
+  });
 }
 function maybeIntro(){
   var el = $('#intro'); if (!el) return;
@@ -3431,14 +3513,18 @@ function maybeIntro(){
   el.hidden = false;
   document.body.classList.add('locked');
   el.addEventListener('pointerdown', function(){ finishIntro(true); });
-  /* 첫 화면이 그려진 뒤 애니메이션과 타이머를 함께 시작해 전체 로고 유지 구간을 보장 */
-  requestAnimationFrame(function(){
-    requestAnimationFrame(function(){
-      if (el.hidden) return;
-      el.classList.add('play');
-      introTimer = setTimeout(function(){ finishIntro(false); }, 1200);
-    });
-  });
+  /* 기념일 목록을 짧게 기다리고, 늦으면 기본 오프닝으로 진행한다 */
+  var done = false;
+  function go(a){
+    if (done || el.hidden) return; done = true;
+    if (a) showAnnivIntro(el, a); else playDefaultIntro(el);
+  }
+  setTimeout(function(){ go(null); }, 700);
+  try {
+    fetch('anniversaries.json').then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){ go(data ? pickAnniversary(data) : null); })
+      .catch(function(){ go(null); });
+  } catch(_){ go(null); }
 }
 
 /* ---------- 저장 시점: 누를 때마다 + 화면을 떠날 때 ---------- */
