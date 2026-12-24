@@ -1194,6 +1194,12 @@ button.tb{cursor:pointer;font:inherit;color:inherit}
 .scancel{flex:none;min-height:44px;padding:0 8px;font-size:14.5px;font-weight:600;color:var(--tx);border-radius:10px}
 .scancel:hover{background:var(--hov)}
 @media (prefers-reduced-motion:reduce){.shead{animation:none}}
+/* 시안 확정 뒤 사용자 요청으로 바꾼 모양만 여기에 둔다(design.css 는 시안 원본 그대로).
+   2026-12-24: 지금 상태 세 칸을 이름 / 금액 / 비율 / 설명의 같은 줄로 맞추고, 현금성 자산 아래에 목표 달성률을 항상 표시 */
+.now-rate{flex-basis:100%;white-space:nowrap}
+.now-rate.note{font-weight:500;color:var(--mu)}
+.now-rate.note b{font-weight:700;color:var(--tx)}
+@media (max-width:374px){.now.open .now-d{white-space:normal}}
 </style>
 </head>
 <body>
@@ -1359,6 +1365,7 @@ function loadState(){
   FIRST = !o; o = o || {};
   MAPS.forEach(function(k){ S[k] = o[k] && typeof o[k] === 'object' ? o[k] : {}; });
   S.user = Array.isArray(o.user) ? o.user : [];
+  S.hide = !!o.hide;
   SNAP = {};
   (Array.isArray(o.snap) ? o.snap : []).forEach(function(p){ p = hydrate(p); if (p) SNAP[p.id] = p; });
   C = Object.assign(defs(), o.set || {});
@@ -1367,8 +1374,8 @@ function loadState(){
 var storeWarned = false;
 /* shortcut: 여러 탭에서 동시에 바꾸면 storage 이벤트로 맞춘다. 기기 사이 동기화는 없다(필요하면 로그인 서버에 저장) */
 function persist(){
-  if (!FEED && FIRST) return; /* 첫 방문 판단은 소식을 받은 뒤에 한다 */
-  var o = { user: S.user, snap: [], set: Object.assign({}, C) };
+  if (!C || (!FEED && FIRST)) return; /* 저장된 상태를 읽기 전에 쓰면 기록이 지워진다. 첫 방문 판단은 소식을 받은 뒤에 한다 */
+  var o = { user: S.user, hide: S.hide, snap: [], set: Object.assign({}, C) };
   ['q', 'open', 'view', 'only'].forEach(function(k){ delete o.set[k]; });
   MAPS.forEach(function(k){ o[k] = S[k]; });
   Object.keys(S.saved).forEach(function(id){ var p = byId(id); if (p) o.snap.push(p); });
@@ -1453,7 +1460,7 @@ function buildLive(){
       s: p.totalReturn == no ? '—' : '누적 ' + sign(p.totalReturn, pct(p.totalReturn)), sc: p.totalReturn == no ? '' : dirOf(p.totalReturn) || 'up',
       note: p.pnl == no ? '' : '평가손익 ' + sign(p.pnl, won(p.pnl)) },
     { k: '현금성 자산', v: a.cash == no ? '—' : won(a.cash), c: '', s: a.month ? a.month + (a.month < today().slice(0, 7) ? '월말 기준' : ' 기준') : '',
-      goal: a.achievement == no ? '—' : a.achievement.toFixed(1) + '%' }
+      goal: !LIVE ? '' : a.achievement == no ? '—' : a.achievement.toFixed(1) + '%' }
   ];
 }
 function liveStamp(){
@@ -1462,15 +1469,31 @@ function liveStamp(){
   if (!LIVE) return '로그인 전';
   return stamp(LIVE.updated, true) + ' 기준' + (LIVE.port && LIVE.asset ? '' : ' · 일부 값 없음');
 }
+/* ---- 로그인 유지: 로그인 서버의 30일 쿠키가 살아 있으면 열 때 자동으로 금액을 받는다.
+   이 도메인에는 금액도 오래 가는 열쇠도 두지 않고, "자동으로 물어볼지"만 적어 둔다(1 로그인됨 · 0 로그인 없음 · 없으면 한 번 물어봄) ---- */
+function getAuto(){ try { return localStorage.getItem('dashhome-auto'); } catch(_){ return '0'; } }
+function setAuto(v){ try { localStorage.setItem('dashhome-auto', v); } catch(_){} }
+function ss(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch(_){} return null; }
+function autoLogin(){
+  if (getAuto() === '0' || !navigator.onLine) return Promise.reject();
+  /* 서버가 응답할 때만 이동한다. 서버가 멈춰도 홈은 열려야 한다 */
+  var ctl = new AbortController(), tm = setTimeout(function(){ ctl.abort(); }, 1500);
+  return fetch(AUTH + '/api/home', { signal: ctl.signal, cache: 'no-store' }).then(function(r){
+    clearTimeout(tm);
+    if (r.status !== 401) throw 0;
+    ss('dashhome-bounce', '1');
+    location.replace(AUTH + '/go/home?auto=1');
+  });
+}
 function loadLive(token){
-  liveState = 'load';
+  liveState = 'load'; S.show = !S.hide;
   var ctl = new AbortController(), tm = setTimeout(function(){ ctl.abort(); }, 25000);
   return fetch(AUTH + '/api/home', { headers: { Authorization: 'Bearer ' + token }, signal: ctl.signal }).then(function(r){
     if (!r.ok) throw 0; return r.json();
   }).then(function(d){
-    LIVE = d; liveState = 'on'; S.show = true;
+    LIVE = d; liveState = 'on'; S.show = !S.hide; setAuto('1');
   }).catch(function(){
-    liveState = 'err'; toast('금액을 불러오지 못했어요. 눈 아이콘을 다시 눌러 주세요');
+    liveState = 'err'; S.show = false; toast('금액을 불러오지 못했어요. 눈 아이콘을 다시 눌러 주세요');
   }).then(function(){
     clearTimeout(tm); buildLive();
     if (FEED){ buildPosts(); buildTodos(); setStatus(); }
@@ -1575,8 +1598,8 @@ var VIEW_TITLE = { home:'', dash:'전체 대시보드', todo:'할 일', saved:'�
 
 /* 상단 오른쪽: 검색 · 금액 가림 · 설정 */
 function topBtnsHTML(){
-  return '<button class="ib" data-search aria-label="검색">' + ic('search') + '</button>'
-    + '<button class="ib" data-eye aria-label="개인 금액 보기" aria-pressed="' + !!S.show + '">' + (S.show ? ic('eye') : ic('eyeOff')) + '</button>'
+  return '<button class="ib" data-eye aria-label="개인 금액 보기" aria-pressed="' + !!S.show + '">' + (S.show ? ic('eye') : ic('eyeOff')) + '</button>'
+    + '<button class="ib" data-search aria-label="검색">' + ic('search') + '</button>'
     + '<button class="ib" data-set aria-label="설정">' + ic('gear') + '</button>';
 }
 function sheadHTML(){
@@ -1634,6 +1657,7 @@ function nowHTML(){
       var rs = String(l.s).replace(/^-/, '△');
       rate = ' <span class="now-rate fnum amt ' + (l.sc || '') + '">(' + E(rs) + ')</span>';
     }
+    if (l.goal) rate = ' <span class="now-rate note">목표 달성률 <b class="amt fnum">' + E(l.goal) + '</b></span>';
     var val = '<span class="now-v' + (dir ? ' ' + dir : '') + '"><span class="now-amt">'
       + (dir === 'dn' ? '<span class="tri" aria-hidden="true">△</span>' : dir === 'up' ? '<span class="tri" aria-hidden="true">▲</span>' : '')
       + '<span class="amt fnum">' + E(v) + '</span></span>' + rate + '</span>';
@@ -1641,15 +1665,9 @@ function nowHTML(){
     if (l.sc){
       sub = (l.note ? '<span class="now-d amt">' + E(l.note) + '</span>' : '')
         + (l.d ? '<span class="now-d fnum">' + E(l.d) + '</span>' : '');
-    } else {
-      sub = '<span class="now-d">' + E(l.s) + '</span>';
-    }
-    var goal = '';
-    if (l.k === '현금성 자산'){
-      goal = '<span class="now-s now-goal"><span class="now-d">자산관리 목표 달성률 <b class="amt fnum">' + E(l.goal) + '</b></span></span>';
-    }
+    } else sub = '<span class="now-d">' + E(l.s) + '</span>';
     return '<div class="now-cell">'
-      + '<span class="now-l">' + E(l.k) + '</span>' + val + '<span class="now-s">' + sub + '</span>' + goal + '</div>';
+      + '<span class="now-l">' + E(l.k) + '</span>' + val + '<span class="now-s">' + sub + '</span></div>';
   }
   return '<section class="now' + (S.nowOpen ? ' open' : '') + '" id="now" aria-label="지금 상태">'
     + '<div class="now-av" aria-hidden="true">B</div>'
@@ -2035,13 +2053,12 @@ function syncEye(){
 }
 function toggleEye(){
   /* 금액을 아직 받지 않았으면 로그인 서버에 다녀온다(로그인된 기기는 바로 돌아온다) */
-  if (!LIVE){
-    if (liveState === 'load') return;
-    persist();
+  if (!LIVE && liveState !== 'load'){
+    S.hide = false; persist();
     try { sessionStorage.setItem('dashhome-view', S.view); } catch(_){}
     location.href = AUTH + '/go/home'; return;
   }
-  S.show = !S.show; syncEye();
+  S.show = !S.show; S.hide = !S.show; syncEye(); /* 직접 가리면 다음에 열 때도 가려 둔다 */
 }
 
 /* ---------- theme ---------- */
@@ -3271,21 +3288,38 @@ document.addEventListener('error', function(e){ if (e.target && e.target.tagName
 var leftAt = 0, leftDay = '';
 document.addEventListener('visibilitychange', function(){
   if (document.hidden){ leftAt = Date.now(); leftDay = today(); persist(); return; }
-  if (leftAt && (Date.now() - leftAt > 18e5 || leftDay !== today())){ NEWBIE = false; loadFeed(); }
+  if (leftAt && (Date.now() - leftAt > 18e5 || leftDay !== today())){
+    NEWBIE = false;
+    if (getAuto() !== '1' || S.searchOpen || !$('#layer').hidden){ loadFeed(); return; }
+    persist(); ss('dashhome-view', S.view);
+    autoLogin().catch(loadFeed);
+  }
 });
 
 /* go */
-var homeTok = grab(location.hash, /^#home=([\w.\-]+)$/);
+var homeTok = grab(location.hash, /^#home=([\w.\-]+)$/) || '';
+var started = false;
+function start(){
+  if (started) return; started = true;
+  loadState(); NEWBIE = FIRST;
+  buildLive(); setStatus();
+  maybeIntro();
+  if (homeTok.indexOf('.') > 0) loadLive(homeTok);
+  else if (homeTok === 'none'){
+    if (getAuto() === '1') toast('로그인이 끝났어요. 눈 아이콘을 눌러 다시 로그인해 주세요');
+    setAuto('0');
+  } else if (homeTok) liveState = 'err';
+  render();
+  loadFeed();
+}
 if (homeTok){
   history.replaceState(null, '', location.pathname);
-  try { var bv = sessionStorage.getItem('dashhome-view'); if (own(VIEW_TITLE, bv)) S.view = bv; sessionStorage.removeItem('dashhome-view'); } catch(_){}
+  var bv = ss('dashhome-view'); if (own(VIEW_TITLE, bv)) S.view = bv;
+  ss('dashhome-view', null);
 }
-loadState(); NEWBIE = FIRST;
-buildLive(); setStatus();
-maybeIntro();
-if (homeTok) loadLive(homeTok);
-render();
-loadFeed();
+/* 다녀오다 멈춘 적이 있으면(뒤로 가기 등) 이번에는 이동하지 않는다 */
+var bounced = ss('dashhome-bounce'); ss('dashhome-bounce', null);
+if (homeTok || bounced) start(); else autoLogin().then(function(){ setTimeout(start, 3000); }, start); /* 이동이 끝내 안 되면 로그인 없이 연다 */
 })();
 </script>
 </body>
