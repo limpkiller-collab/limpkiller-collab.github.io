@@ -1,34 +1,34 @@
 {
- "checked": "2026-12-25T04:29:50+09:00",
+ "checked": "2026-12-25T11:44:45+09:00",
  "sources": {
   "market": {
    "ok": true,
-   "at": "2026-12-25T04:29:42+09:00",
-   "latest": "2026-12-24"
+   "at": "2026-12-25T11:44:39+09:00",
+   "latest": "2026-12-25"
   },
   "realestate": {
    "ok": true,
-   "at": "2026-12-25T04:29:42+09:00",
+   "at": "2026-12-25T11:44:39+09:00",
    "latest": "2026-12-24"
   },
   "archive": {
    "ok": true,
-   "at": "2026-12-25T04:29:42+09:00",
-   "latest": "2026-12-24"
+   "at": "2026-12-25T11:44:39+09:00",
+   "latest": "2026-12-25"
   },
   "podcast": {
    "ok": true,
-   "at": "2026-12-25T04:29:42+09:00",
-   "latest": "2026-12-24"
+   "at": "2026-12-25T11:44:39+09:00",
+   "latest": "2026-12-25"
   },
   "recommend": {
    "ok": true,
-   "at": "2026-12-25T04:29:42+09:00",
-   "latest": "2026-12-19"
+   "at": "2026-12-25T11:44:39+09:00",
+   "latest": "2026-12-25"
   },
   "travel": {
    "ok": true,
-   "at": "2026-12-25T04:29:42+09:00",
+   "at": "2026-12-25T11:44:39+09:00",
    "latest": "2026-12-05"
   }
  },
@@ -134,6 +134,121 @@
   }
  ],
  "posts": [
+  {
+   "id": "mv:2026-12-25",
+   "app": "market",
+   "cat": "invest",
+   "ev": 1,
+   "date": "2026-12-25",
+   "when": "급등락",
+   "imp": 2,
+   "t": "NuScale Power +5.94%",
+   "u": "https://limpkiller-collab.github.io/earnings-briefing/#movers",
+   "go": "급등락 모두",
+   "kind": "movers",
+   "list": [
+    {
+     "t": "SMR",
+     "n": "NuScale Power",
+     "c": 5.94,
+     "cl": "+5.94%",
+     "p": "$3.03",
+     "w": "변동성",
+     "s": [
+      3.48,
+      3.72,
+      3.85,
+      3.84,
+      3.91,
+      3.56,
+      3.24,
+      3.22,
+      3.07,
+      2.78,
+      2.74,
+      2.78,
+      2.72,
+      2.65,
+      2.68,
+      3.1,
+      3.01,
+      2.73,
+      2.86,
+      3.03
+     ],
+     "o": "이틀 연속 올라 12월 18일 종가 $3.10 바로 아래예요. 회사 뉴스는 찾지 못했어요.",
+     "u": "https://limpkiller-collab.github.io/earnings-briefing/%EA%B8%89%EB%93%B1%EB%9D%BD/%EA%B8%89%EB%93%B1%EB%9D%BD_SMR_2026.12.19.html"
+    }
+   ]
+  },
+  {
+   "app": "archive",
+   "cat": "know",
+   "ev": 0,
+   "date": "2026-12-25",
+   "when": "새 카드",
+   "imp": 2,
+   "go": "카드 열기",
+   "id": "arc:scrap-20261225-japanese-aesthetic-ux-prompts",
+   "t": "화면을 비우는 UX 프롬프트를 위한 일본 디자인 원칙",
+   "s": "일본 전통 미학 개념을 AI 프롬프트에 활용해 화면을 간결하고 직관적으로 구성하는 UX 디자인 원칙을 소개한다.",
+   "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-japanese-aesthetic-ux-prompts.html",
+   "kind": "photo",
+   "i": "/knowledge-archive/covers/scrap-20261225-japanese-aesthetic-ux-prompts.jpg"
+  },
+  {
+   "id": "pod:3k2CwBRwmEgbUtNP6DMX5w",
+   "app": "podcast",
+   "cat": "know",
+   "ev": 0,
+   "date": "2026-12-25",
+   "when": "미국 시장",
+   "imp": 2,
+   "t": "산타 랠리는 열렸지만, 칩 법안이 장 뒤에 남았다",
+   "s": "매크로: 10년물 5.03%, 1월 인상 반영 / 실적·기업: 대형 플랫폼·금융 주도 / 산업·테마: 미중 휴전 연장, 칩 법안 서명 의사",
+   "u": "https://open.spotify.com/episode/3k2CwBRwmEgbUtNP6DMX5w",
+   "go": "Spotify에서 듣기",
+   "ep": {
+    "s": "미국 시장",
+    "t": "출근길 5분 미국 시장: 산타 랠리는 열렸지만, 칩 법안이 장 뒤에 남았다",
+    "u": "https://open.spotify.com/episode/3k2CwBRwmEgbUtNP6DMX5w",
+    "len": "5분"
+   }
+  },
+  {
+   "id": "rec:2026-12-25:3:0",
+   "app": "recommend",
+   "cat": "know",
+   "ev": 0,
+   "date": "2026-12-25",
+   "when": "주말 추천",
+   "imp": 2,
+   "t": "이번 주말 볼거리 3편",
+   "u": "https://limpkiller-collab.github.io/recommendations/",
+   "kind": "shelf",
+   "go": "추천 목록",
+   "mo": [
+    {
+     "t": "클리프 부스의 더 뻔뻔한 모험",
+     "r": "로튼토마토 평론가 78%",
+     "i": "",
+     "u": "https://www.rottentomatoes.com/m/the_further_mis-adventures_of_cliff_booth"
+    },
+    {
+     "t": "더 드라마",
+     "r": "네이버 관람객 8.3점",
+     "i": "",
+     "u": "https://www.topstarnews.net/news/articleView.html?idxno=16303093"
+    },
+    {
+     "t": "크로스 2",
+     "r": "",
+     "i": "",
+     "u": "https://www.diarypoint.com/news/articleView.html?idxno=8402"
+    }
+   ],
+   "bk": []
+  },
   {
    "id": "re:202610:fd62bd8d",
    "app": "realestate",
@@ -5642,7 +5757,7 @@
    ]
   }
  ],
- "updated": "2026-12-25T01:50:25+09:00",
+ "updated": "2026-12-25T11:44:39+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
@@ -5650,11 +5765,11 @@
  },
  "latestByApp": {
   "market": {
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "tag": "급등락"
   },
   "archive": {
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "tag": "아카이브"
   },
   "realestate": {
@@ -5663,6 +5778,28 @@
   }
  },
  "items": [
+  {
+   "id": "mover:SMR:2026-12-25",
+   "source": "market",
+   "tag": "급등락",
+   "cat": "invest",
+   "date": "2026-12-25",
+   "title": "SMR +5.94% ($3.03) · 변동성 (📎 후속)",
+   "summary": "이틀 연속 올라 12월 18일 종가 $3.10 바로 아래예요. 회사 뉴스는 찾지 못했어요.",
+   "tone": "up",
+   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_SMR_2026.12.19.html"
+  },
+  {
+   "id": "arch:scrap-20261225-japanese-aesthetic-ux-prompts:2026-12-25",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-25",
+   "title": "화면을 비우는 UX 프롬프트를 위한 일본 디자인 원칙",
+   "summary": "일본 전통 미학 개념을 AI 프롬프트에 활용해 화면을 간결하고 직관적으로 구성하는 UX 디자인 원칙을 소개한다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-japanese-aesthetic-ux-prompts.html"
+  },
   {
    "id": "mover:CRWV:2026-12-24",
    "source": "market",
@@ -5695,17 +5832,6 @@
    "summary": "양자주가 함께 내렸어요. 12월 18일 종가보다 15.0% 낮고 11월 30일 $26.26은 지켰어요.",
    "tone": "down",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
-  },
-  {
-   "id": "mover:NVDA:2026-12-24",
-   "source": "market",
-   "tag": "급등락",
-   "cat": "invest",
-   "date": "2026-12-24",
-   "title": "NVDA +4.36% ($140.81) · 칩 구매 보도 (📎 후속)",
-   "summary": "스페이스X의 칩 구매 보도에 전날 낙폭을 거의 되찾았어요.",
-   "tone": "up",
-   "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.23.html"
   },
   {
    "id": "arch:scrap-20261224-ui-interaction-components:2026-12-24",
@@ -5750,17 +5876,6 @@
    "summary": "성장률 4.3%는 그대로예요. 소비가 깎인 만큼 설비투자와 소득이 메웠어요.",
    "tone": "info",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/경제지표/경제지표_GDP_3RD_2026.3Q_2026.12.23.html"
-  },
-  {
-   "id": "arch:scrap-20261223-voice-control-phone-stardive-joyride:2026-12-23",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-12-23",
-   "title": "말로 스마트폰을 제어하는 AI 에이전트 및 음성 도구 설정 가이드",
-   "summary": "자연어 음성 명령을 통해 화면을 인식하고 앱을 자동으로 조작해 주는 스타다이브(iOS)와 Joyride(안드로이드) 등 AI 자동화 도구의 설치 및 활용법을 소개한다.",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261223-voice-control-phone-stardive-joyride.html"
   },
   {
    "id": "re:volume:41117:202610:33f4195e",
