@@ -1,34 +1,34 @@
 {
- "checked": "2026-12-26T04:16:43+09:00",
+ "checked": "2026-12-26T07:00:33+09:00",
  "sources": {
   "market": {
    "ok": true,
-   "at": "2026-12-26T04:16:36+09:00",
+   "at": "2026-12-26T07:00:27+09:00",
    "latest": "2026-12-25"
   },
   "realestate": {
    "ok": true,
-   "at": "2026-12-26T04:16:36+09:00",
+   "at": "2026-12-26T07:00:27+09:00",
    "latest": "2026-12-24"
   },
   "archive": {
    "ok": true,
-   "at": "2026-12-26T04:16:36+09:00",
+   "at": "2026-12-26T07:00:27+09:00",
    "latest": "2026-12-26"
   },
   "podcast": {
    "ok": true,
-   "at": "2026-12-26T04:16:36+09:00",
-   "latest": "2026-12-25"
+   "at": "2026-12-26T07:00:27+09:00",
+   "latest": "2026-12-26"
   },
   "recommend": {
    "ok": true,
-   "at": "2026-12-26T04:16:36+09:00",
+   "at": "2026-12-26T07:00:27+09:00",
    "latest": "2026-12-25"
   },
   "travel": {
    "ok": true,
-   "at": "2026-12-26T04:16:36+09:00",
+   "at": "2026-12-26T07:00:27+09:00",
    "latest": "2026-12-05"
   }
  },
@@ -148,6 +148,25 @@
    "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261226-ai-ux-design-prompt-terms.html",
    "kind": "photo",
    "i": "/knowledge-archive/covers/scrap-20261226-ai-ux-design-prompt-terms.jpg"
+  },
+  {
+   "id": "pod:16mpGbRSh0Kb4rL2KRNvRB",
+   "app": "podcast",
+   "cat": "know",
+   "ev": 0,
+   "date": "2026-12-26",
+   "when": "딥다이브",
+   "imp": 2,
+   "t": "워크아웃 4년 연장의 조건, 석유 최고가격 청구서 2조 원",
+   "s": "1부 심층: 기촉법 4년 연장·개편 숙제, 석유 최고가격·보전 2조 / 2부 추가 이슈: 국민연금 국내주식 상단, 소비심리 8개월 최저, 관세청 해킹 86만 명, 주택연금·안심신탁 연계, 청년 버팀목 만 39세",
+   "u": "https://open.spotify.com/episode/16mpGbRSh0Kb4rL2KRNvRB",
+   "go": "Spotify에서 듣기",
+   "ep": {
+    "s": "딥다이브",
+    "t": "출근길 딥다이브 15분: 워크아웃 4년 연장의 조건, 석유 최고가격 청구서 2조 원",
+    "u": "https://open.spotify.com/episode/16mpGbRSh0Kb4rL2KRNvRB",
+    "len": "15분"
+   }
   },
   {
    "id": "mv:2026-12-25",
