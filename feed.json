@@ -1,34 +1,34 @@
 {
- "checked": "2026-12-25T11:44:45+09:00",
+ "checked": "2026-12-25T15:28:53+09:00",
  "sources": {
   "market": {
    "ok": true,
-   "at": "2026-12-25T11:44:39+09:00",
+   "at": "2026-12-25T15:28:47+09:00",
    "latest": "2026-12-25"
   },
   "realestate": {
    "ok": true,
-   "at": "2026-12-25T11:44:39+09:00",
+   "at": "2026-12-25T15:28:47+09:00",
    "latest": "2026-12-24"
   },
   "archive": {
    "ok": true,
-   "at": "2026-12-25T11:44:39+09:00",
+   "at": "2026-12-25T15:28:47+09:00",
    "latest": "2026-12-25"
   },
   "podcast": {
    "ok": true,
-   "at": "2026-12-25T11:44:39+09:00",
+   "at": "2026-12-25T15:28:47+09:00",
    "latest": "2026-12-25"
   },
   "recommend": {
    "ok": true,
-   "at": "2026-12-25T11:44:39+09:00",
+   "at": "2026-12-25T15:28:47+09:00",
    "latest": "2026-12-25"
   },
   "travel": {
    "ok": true,
-   "at": "2026-12-25T11:44:39+09:00",
+   "at": "2026-12-25T15:28:47+09:00",
    "latest": "2026-12-05"
   }
  },
@@ -188,13 +188,31 @@
    "date": "2026-12-25",
    "when": "새 카드",
    "imp": 2,
-   "go": "카드 열기",
-   "id": "arc:scrap-20261225-japanese-aesthetic-ux-prompts",
-   "t": "화면을 비우는 UX 프롬프트를 위한 일본 디자인 원칙",
-   "s": "일본 전통 미학 개념을 AI 프롬프트에 활용해 화면을 간결하고 직관적으로 구성하는 UX 디자인 원칙을 소개한다.",
-   "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-japanese-aesthetic-ux-prompts.html",
-   "kind": "photo",
-   "i": "/knowledge-archive/covers/scrap-20261225-japanese-aesthetic-ux-prompts.jpg"
+   "go": "아카이브",
+   "id": "arc:2026-12-25:3",
+   "t": "새로 담은 지식 카드 3장",
+   "u": "https://limpkiller-collab.github.io/knowledge-archive/",
+   "kind": "covers",
+   "list": [
+    {
+     "t": "서비스 완성도를 높이는 UI 마이크로 인터랙션 디테일 10선",
+     "s": "작은 모션과 시각적 피드백 디테일을 활용해 서비스의 사용자 경험과 완성도를 한 단계 끌어올리는 10가지 UI 인터랙션 팁을 소개한다.",
+     "i": "/knowledge-archive/covers/scrap-20261225-ui-micro-interaction-details.jpg",
+     "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-ui-micro-interaction-details.html"
+    },
+    {
+     "t": "AI 도구 뮤즈를 활용해 여행 사진을 영상으로 변환하기",
+     "s": "뉴욕 여행에서 촬영한 일몰 사진 4장을 AI 도구 뮤즈에 입력하여 이질감 없이 자연스러운 8초 분량의 영상을 제작한 활용 사례이다.",
+     "i": "/knowledge-archive/covers/scrap-20261225-photo-to-video-ai.jpg",
+     "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-photo-to-video-ai.html"
+    },
+    {
+     "t": "화면을 비우는 UX 프롬프트를 위한 일본 디자인 원칙",
+     "s": "일본 전통 미학 개념을 AI 프롬프트에 활용해 화면을 간결하고 직관적으로 구성하는 UX 디자인 원칙을 소개한다.",
+     "i": "/knowledge-archive/covers/scrap-20261225-japanese-aesthetic-ux-prompts.jpg",
+     "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-japanese-aesthetic-ux-prompts.html"
+    }
+   ]
   },
   {
    "id": "pod:3k2CwBRwmEgbUtNP6DMX5w",
@@ -231,19 +249,19 @@
     {
      "t": "클리프 부스의 더 뻔뻔한 모험",
      "r": "로튼토마토 평론가 78%",
-     "i": "",
+     "i": "/recommendations/assets/movie-cliff-booth.jpg",
      "u": "https://www.rottentomatoes.com/m/the_further_mis-adventures_of_cliff_booth"
     },
     {
      "t": "더 드라마",
      "r": "네이버 관람객 8.3점",
-     "i": "",
+     "i": "/recommendations/assets/movie-the-drama.jpg",
      "u": "https://www.topstarnews.net/news/articleView.html?idxno=16303093"
     },
     {
      "t": "크로스 2",
      "r": "",
-     "i": "",
+     "i": "/recommendations/assets/movie-cross-2.jpg",
      "u": "https://www.diarypoint.com/news/articleView.html?idxno=8402"
     }
    ],
@@ -5757,7 +5775,7 @@
    ]
   }
  ],
- "updated": "2026-12-25T11:44:39+09:00",
+ "updated": "2026-12-25T15:28:47+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
@@ -5788,6 +5806,28 @@
    "summary": "이틀 연속 올라 12월 18일 종가 $3.10 바로 아래예요. 회사 뉴스는 찾지 못했어요.",
    "tone": "up",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_SMR_2026.12.19.html"
+  },
+  {
+   "id": "arch:scrap-20261225-ui-micro-interaction-details:2026-12-25",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-25",
+   "title": "서비스 완성도를 높이는 UI 마이크로 인터랙션 디테일 10선",
+   "summary": "작은 모션과 시각적 피드백 디테일을 활용해 서비스의 사용자 경험과 완성도를 한 단계 끌어올리는 10가지 UI 인터랙션 팁을 소개한다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-ui-micro-interaction-details.html"
+  },
+  {
+   "id": "arch:scrap-20261225-photo-to-video-ai:2026-12-25",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-25",
+   "title": "AI 도구 뮤즈를 활용해 여행 사진을 영상으로 변환하기",
+   "summary": "뉴욕 여행에서 촬영한 일몰 사진 4장을 AI 도구 뮤즈에 입력하여 이질감 없이 자연스러운 8초 분량의 영상을 제작한 활용 사례이다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-photo-to-video-ai.html"
   },
   {
    "id": "arch:scrap-20261225-japanese-aesthetic-ux-prompts:2026-12-25",
@@ -5832,28 +5872,6 @@
    "summary": "양자주가 함께 내렸어요. 12월 18일 종가보다 15.0% 낮고 11월 30일 $26.26은 지켰어요.",
    "tone": "down",
    "url": "https://limpkiller-collab.github.io/earnings-briefing/급등락/급등락_MARKET_2026.12.18.html"
-  },
-  {
-   "id": "arch:scrap-20261224-ui-interaction-components:2026-12-24",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-12-24",
-   "title": "UX/UI 주요 알림 및 인터랙션 컴포넌트 8가지",
-   "summary": "사용자 인터랙션 상황에 맞춰 사용되는 토스트, 스낵바, 모달 등 8가지 대표적인 UI 컴포넌트와 구체적 활용 예시를 설명한다.",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261224-ui-interaction-components.html"
-  },
-  {
-   "id": "arch:scrap-20261224-muse-claude-code-setup:2026-12-24",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-12-24",
-   "title": "뮤즈(Muse)에 클로드 코드(Claude Code) 설치하고 연동하는 방법",
-   "summary": "이용자별 독립 클라우드 환경을 제공하는 메타 뮤즈에 클로드 코드를 설치해 백그라운드 업무를 자동으로 위임하는 방법과 설치 팁을 안내한다.",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261224-muse-claude-code-setup.html"
   },
   {
    "id": "macro:PCE:2026-12-23",
