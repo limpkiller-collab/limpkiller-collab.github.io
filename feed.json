@@ -1,47 +1,38 @@
 {
- "checked": "2026-12-25T23:00:33+09:00",
+ "checked": "2026-12-26T01:50:30+09:00",
  "sources": {
   "market": {
    "ok": true,
-   "at": "2026-12-25T23:00:26+09:00",
+   "at": "2026-12-26T01:50:23+09:00",
    "latest": "2026-12-25"
   },
   "realestate": {
    "ok": true,
-   "at": "2026-12-25T23:00:26+09:00",
+   "at": "2026-12-26T01:50:23+09:00",
    "latest": "2026-12-24"
   },
   "archive": {
    "ok": true,
-   "at": "2026-12-25T23:00:26+09:00",
-   "latest": "2026-12-25"
+   "at": "2026-12-26T01:50:23+09:00",
+   "latest": "2026-12-26"
   },
   "podcast": {
    "ok": true,
-   "at": "2026-12-25T23:00:26+09:00",
+   "at": "2026-12-26T01:50:23+09:00",
    "latest": "2026-12-25"
   },
   "recommend": {
    "ok": true,
-   "at": "2026-12-25T23:00:26+09:00",
+   "at": "2026-12-26T01:50:23+09:00",
    "latest": "2026-12-25"
   },
   "travel": {
    "ok": true,
-   "at": "2026-12-25T23:00:26+09:00",
+   "at": "2026-12-26T01:50:23+09:00",
    "latest": "2026-12-05"
   }
  },
  "todos": [
-  {
-   "id": "rec:2026-12-25:m",
-   "app": "recommend",
-   "type": "추천 공개",
-   "date": "2026-12-25",
-   "time": "08:00",
-   "t": "넷플릭스 영화 3편 추천",
-   "ref": "rec:"
-  },
   {
    "id": "rec:2026-12-26:b",
    "app": "recommend",
@@ -131,9 +122,33 @@
    "time": "",
    "t": "Alphabet 실적 발표(예상일)",
    "ref": "earn:GOOGL:"
+  },
+  {
+   "id": "earn:KO:2027-02-09",
+   "app": "market",
+   "type": "실적 일정",
+   "date": "2027-02-09",
+   "time": "",
+   "t": "Coca-Cola 실적 발표(예상일)",
+   "ref": "earn:KO:"
   }
  ],
  "posts": [
+  {
+   "app": "archive",
+   "cat": "know",
+   "ev": 0,
+   "date": "2026-12-26",
+   "when": "새 카드",
+   "imp": 2,
+   "go": "카드 열기",
+   "id": "arc:scrap-20261226-ai-ux-design-prompt-terms",
+   "t": "AI 프롬프트에 활용하기 좋은 정확한 UX 디자인 용어 7가지",
+   "s": "AI에게 모호하게 요청하는 대신 비주얼 하이어라키, 그리드 정렬 등 정확한 UX 용어를 사용하면 원하는 디자인 결과를 효과적으로 얻을 수 있습니다.",
+   "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261226-ai-ux-design-prompt-terms.html",
+   "kind": "photo",
+   "i": "/knowledge-archive/covers/scrap-20261226-ai-ux-design-prompt-terms.jpg"
+  },
   {
    "id": "mv:2026-12-25",
    "app": "market",
@@ -5474,321 +5489,22 @@
    "vl": "가속",
    "sp": "속보치 +0.9%p",
    "tone": "u"
-  },
-  {
-   "id": "mv:2026-11-25",
-   "app": "market",
-   "cat": "invest",
-   "ev": 0,
-   "date": "2026-11-25",
-   "when": "급등락",
-   "imp": 3,
-   "t": "시장과 보유 종목이 크게 움직였어요",
-   "u": "https://limpkiller-collab.github.io/earnings-briefing/#movers",
-   "go": "급등락 모두",
-   "kind": "movers",
-   "list": [
-    {
-     "t": "AI 투자 수익성 의심 5종목",
-     "n": "AI 투자 수익성 의심 5종목",
-     "c": -11.85,
-     "cl": "-11.85%",
-     "p": "CRWV $42.61 · 나스닥 -1.48%",
-     "w": "가이던스 실망",
-     "s": [
-      63.93,
-      60.74,
-      54.87,
-      50.15,
-      53.74,
-      48.42,
-      43.66,
-      46.4,
-      48.98,
-      48.73,
-      60.77,
-      56.6,
-      53.13,
-      49.88,
-      49.89,
-      47.83,
-      44.91,
-      39.51,
-      48.33,
-      42.61
-     ],
-     "o": "아날로그디바이스·HPE 가이던스에 AI 투자 수익성 의심이 번져 보유 5종목이 4~12% 빠졌어요.",
-     "u": "https://limpkiller-collab.github.io/earnings-briefing/%EA%B8%89%EB%93%B1%EB%9D%BD/%EA%B8%89%EB%93%B1%EB%9D%BD_MARKET_2026.11.25.html"
-    },
-    {
-     "t": "CRWV",
-     "n": "CoreWeave",
-     "c": -11.85,
-     "cl": "-11.85%",
-     "p": "$42.61 · SMH -7.26%",
-     "w": "가이던스 실망",
-     "s": [
-      63.93,
-      60.74,
-      54.87,
-      50.15,
-      53.74,
-      48.42,
-      43.66,
-      46.4,
-      48.98,
-      48.73,
-      60.77,
-      56.6,
-      53.13,
-      49.88,
-      49.89,
-      47.83,
-      44.91,
-      39.51,
-      48.33,
-      42.61
-     ],
-     "o": "어제 오른 22.32%를 하루 만에 더 크게 반납하고 11월 20일 저점 쪽으로 돌아섰어요.",
-     "u": "https://limpkiller-collab.github.io/earnings-briefing/%EA%B8%89%EB%93%B1%EB%9D%BD/%EA%B8%89%EB%93%B1%EB%9D%BD_MARKET_2026.11.25.html"
-    },
-    {
-     "t": "MU",
-     "n": "Micron",
-     "c": -11.01,
-     "cl": "-11.01%",
-     "p": "$629.79 · AMD -8.86%",
-     "w": "가이던스 실망",
-     "s": [
-      983.23,
-      934.27,
-      884.74,
-      833.59,
-      855.1,
-      795.23,
-      656.39,
-      690,
-      733.15,
-      725.11,
-      811.3,
-      798.44,
-      778.31,
-      719.02,
-      712.42,
-      705.27,
-      690.44,
-      594.51,
-      707.7,
-      629.79
-     ],
-     "o": "반도체 ETF가 어제 상승분 절반을 반납하는 사이 메모리가 가장 크게 밀렸어요.",
-     "u": "https://limpkiller-collab.github.io/earnings-briefing/%EA%B8%89%EB%93%B1%EB%9D%BD/%EA%B8%89%EB%93%B1%EB%9D%BD_MARKET_2026.11.25.html"
-    },
-    {
-     "t": "SMR",
-     "n": "NuScale Power",
-     "c": -6.52,
-     "cl": "-6.52%",
-     "p": "$3.30 · 나스닥 -1.48%",
-     "w": "가이던스 실망",
-     "s": [
-      5.67,
-      5.92,
-      5.62,
-      5.35,
-      5.37,
-      5.13,
-      4.37,
-      5.08,
-      5.44,
-      5.22,
-      5.23,
-      4.82,
-      4.66,
-      4.27,
-      4.09,
-      3.91,
-      3.81,
-      3.36,
-      3.53,
-      3.3
-     ],
-     "o": "AI 설비 투자 기대가 식자 이익이 먼 소형 성장주부터 11월 저점을 다시 깼어요.",
-     "u": "https://limpkiller-collab.github.io/earnings-briefing/%EA%B8%89%EB%93%B1%EB%9D%BD/%EA%B8%89%EB%93%B1%EB%9D%BD_MARKET_2026.11.25.html"
-    },
-    {
-     "t": "NVDA",
-     "n": "NVIDIA",
-     "c": -5.86,
-     "cl": "-5.86%",
-     "p": "$155.38 · 거래량 1.14배",
-     "w": "가이던스 실망",
-     "s": [
-      215.38,
-      213.66,
-      204.64,
-      202.06,
-      206.69,
-      200.13,
-      181.6,
-      186.64,
-      178.67,
-      168.89,
-      173.73,
-      166.19,
-      162.85,
-      156.14,
-      155.46,
-      150.96,
-      145.98,
-      125.53,
-      165.05,
-      155.38
-     ],
-     "o": "어제 31.48% 급등을 되돌렸어요. 거래량 2배 구간도 이틀 만에 끊겼어요.",
-     "u": "https://limpkiller-collab.github.io/earnings-briefing/%EA%B8%89%EB%93%B1%EB%9D%BD/%EA%B8%89%EB%93%B1%EB%9D%BD_MARKET_2026.11.25.html"
-    },
-    {
-     "t": "IONQ",
-     "n": "IonQ",
-     "c": -4.03,
-     "cl": "-4.03%",
-     "p": "$22.40 · 나스닥 -1.48%",
-     "w": "가이던스 실망",
-     "s": [
-      32.43,
-      31.72,
-      30.04,
-      28.17,
-      29.99,
-      29.54,
-      26.43,
-      32.62,
-      35.34,
-      34.99,
-      34.06,
-      30.86,
-      28.88,
-      26.45,
-      24.84,
-      23.48,
-      22.71,
-      20.72,
-      23.34,
-      22.4
-     ],
-     "o": "반도체 동반 하락에 휩쓸려 1년 최저 구간으로 다시 내려왔어요.",
-     "u": "https://limpkiller-collab.github.io/earnings-briefing/%EA%B8%89%EB%93%B1%EB%9D%BD/%EA%B8%89%EB%93%B1%EB%9D%BD_MARKET_2026.11.25.html"
-    },
-    {
-     "t": "ABBV",
-     "n": "AbbVie",
-     "c": 4.1,
-     "cl": "+4.10%",
-     "p": "$300.28 · XLV +2.95%",
-     "w": "FDA 승인",
-     "s": [
-      285.99,
-      290.79,
-      294.89,
-      288.84,
-      286,
-      294.83,
-      288.24,
-      291.31,
-      293.3,
-      293.89,
-      294.98,
-      294.45,
-      295.03,
-      294.55,
-      292.82,
-      286.01,
-      283.54,
-      286.2,
-      288.45,
-      300.28
-     ],
-     "o": "린보크가 백반증 첫 전신 치료제로 FDA 승인을 받아 처음 $300을 넘었어요.",
-     "u": "https://limpkiller-collab.github.io/earnings-briefing/%EA%B8%89%EB%93%B1%EB%9D%BD/%EA%B8%89%EB%93%B1%EB%9D%BD_ABBV_2026.11.25.html"
-    },
-    {
-     "t": "SK하이닉스",
-     "n": "SK하이닉스",
-     "c": 6.73,
-     "cl": "+6.73%",
-     "p": "1,158,000원 · 코스피 +6.32%",
-     "w": "CEO 복귀",
-     "s": [
-      1487000,
-      1526000,
-      1418000,
-      1472000,
-      1398000,
-      1396000,
-      1264000,
-      1132000,
-      1136000,
-      1212000,
-      1277000,
-      1254000,
-      1216000,
-      1120000,
-      1098000,
-      1144000,
-      1183000,
-      1113000,
-      1085000,
-      1158000
-     ],
-     "o": "젠슨 황 복귀 랠리를 하루 늦게 반영했어요. 코스피도 5,000선을 되찾았어요.",
-     "u": "https://limpkiller-collab.github.io/earnings-briefing/%EA%B8%89%EB%93%B1%EB%9D%BD/%EA%B8%89%EB%93%B1%EB%9D%BD_MARKET_2026.11.24.html"
-    }
-   ],
-   "why": "보유 종목이 10% 넘게 움직였어요"
-  },
-  {
-   "app": "archive",
-   "cat": "know",
-   "ev": 0,
-   "date": "2026-11-25",
-   "when": "새 카드",
-   "imp": 2,
-   "go": "아카이브",
-   "id": "arc:2026-11-25:2",
-   "t": "새로 담은 지식 카드 2장",
-   "u": "https://limpkiller-collab.github.io/knowledge-archive/",
-   "kind": "covers",
-   "list": [
-    {
-     "t": "50년 차 공장 사장이 알려주는 바지 옷걸이에 거는 법",
-     "s": "바지 한쪽 다리를 옷걸이에 걸고 다른 쪽을 덮어 접은 뒤 허리를 들어 다시 접으면 바지가 엮여 당겨도 빠지지 않는다.",
-     "i": "/knowledge-archive/covers/scrap-20261125-hang-pants-on-hanger-tip.jpg",
-     "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261125-hang-pants-on-hanger-tip.html"
-    },
-    {
-     "t": "무신사 무진장 블랙프라이데이 신발 브랜드 추천 정리",
-     "s": "무신사 무진장 겨울 블랙프라이데이 기간에 챙기기 좋은 신발 브랜드를 스니커즈·방한화·더비·구동화·워커·로퍼 종류별로 정리한 내용이다.",
-     "i": "/knowledge-archive/covers/scrap-20261125-musinsa-black-friday-shoes.jpg",
-     "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261125-musinsa-black-friday-shoes.html"
-    }
-   ]
   }
  ],
- "updated": "2026-12-25T15:28:47+09:00",
+ "updated": "2026-12-26T01:50:23+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
   "knowledge": 3
  },
  "latestByApp": {
+  "archive": {
+   "date": "2026-12-26",
+   "tag": "아카이브"
+  },
   "market": {
    "date": "2026-12-25",
    "tag": "급등락"
-  },
-  "archive": {
-   "date": "2026-12-25",
-   "tag": "아카이브"
   },
   "realestate": {
    "date": "2026-12-22",
@@ -5796,6 +5512,17 @@
   }
  },
  "items": [
+  {
+   "id": "arch:scrap-20261226-ai-ux-design-prompt-terms:2026-12-26",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-26",
+   "title": "AI 프롬프트에 활용하기 좋은 정확한 UX 디자인 용어 7가지",
+   "summary": "AI에게 모호하게 요청하는 대신 비주얼 하이어라키, 그리드 정렬 등 정확한 UX 용어를 사용하면 원하는 디자인 결과를 효과적으로 얻을 수 있습니다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261226-ai-ux-design-prompt-terms.html"
+  },
   {
    "id": "mover:SMR:2026-12-25",
    "source": "market",
@@ -5828,17 +5555,6 @@
    "summary": "뉴욕 여행에서 촬영한 일몰 사진 4장을 AI 도구 뮤즈에 입력하여 이질감 없이 자연스러운 8초 분량의 영상을 제작한 활용 사례이다.",
    "tone": "info",
    "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-photo-to-video-ai.html"
-  },
-  {
-   "id": "arch:scrap-20261225-japanese-aesthetic-ux-prompts:2026-12-25",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-12-25",
-   "title": "화면을 비우는 UX 프롬프트를 위한 일본 디자인 원칙",
-   "summary": "일본 전통 미학 개념을 AI 프롬프트에 활용해 화면을 간결하고 직관적으로 구성하는 UX 디자인 원칙을 소개한다.",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-japanese-aesthetic-ux-prompts.html"
   },
   {
    "id": "mover:CRWV:2026-12-24",
