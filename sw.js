@@ -12,7 +12,9 @@ self.addEventListener('notificationclick', (e) => {
   e.waitUntil(
     self.clients.matchAll({ type: 'window' }).then((list) => {
       const home = list.find((c) => new URL(c.url).pathname === '/');
-      return home ? home.focus() : self.clients.openWindow('/');
+      if (!home) return self.clients.openWindow('/');
+      home.postMessage('refresh');
+      return home.focus();
     })
   );
 });
