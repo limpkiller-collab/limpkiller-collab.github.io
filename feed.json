@@ -1,34 +1,34 @@
 {
- "checked": "2026-12-26T16:00:33+09:00",
+ "checked": "2026-12-26T17:00:34+09:00",
  "sources": {
   "market": {
    "ok": true,
-   "at": "2026-12-26T16:00:26+09:00",
+   "at": "2026-12-26T17:00:27+09:00",
    "latest": "2026-12-25"
   },
   "realestate": {
    "ok": true,
-   "at": "2026-12-26T16:00:26+09:00",
+   "at": "2026-12-26T17:00:27+09:00",
    "latest": "2026-12-26"
   },
   "archive": {
    "ok": true,
-   "at": "2026-12-26T16:00:26+09:00",
+   "at": "2026-12-26T17:00:27+09:00",
    "latest": "2026-12-26"
   },
   "podcast": {
    "ok": true,
-   "at": "2026-12-26T16:00:26+09:00",
+   "at": "2026-12-26T17:00:27+09:00",
    "latest": "2026-12-26"
   },
   "recommend": {
    "ok": true,
-   "at": "2026-12-26T16:00:26+09:00",
+   "at": "2026-12-26T17:00:27+09:00",
    "latest": "2026-12-26"
   },
   "travel": {
    "ok": true,
-   "at": "2026-12-26T16:00:26+09:00",
+   "at": "2026-12-26T17:00:27+09:00",
    "latest": "2026-12-05"
   }
  },
@@ -222,6 +222,21 @@
      "b": 180000
     }
    ]
+  },
+  {
+   "app": "archive",
+   "cat": "know",
+   "ev": 0,
+   "date": "2026-12-26",
+   "when": "새 카드",
+   "imp": 2,
+   "go": "카드 열기",
+   "id": "arc:scrap-20261226-toss-qna-2027-outlook",
+   "t": "토스증권 리서치센터 QnA 2027 연간 전망",
+   "s": "약 2,000명의 투자자 질문을 바탕으로 2027년을 '불확실성이 잦아들며 방향성을 찾아가는 해'로 진단하고, 미국·국내 증시와 AI·반도체·매크로 리스크 대응 전략을 정리한 연간 전망 보고서입니다.",
+   "u": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261226-toss-qna-2027-outlook.html",
+   "kind": "photo",
+   "i": "/knowledge-archive/covers/scrap-20261226-toss-qna-2027-outlook.jpg"
   },
   {
    "app": "archive",
@@ -5652,7 +5667,7 @@
    "tone": "u"
   }
  ],
- "updated": "2026-12-26T01:50:23+09:00",
+ "updated": "2026-12-26T17:00:27+09:00",
  "counts": {
   "invest": 11,
   "realestate": 5,
@@ -5673,6 +5688,17 @@
   }
  },
  "items": [
+  {
+   "id": "arch:scrap-20261226-toss-qna-2027-outlook:2026-12-26",
+   "source": "archive",
+   "tag": "아카이브",
+   "cat": "knowledge",
+   "date": "2026-12-26",
+   "title": "토스증권 리서치센터 QnA 2027 연간 전망",
+   "summary": "약 2,000명의 투자자 질문을 바탕으로 2027년을 &#x27;불확실성이 잦아들며 방향성을 찾아가는 해&#x27;로 진단하고, 미국·국내 증시와 AI·반도체·매크로 리스크 대응 전략을 정리한 연간 전망 보고서입니다.",
+   "tone": "info",
+   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261226-toss-qna-2027-outlook.html"
+  },
   {
    "id": "arch:scrap-20261226-ai-ux-design-prompt-terms:2026-12-26",
    "source": "archive",
@@ -5705,17 +5731,6 @@
    "summary": "작은 모션과 시각적 피드백 디테일을 활용해 서비스의 사용자 경험과 완성도를 한 단계 끌어올리는 10가지 UI 인터랙션 팁을 소개한다.",
    "tone": "info",
    "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-ui-micro-interaction-details.html"
-  },
-  {
-   "id": "arch:scrap-20261225-photo-to-video-ai:2026-12-25",
-   "source": "archive",
-   "tag": "아카이브",
-   "cat": "knowledge",
-   "date": "2026-12-25",
-   "title": "AI 도구 뮤즈를 활용해 여행 사진을 영상으로 변환하기",
-   "summary": "뉴욕 여행에서 촬영한 일몰 사진 4장을 AI 도구 뮤즈에 입력하여 이질감 없이 자연스러운 8초 분량의 영상을 제작한 활용 사례이다.",
-   "tone": "info",
-   "url": "https://limpkiller-collab.github.io/knowledge-archive/cards/scrap-20261225-photo-to-video-ai.html"
   },
   {
    "id": "mover:CRWV:2026-12-24",
