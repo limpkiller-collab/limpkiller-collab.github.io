@@ -439,12 +439,12 @@ def market_todos(txt: str):
             d, tm = k.date().isoformat(), k.strftime('%H:%M')
         names = '·'.join(clean(r.get('short') or r.get('name')) for r in rows)
         out.append({'id': f"macro:{'+'.join(r['id'] for r in rows)}:{d}", 'app': 'market', 'type': '경제지표 일정', 'date': d, 'time': tm,
-                    't': f"미국 {names} 발표" + ('(예상일)' if any(r.get('estimated') for r in rows) else ''), 'ref': f"macro:{rows[0]['id']}:"})
+                    't': f"미국 {names} 발표 확인" + ('(예상일)' if any(r.get('estimated') for r in rows) else ''), 'ref': f"macro:{rows[0]['id']}:"})
     for r in extract_js_array(txt, 'UPCOMING_DB'):
         d = norm_date(r.get('date'))
         if d and 0 <= days_from_today(d) <= 45:
             out.append({'id': f"earn:{r.get('ticker')}:{d}", 'app': 'market', 'type': '실적 일정', 'date': d, 'time': '',
-                        't': f"{clean(r.get('name'))} 실적 발표" + ('(예상일)' if r.get('estimated') else ''), 'ref': f"earn:{r.get('ticker')}:"})
+                        't': f"{clean(r.get('name'))} 실적 발표 확인" + ('(예상일)' if r.get('estimated') else ''), 'ref': f"earn:{r.get('ticker')}:"})
     return out
 
 
@@ -553,7 +553,7 @@ def recommend_todos(cfg_js: str):
             d = d.replace(year=now.year + 1)
         if 0 <= (d - now).days <= 14:
             out.append({'id': f"rec:{d}:{'m' if '영화' in what else 'b'}", 'app': 'recommend', 'type': '추천 공개', 'date': d.isoformat(),
-                        'time': f'{int(hr):02d}:00' if hr else '', 't': f'{clean(what)} 추천', 'ref': 'rec:'})
+                        'time': f'{int(hr):02d}:00' if hr else '', 't': f'{clean(what)} 추천 확인', 'ref': 'rec:'})
     return out
 
 
