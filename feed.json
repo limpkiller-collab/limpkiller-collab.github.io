@@ -1,34 +1,34 @@
 {
- "checked": "2026-12-26T15:21:00+09:00",
+ "checked": "2026-12-26T15:31:13+09:00",
  "sources": {
   "market": {
    "ok": true,
-   "at": "2026-12-26T15:20:52+09:00",
+   "at": "2026-12-26T15:31:03+09:00",
    "latest": "2026-12-25"
   },
   "realestate": {
    "ok": true,
-   "at": "2026-12-26T15:20:52+09:00",
+   "at": "2026-12-26T15:31:03+09:00",
    "latest": "2026-12-26"
   },
   "archive": {
    "ok": true,
-   "at": "2026-12-26T15:20:52+09:00",
+   "at": "2026-12-26T15:31:03+09:00",
    "latest": "2026-12-26"
   },
   "podcast": {
    "ok": true,
-   "at": "2026-12-26T15:20:52+09:00",
+   "at": "2026-12-26T15:31:03+09:00",
    "latest": "2026-12-26"
   },
   "recommend": {
    "ok": true,
-   "at": "2026-12-26T15:20:52+09:00",
+   "at": "2026-12-26T15:31:03+09:00",
    "latest": "2026-12-26"
   },
   "travel": {
    "ok": true,
-   "at": "2026-12-26T15:20:52+09:00",
+   "at": "2026-12-26T15:31:03+09:00",
    "latest": "2026-12-05"
   }
  },
@@ -38,7 +38,7 @@
    "app": "recommend",
    "type": "추천 공개",
    "date": "2026-12-26",
-   "time": "",
+   "time": "10:00",
    "t": "sam 무제한 책 3권 추천 확인",
    "ref": "rec:"
   },
@@ -50,6 +50,15 @@
    "time": "",
    "t": "미국 의사록 발표 확인(예상일)",
    "ref": "macro:FOMC_MIN:"
+  },
+  {
+   "id": "rec:2027-01-01:m",
+   "app": "recommend",
+   "type": "추천 공개",
+   "date": "2027-01-01",
+   "time": "08:00",
+   "t": "넷플릭스 영화 3편 추천 확인",
+   "ref": "rec:"
   },
   {
    "id": "macro:NFP:2027-01-08",
@@ -264,19 +273,19 @@
     {
      "t": "타인의 이름으로",
      "r": "로튼토마토 평론가 86%",
-     "i": "/recommendations/assets/movie-proxies.jpg",
+     "i": "/library-theater/assets/movie-proxies.jpg",
      "u": "https://www.try4ever.com/blog/proxies-netflix/"
     },
     {
      "t": "우리, 파도처럼",
      "r": "로튼토마토 평론가 91%",
-     "i": "/recommendations/assets/movie-in-waves.jpg",
+     "i": "/library-theater/assets/movie-in-waves.jpg",
      "u": "https://en.wikipedia.org/wiki/In_Waves_(film)"
     },
     {
      "t": "크리스마스에 기적을 만날 확률",
      "r": "로튼토마토 평론가 92%",
-     "i": "/recommendations/assets/movie-tokyo-godfathers.jpg",
+     "i": "/library-theater/assets/movie-tokyo-godfathers.jpg",
      "u": "https://www.rottentomatoes.com/m/tokyo_godfathers"
     }
    ],
@@ -284,19 +293,19 @@
     {
      "t": "워런 버핏의 주주 서한",
      "r": "Yes24 9.5",
-     "i": "/recommendations/assets/book-buffett-shareholder-letters.jpg",
+     "i": "/library-theater/assets/book-buffett-shareholder-letters.jpg",
      "u": "https://www.yes24.com/product/goods/110878515"
     },
     {
      "t": "체공녀 강주룡",
      "r": "Yes24 9.6",
-     "i": "/recommendations/assets/book-chaegongnyeo-gangjuryong.jpg",
+     "i": "/library-theater/assets/book-chaegongnyeo-gangjuryong.jpg",
      "u": "https://www.yes24.com/product/goods/139777068"
     },
     {
      "t": "이 지랄맞음이 쌓여 축제가 되겠지",
      "r": "Yes24 9.6",
-     "i": "/recommendations/assets/book-this-mess-festival.jpg",
+     "i": "/library-theater/assets/book-this-mess-festival.jpg",
      "u": "https://www.yes24.com/product/goods/125676599"
     }
    ]
@@ -416,19 +425,19 @@
     {
      "t": "클리프 부스의 더 뻔뻔한 모험",
      "r": "로튼토마토 평론가 78%",
-     "i": "/recommendations/assets/movie-cliff-booth.jpg",
+     "i": "/library-theater/assets/movie-cliff-booth.jpg",
      "u": "https://www.rottentomatoes.com/m/the_further_mis-adventures_of_cliff_booth"
     },
     {
      "t": "더 드라마",
      "r": "네이버 관람객 8.3점",
-     "i": "/recommendations/assets/movie-the-drama.jpg",
+     "i": "/library-theater/assets/movie-the-drama.jpg",
      "u": "https://www.topstarnews.net/news/articleView.html?idxno=16303093"
     },
     {
      "t": "크로스 2",
      "r": "",
-     "i": "/recommendations/assets/movie-cross-2.jpg",
+     "i": "/library-theater/assets/movie-cross-2.jpg",
      "u": "https://www.diarypoint.com/news/articleView.html?idxno=8402"
     }
    ],
@@ -1380,19 +1389,19 @@
     {
      "t": "호프",
      "r": "로튼토마토 평론가 79%",
-     "i": "/recommendations/assets/movie-hope.jpg",
+     "i": "/library-theater/assets/movie-hope.jpg",
      "u": "http://ottguidekr.blogspot.com/2026/12/hope-na-hong-jin-netflix-guide.html"
     },
     {
      "t": "레이 건",
      "r": "로튼토마토 평론가 90%",
-     "i": "/recommendations/assets/movie-ray-gunn.jpg",
+     "i": "/library-theater/assets/movie-ray-gunn.jpg",
      "u": "https://www.animationmagazine.net/2026/12/ray-gunn-rockets-onto-netflix-with-barrage-of-character-posters-new-pics/"
     },
     {
      "t": "경주기행",
      "r": "네이버 실관람객 8.9점",
-     "i": "/recommendations/assets/movie-gyeongju-trip.jpg",
+     "i": "/library-theater/assets/movie-gyeongju-trip.jpg",
      "u": "https://www.topstarnews.net/news/articleView.html?idxno=16292442"
     }
    ],
@@ -1400,19 +1409,19 @@
     {
      "t": "사랑을 무게로 안 느끼게",
      "r": "네이버 4.63",
-     "i": "/recommendations/assets/book-love-not-weight.jpg",
+     "i": "/library-theater/assets/book-love-not-weight.jpg",
      "u": "https://www.yes24.com/product/goods/124531522"
     },
     {
      "t": "독서의 기술",
      "r": "네이버 4.79",
-     "i": "/recommendations/assets/book-reading-technique.jpg",
+     "i": "/library-theater/assets/book-reading-technique.jpg",
      "u": "https://www.yes24.com/product/goods/192555379"
     },
     {
      "t": "축적과 발산",
      "r": "네이버 5.0",
-     "i": "/recommendations/assets/book-accumulation-radiance.jpg",
+     "i": "/library-theater/assets/book-accumulation-radiance.jpg",
      "u": "https://www.yes24.com/product/goods/189115515"
     }
    ]
@@ -1794,19 +1803,19 @@
     {
      "t": "나이브스 아웃: 웨이크 업 데드 맨",
      "r": "로튼토마토 평론가 92%",
-     "i": "/recommendations/assets/movie-wake-up-dead-man.jpg",
+     "i": "/library-theater/assets/movie-wake-up-dead-man.jpg",
      "u": "https://en.wikipedia.org/wiki/Wake_Up_Dead_Man"
     },
     {
      "t": "이 별에 필요한",
      "r": "로튼토마토 평론가 89%",
-     "i": "/recommendations/assets/movie-lost-in-starlight.jpg",
+     "i": "/library-theater/assets/movie-lost-in-starlight.jpg",
      "u": "https://www.rottentomatoes.com/m/lost_in_starlight"
     },
     {
      "t": "기차의 꿈",
      "r": "로튼토마토 평론가 93%",
-     "i": "/recommendations/assets/movie-train-dreams.jpg",
+     "i": "/library-theater/assets/movie-train-dreams.jpg",
      "u": "https://en.wikipedia.org/wiki/Train_Dreams_(film)"
     }
    ],
@@ -2841,19 +2850,19 @@
     {
      "t": "콜",
      "r": "로튼토마토 평론가 100%",
-     "i": "/recommendations/assets/movie-call.jpg",
+     "i": "/library-theater/assets/movie-call.jpg",
      "u": "https://en.wikipedia.org/wiki/The_Call_(2020_South_Korean_film)"
     },
     {
      "t": "20세기 소녀",
      "r": "로튼토마토 평론가 86%",
-     "i": "/recommendations/assets/movie-20th-century-girl.jpg",
+     "i": "/library-theater/assets/movie-20th-century-girl.jpg",
      "u": "https://www.rottentomatoes.com/m/20th_century_girl"
     },
     {
      "t": "무도실무관",
      "r": "로튼토마토 평론가 83%",
-     "i": "/recommendations/assets/movie-officer-black-belt.jpg",
+     "i": "/library-theater/assets/movie-officer-black-belt.jpg",
      "u": "https://www.edgepedia.org/officer-black-belt"
     }
    ],
@@ -2861,19 +2870,19 @@
     {
      "t": "모래알만 한 진실이라도",
      "r": "네이버 5.0",
-     "i": "/recommendations/assets/book-sand.jpg",
+     "i": "/library-theater/assets/book-sand.jpg",
      "u": "https://www.yes24.com/product/goods/96435613"
     },
     {
      "t": "운명을 바꾸는 초압축 경제 공부",
      "r": "개정증보판은 평점 확인 안 됨",
-     "i": "/recommendations/assets/book-economy.jpg",
+     "i": "/library-theater/assets/book-economy.jpg",
      "u": "https://www.yes24.com/product/goods/154308812"
     },
     {
      "t": "트렌드 코리아 2027",
      "r": "네이버 4.83",
-     "i": "/recommendations/assets/book-trend-korea-2027.jpg",
+     "i": "/library-theater/assets/book-trend-korea-2027.jpg",
      "u": "https://www.yes24.com/product/goods/195842609"
     }
    ]
@@ -3272,19 +3281,19 @@
     {
      "t": "서울의 봄",
      "r": "로튼토마토 평론가 98%",
-     "i": "/recommendations/assets/movie-1212.jpg",
+     "i": "/library-theater/assets/movie-1212.jpg",
      "u": "https://www.rottentomatoes.com/m/1212_the_day"
     },
     {
      "t": "파묘",
      "r": "로튼토마토 평론가 93%",
-     "i": "/recommendations/assets/movie-exhuma.jpg",
+     "i": "/library-theater/assets/movie-exhuma.jpg",
      "u": "https://review.smithlab.co.kr/movie/exhuma/"
     },
     {
      "t": "헤어질 결심",
      "r": "로튼토마토 평론가 94%",
-     "i": "/recommendations/assets/movie-decision-to-leave.jpg",
+     "i": "/library-theater/assets/movie-decision-to-leave.jpg",
      "u": "https://wikitv.co.kr/10466"
     }
    ],
@@ -3546,7 +3555,7 @@
     {
      "t": "워런 버핏 바이블: 완결판",
      "r": "Yes24 9.8",
-     "i": "/recommendations/assets/book-buffett-bible.jpg",
+     "i": "/library-theater/assets/book-buffett-bible.jpg",
      "u": "https://limpkiller-collab.github.io/library-theater/"
     }
    ]

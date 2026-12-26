@@ -311,7 +311,6 @@ def load_archive_items(remote: bool, out_path: pathlib.Path):
 KST = datetime.timezone(datetime.timedelta(hours=9))
 SHELF_API = 'https://script.google.com/macros/s/AKfycbwFI9WzWEei_HaDzSQzoxD1Hh7QrBPyov8S3DH5NcwBBfTkoFfUMAvupGHh23rsAYpfAQ/exec'
 PODCAST_BASE = 'https://limpkiller-collab.github.io/podcast-record/'
-RECOMMEND_BASE = 'https://limpkiller-collab.github.io/recommendations/'  # 포스터와 다음 추천 안내(config.js)만 읽는다
 LIBRARY_URL = 'https://limpkiller-collab.github.io/library-theater/'
 TRAVEL_BASE = 'https://limpkiller-collab.github.io/travel/'
 KEEP_DAYS = 30
@@ -573,7 +572,7 @@ def recommend_posts(rows):
                     continue
                 img = str(r.get('imageUrl') or '')
                 res.append({'t': clean(r.get('title')), 'r': re.sub(r'\s*\([^)]*\)', '', clean(r.get('rating')).split(' · ')[0]),
-                            'i': '/recommendations/' + urllib.parse.quote(img) if img.startswith('assets/') else '',
+                            'i': '/library-theater/' + urllib.parse.quote(img) if img.startswith('assets/') else '',
                             'u': r.get('sourceUrl') if str(r.get('sourceUrl') or '').startswith('http') else LIBRARY_URL})
             return res
         mo, bk = pick('movie'), pick('book')
@@ -585,19 +584,13 @@ def recommend_posts(rows):
     return out
 
 
-def recommend_todos(cfg_js: str):
-    m = re.search(r'NEXT_RECOMMENDATION\s*=\s*"([^"]*)"', cfg_js)
+def recommend_todos():
+    """다음 추천 할 일. 뮤즈의 고정 일정(금 영화, 토 책)으로 계산한다."""
     out, now = [], today_kst()
-    for mo, da, hr, what in re.findall(r'(\d+)월 (\d+)일 \S요일 오전(?: (\d+)시)? (.+?)(?=과 \d+월|이에요|예요|$)', m.group(1) if m else ''):
-        try:
-            d = datetime.date(now.year, int(mo), int(da))
-        except ValueError:
-            continue
-        if (now - d).days > 180:
-            d = d.replace(year=now.year + 1)
-        if 0 <= (d - now).days <= 14:
-            out.append({'id': f"rec:{d}:{'m' if '영화' in what else 'b'}", 'app': 'recommend', 'type': '추천 공개', 'date': d.isoformat(),
-                        'time': f'{int(hr):02d}:00' if hr else '', 't': f'{clean(what)} 추천 확인', 'ref': 'rec:'})
+    for wd, kind, tm, t in ((4, 'm', '08:00', '넷플릭스 영화 3편'), (5, 'b', '10:00', 'sam 무제한 책 3권')):
+        d = now + datetime.timedelta(days=(wd - now.weekday()) % 7)
+        out.append({'id': f'rec:{d}:{kind}', 'app': 'recommend', 'type': '추천 공개', 'date': d.isoformat(),
+                    'time': tm, 't': f'{t} 추천 확인', 'ref': 'rec:'})
     return out
 
 
@@ -651,7 +644,7 @@ def build_posts(prev: dict):
 
     def recommend():
         rows = need(json.loads(fetch_text(SHELF_API + '?sheet=recommendations', 40)), 'recommendations')
-        return recommend_posts(rows), recommend_todos(fetch_text(RECOMMEND_BASE + 'config.js'))
+        return recommend_posts(rows), recommend_todos()
 
     def travel():
         rows = need(travel_rows(fetch_text(TRAVEL_BASE + 'index.html')), 'TRIPS')
