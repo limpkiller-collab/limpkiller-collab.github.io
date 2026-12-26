@@ -1,34 +1,34 @@
 {
- "checked": "2026-12-26T17:00:34+09:00",
+ "checked": "2026-12-26T18:00:35+09:00",
  "sources": {
   "market": {
    "ok": true,
-   "at": "2026-12-26T17:00:27+09:00",
+   "at": "2026-12-26T18:00:29+09:00",
    "latest": "2026-12-25"
   },
   "realestate": {
    "ok": true,
-   "at": "2026-12-26T17:00:27+09:00",
+   "at": "2026-12-26T18:00:29+09:00",
    "latest": "2026-12-26"
   },
   "archive": {
    "ok": true,
-   "at": "2026-12-26T17:00:27+09:00",
+   "at": "2026-12-26T18:00:29+09:00",
    "latest": "2026-12-26"
   },
   "podcast": {
    "ok": true,
-   "at": "2026-12-26T17:00:27+09:00",
+   "at": "2026-12-26T18:00:29+09:00",
    "latest": "2026-12-26"
   },
   "recommend": {
    "ok": true,
-   "at": "2026-12-26T17:00:27+09:00",
+   "at": "2026-12-26T18:00:29+09:00",
    "latest": "2026-12-26"
   },
   "travel": {
    "ok": true,
-   "at": "2026-12-26T17:00:27+09:00",
+   "at": "2026-12-26T18:00:29+09:00",
    "latest": "2026-12-05"
   }
  },
@@ -269,6 +269,25 @@
     "s": "딥다이브",
     "t": "출근길 딥다이브 15분: 워크아웃 4년 연장의 조건, 석유 최고가격 청구서 2조 원",
     "u": "https://open.spotify.com/episode/16mpGbRSh0Kb4rL2KRNvRB",
+    "len": "15분"
+   }
+  },
+  {
+   "id": "pod:0gOwsCvuiWQmcCdbu1hLiV",
+   "app": "podcast",
+   "cat": "know",
+   "ev": 0,
+   "date": "2026-12-26",
+   "when": "딥다이브",
+   "imp": 2,
+   "t": "2027년 전망",
+   "s": "특별편: 2027년 전망",
+   "u": "https://open.spotify.com/episode/0gOwsCvuiWQmcCdbu1hLiV",
+   "go": "Spotify에서 듣기",
+   "ep": {
+    "s": "딥다이브",
+    "t": "출근길 딥다이브 15분 특별편: 2027년 전망",
+    "u": "https://open.spotify.com/episode/0gOwsCvuiWQmcCdbu1hLiV",
     "len": "15분"
    }
   },
