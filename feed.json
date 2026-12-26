@@ -1,34 +1,34 @@
 {
- "checked": "2026-12-26T10:00:36+09:00",
+ "checked": "2026-12-26T11:00:48+09:00",
  "sources": {
   "market": {
    "ok": true,
-   "at": "2026-12-26T10:00:29+09:00",
+   "at": "2026-12-26T11:00:42+09:00",
    "latest": "2026-12-25"
   },
   "realestate": {
    "ok": true,
-   "at": "2026-12-26T10:00:29+09:00",
+   "at": "2026-12-26T11:00:42+09:00",
    "latest": "2026-12-24"
   },
   "archive": {
    "ok": true,
-   "at": "2026-12-26T10:00:29+09:00",
+   "at": "2026-12-26T11:00:42+09:00",
    "latest": "2026-12-26"
   },
   "podcast": {
    "ok": true,
-   "at": "2026-12-26T10:00:29+09:00",
+   "at": "2026-12-26T11:00:42+09:00",
    "latest": "2026-12-26"
   },
   "recommend": {
    "ok": true,
-   "at": "2026-12-26T10:00:29+09:00",
+   "at": "2026-12-26T11:00:42+09:00",
    "latest": "2026-12-26"
   },
   "travel": {
    "ok": true,
-   "at": "2026-12-26T10:00:29+09:00",
+   "at": "2026-12-26T11:00:42+09:00",
    "latest": "2026-12-05"
   }
  },
@@ -169,14 +169,14 @@
    }
   },
   {
-   "id": "rec:2026-12-26:3:0",
+   "id": "rec:2026-12-26:3:3",
    "app": "recommend",
    "cat": "know",
    "ev": 0,
    "date": "2026-12-26",
    "when": "주말 추천",
    "imp": 2,
-   "t": "이번 주말 볼거리 3편",
+   "t": "이번 주말 볼거리 3편과 읽을거리 3권",
    "u": "https://limpkiller-collab.github.io/recommendations/",
    "kind": "shelf",
    "go": "추천 목록",
@@ -200,7 +200,26 @@
      "u": "https://www.rottentomatoes.com/m/tokyo_godfathers"
     }
    ],
-   "bk": []
+   "bk": [
+    {
+     "t": "워런 버핏의 주주 서한",
+     "r": "Yes24 9.5",
+     "i": "/recommendations/assets/book-buffett-shareholder-letters.jpg",
+     "u": "https://www.yes24.com/product/goods/110878515"
+    },
+    {
+     "t": "체공녀 강주룡",
+     "r": "Yes24 9.6",
+     "i": "/recommendations/assets/book-chaegongnyeo-gangjuryong.jpg",
+     "u": "https://www.yes24.com/product/goods/139777068"
+    },
+    {
+     "t": "이 지랄맞음이 쌓여 축제가 되겠지",
+     "r": "Yes24 9.6",
+     "i": "/recommendations/assets/book-this-mess-festival.jpg",
+     "u": "https://www.yes24.com/product/goods/125676599"
+    }
+   ]
   },
   {
    "id": "mv:2026-12-25",
