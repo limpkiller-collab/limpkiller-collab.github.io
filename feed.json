@@ -1,34 +1,34 @@
 {
- "checked": "2026-12-26T08:00:33+09:00",
+ "checked": "2026-12-26T09:00:28+09:00",
  "sources": {
   "market": {
    "ok": true,
-   "at": "2026-12-26T08:00:26+09:00",
+   "at": "2026-12-26T09:00:22+09:00",
    "latest": "2026-12-25"
   },
   "realestate": {
    "ok": true,
-   "at": "2026-12-26T08:00:26+09:00",
+   "at": "2026-12-26T09:00:22+09:00",
    "latest": "2026-12-24"
   },
   "archive": {
    "ok": true,
-   "at": "2026-12-26T08:00:26+09:00",
+   "at": "2026-12-26T09:00:22+09:00",
    "latest": "2026-12-26"
   },
   "podcast": {
    "ok": true,
-   "at": "2026-12-26T08:00:26+09:00",
+   "at": "2026-12-26T09:00:22+09:00",
    "latest": "2026-12-26"
   },
   "recommend": {
    "ok": true,
-   "at": "2026-12-26T08:00:26+09:00",
-   "latest": "2026-12-25"
+   "at": "2026-12-26T09:00:22+09:00",
+   "latest": "2026-12-26"
   },
   "travel": {
    "ok": true,
-   "at": "2026-12-26T08:00:26+09:00",
+   "at": "2026-12-26T09:00:22+09:00",
    "latest": "2026-12-05"
   }
  },
@@ -167,6 +167,40 @@
     "u": "https://open.spotify.com/episode/16mpGbRSh0Kb4rL2KRNvRB",
     "len": "15분"
    }
+  },
+  {
+   "id": "rec:2026-12-26:3:0",
+   "app": "recommend",
+   "cat": "know",
+   "ev": 0,
+   "date": "2026-12-26",
+   "when": "주말 추천",
+   "imp": 2,
+   "t": "이번 주말 볼거리 3편",
+   "u": "https://limpkiller-collab.github.io/recommendations/",
+   "kind": "shelf",
+   "go": "추천 목록",
+   "mo": [
+    {
+     "t": "타인의 이름으로",
+     "r": "로튼토마토 평론가 86%",
+     "i": "/recommendations/assets/movie-proxies.jpg",
+     "u": "https://www.try4ever.com/blog/proxies-netflix/"
+    },
+    {
+     "t": "우리, 파도처럼",
+     "r": "로튼토마토 평론가 91%",
+     "i": "/recommendations/assets/movie-in-waves.jpg",
+     "u": "https://en.wikipedia.org/wiki/In_Waves_(film)"
+    },
+    {
+     "t": "크리스마스에 기적을 만날 확률",
+     "r": "로튼토마토 평론가 92%",
+     "i": "/recommendations/assets/movie-tokyo-godfathers.jpg",
+     "u": "https://www.rottentomatoes.com/m/tokyo_godfathers"
+    }
+   ],
+   "bk": []
   },
   {
    "id": "mv:2026-12-25",
