@@ -521,25 +521,37 @@ def ask_posts(data: dict, now=None):
              'why': '', 'u': REALESTATE_URL, 'kind': 'compare', 'list': lst}]
 
 
-def archive_posts(scraps):
-    by_day = {}
+def archive_posts(scraps, prev_posts=()):
+    """이미 올린 묶음은 id 를 지키고, 그 뒤에 온 카드만 새 글로 낸다. 읽은 카드가 다시 안 읽음이 되지 않게 하려는 것이다."""
+    by_day, old = {}, {}
     for r in scraps:
         d = norm_date(r.get('date'))
         if recent(d) and clean(r.get('title')):
-            by_day.setdefault(d, []).append(r)
+            by_day.setdefault(d, []).append(
+                {'t': clean(r['title']), 's': clean(r.get('summary')), 'i': '/knowledge-archive/' + urllib.parse.quote(r['cover']) if r.get('cover') else '',
+                 'u': abs_url(ARCHIVE_BASE, r.get('file'))})
+    for p in prev_posts:
+        if p.get('app') == 'archive':
+            old.setdefault(p.get('date'), []).append((p['id'], {it.get('u') for it in p.get('list') or [p]}))
     out = []
     for d, rows in by_day.items():
-        lst = [{'t': clean(r['title']), 's': clean(r.get('summary')), 'i': '/knowledge-archive/' + urllib.parse.quote(r['cover']) if r.get('cover') else '',
-                'u': abs_url(ARCHIVE_BASE, r.get('file'))} for r in rows]
-        p = {'app': 'archive', 'cat': 'know', 'ev': 0, 'date': d, 'when': '새 카드', 'imp': 2, 'go': '아카이브'}
-        if len(lst) == 1:
-            p.update({'id': f"arc:{rows[0].get('id')}", 't': lst[0]['t'], 's': lst[0]['s'], 'u': lst[0]['u'], 'go': '카드 열기'})
-            if lst[0]['i']:
-                p.update({'kind': 'photo', 'i': lst[0]['i']})
-        else:
-            # 같은 날 카드가 더 들어오면 id 가 바뀌어 다시 안 읽음이 된다
-            p.update({'id': f'arc:{d}:{len(lst)}', 't': f'새로 담은 지식 카드 {len(lst)}장', 'u': ARCHIVE_BASE, 'kind': 'covers', 'list': lst})
-        out.append(p)
+        groups = []
+        for pid, urls in old.get(d, []):
+            groups.append((pid, [r for r in rows if r['u'] in urls]))
+            rows = [r for r in rows if r['u'] not in urls]
+        if rows:
+            groups.insert(0, ('arc:' + rows[0]['u'].rsplit('/', 1)[-1].removesuffix('.html'), rows))
+        for pid, lst in groups:
+            if not lst:
+                continue
+            p = {'app': 'archive', 'cat': 'know', 'ev': 0, 'date': d, 'when': '새 카드', 'imp': 2, 'go': '아카이브', 'id': pid}
+            if len(lst) == 1:
+                p.update({'t': lst[0]['t'], 's': lst[0]['s'], 'u': lst[0]['u'], 'go': '카드 열기'})
+                if lst[0]['i']:
+                    p.update({'kind': 'photo', 'i': lst[0]['i']})
+            else:
+                p.update({'t': f'새로 담은 지식 카드 {len(lst)}장', 'u': ARCHIVE_BASE, 'kind': 'covers', 'list': lst})
+            out.append(p)
     return out
 
 
@@ -637,7 +649,7 @@ def build_posts(prev: dict):
         return realestate_posts(d, prev_posts) + deal_posts(d) + ask_posts(d), []
 
     def archive():
-        return archive_posts(need(json.loads(fetch_text(ARCHIVE_BASE + 'scraps.json')), 'scraps')), []
+        return archive_posts(need(json.loads(fetch_text(ARCHIVE_BASE + 'scraps.json')), 'scraps'), prev_posts), []
 
     def podcast():
         return podcast_posts(need(json.loads(fetch_text(SHELF_API + '?sheet=episodes', 40)), 'episodes')), []
