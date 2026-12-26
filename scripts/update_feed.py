@@ -478,6 +478,49 @@ def realestate_posts(data: dict, prev_posts):
              'why': f'최근 실거래 {int(latest[5:7])}.{latest[8:]}' if latest else '', 'u': REALESTATE_URL, 'kind': 'compare', 'list': lst}]
 
 
+def deal_posts(data: dict):
+    """그날 처음 확인한 실거래를 하루 한 글로 묶는다. 단지마다 카드 한 장."""
+    eok = lambda v: f'{v / 10000:.2f}'.rstrip('0').rstrip('.') + '억'
+    md = lambda d: f'{int(d[5:7])}.{int(d[8:10])}'
+
+    def diff(v):
+        a = abs(v)
+        return '같은 값' if not v else ('+' if v > 0 else '△') + (eok(a) if a >= 10000 else f'{a:,.0f}만')
+
+    out = []
+    for day in (data.get('deals') or [])[:7]:
+        lst = []
+        for c in day['list'][:20]:
+            rows = [{'m': f"{r['a']}㎡", 'f': f"{r['f']}층", 'p': eok(r['p']), 'd': md(r['d']), 'hi': 1 if r['hi'] else 0, 'dr': 1 if r['dr'] else 0,
+                     'df': None if r['pv'] is None else r['p'] - r['pv'], 'dl': '' if r['pv'] is None else diff(r['p'] - r['pv']),
+                     'pv': '' if r['pv'] is None else f"{md(r['pd'])} {eok(r['pv'])}"} for r in c['rows']]
+            lst.append({'t': clean(c['name']), 'g': clean(c['group']), 'n': c['n'], 'r': rows, 's': c['pts']})
+        if not lst:
+            continue
+        more, high = len(day['list']) - len(lst), sum(r['hi'] for c in lst for r in c['r'])
+        note = ' · '.join(x for x in (f'신고가 {high}건' if high else '', f'많은 순으로 {len(lst)}개 단지만 담았어요' if more > 0 else '') if x)
+        out.append({'id': f"rd:{day['date']}", 'app': 'realestate', 'cat': 'home', 'ev': 2, 'date': day['date'], 'when': '새 실거래', 'imp': 2,
+                    't': f"{len(day['list'])}개 단지에서 새 실거래 {day['n']}건", 's': note, 'why': '', 'u': REALESTATE_URL, 'kind': 'deals', 'list': lst})
+    return out
+
+
+def ask_posts(data: dict, now=None):
+    """토요일 호가 수집을 지난주와 비교한다. 다 모이기 전에는 그날 저녁(19:30)까지 기다렸다가 모인 만큼 올린다."""
+    a, now = data.get('asks'), now or datetime.datetime.now(KST)
+    if not a or not a['list'] or not a['prev'] or (now.date() - datetime.date.fromisoformat(a['date'])).days > 7:
+        return []
+    if a['done'] < a['total'] and now < datetime.datetime.fromisoformat(a['date'] + 'T19:30:00').replace(tzinfo=KST):
+        return []
+    eok = lambda v: f'{v / 10000:.2f}억'
+    lst = [{'t': f"{clean(c['name'])} {clean(c['k'])}", 'd': f"최저 호가 {(c['b'] / c['a'] - 1) * 100:+.2f}%", 'al': eok(c['a']), 'bl': eok(c['b']), 'a': c['a'], 'b': c['b']} for c in a['list']]
+    cover = f"{a['done']}곳" if a['done'] >= a['total'] else f"{a['total']}곳 중 {a['done']}곳"
+    p = datetime.date.fromisoformat(a['prev'])
+    return [{'id': f"ra:{a['date']}", 'app': 'realestate', 'cat': 'home', 'ev': 3, 'date': a['date'], 'when': '주간 호가', 'imp': 2,
+             't': f"최저 호가가 내린 단지 {a['down']}곳, 오른 단지 {a['up']}곳",
+             's': f"주요 단지 {cover}의 매매 호가를 {p.month}월 {p.day}일과 비교했어요. 단지마다 가장 크게 바뀐 평형 하나예요.",
+             'why': '', 'u': REALESTATE_URL, 'kind': 'compare', 'list': lst}]
+
+
 def archive_posts(scraps):
     by_day = {}
     for r in scraps:
@@ -597,7 +640,7 @@ def build_posts(prev: dict):
     def realestate():
         d = json.loads(fetch_text(RE_API, 40))
         need(isinstance(d.get('changes'), list), 'changes')
-        return realestate_posts(d, prev_posts), []
+        return realestate_posts(d, prev_posts) + deal_posts(d) + ask_posts(d), []
 
     def archive():
         return archive_posts(need(json.loads(fetch_text(ARCHIVE_BASE + 'scraps.json')), 'scraps')), []
