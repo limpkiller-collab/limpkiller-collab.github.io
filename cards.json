@@ -17,7 +17,6 @@
     "archive": "https://limpkiller-collab.github.io/knowledge-archive/",
     "library": "https://limpkiller-collab.github.io/library-theater/",
     "podcast": "https://limpkiller-collab.github.io/podcast-record/",
-    "recommend": "https://limpkiller-collab.github.io/recommendations/",
     "travel": "https://limpkiller-collab.github.io/travel/",
     "realestate": "https://limpkiller-collab.github.io/realestate-web/",
     "uiwiki": "https://limpkiller-collab.github.io/ui-wiki/"
@@ -150,13 +149,6 @@
       "desc": "출근길 에피소드 기록",
       "group": "knowledge",
       "short": "팟캐스트"
-    },
-    {
-      "id": "recommend",
-      "name": "도서/영화 추천",
-      "desc": "sam 책과 넷플릭스 영화",
-      "group": "knowledge",
-      "short": "추천"
     },
     {
       "id": "uiwiki",

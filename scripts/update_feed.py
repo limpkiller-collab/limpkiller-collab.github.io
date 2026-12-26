@@ -11,7 +11,7 @@ RE_API = 'https://script.google.com/macros/s/AKfycbzIZg3r3531wxSjnIDr4WhQpyYyjP0
 
 
 def local_projects_root():
-    # .../02-projects/[2026-12]대시보드 홈/output/운영소스/home/update_feed.py
+    # .../02-projects/<대시보드 홈 폴더>/output/운영소스/home/update_feed.py
     if len(H.parents) >= 4 and H.parents[3].name == '02-projects':
         return H.parents[3]
     return None
@@ -311,7 +311,8 @@ def load_archive_items(remote: bool, out_path: pathlib.Path):
 KST = datetime.timezone(datetime.timedelta(hours=9))
 SHELF_API = 'https://script.google.com/macros/s/AKfycbwFI9WzWEei_HaDzSQzoxD1Hh7QrBPyov8S3DH5NcwBBfTkoFfUMAvupGHh23rsAYpfAQ/exec'
 PODCAST_BASE = 'https://limpkiller-collab.github.io/podcast-record/'
-RECOMMEND_BASE = 'https://limpkiller-collab.github.io/recommendations/'
+RECOMMEND_BASE = 'https://limpkiller-collab.github.io/recommendations/'  # 포스터와 다음 추천 안내(config.js)만 읽는다
+LIBRARY_URL = 'https://limpkiller-collab.github.io/library-theater/'
 TRAVEL_BASE = 'https://limpkiller-collab.github.io/travel/'
 KEEP_DAYS = 30
 EMAIL_RE = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
@@ -573,14 +574,14 @@ def recommend_posts(rows):
                 img = str(r.get('imageUrl') or '')
                 res.append({'t': clean(r.get('title')), 'r': re.sub(r'\s*\([^)]*\)', '', clean(r.get('rating')).split(' · ')[0]),
                             'i': '/recommendations/' + urllib.parse.quote(img) if img.startswith('assets/') else '',
-                            'u': r.get('sourceUrl') if str(r.get('sourceUrl') or '').startswith('http') else RECOMMEND_BASE})
+                            'u': r.get('sourceUrl') if str(r.get('sourceUrl') or '').startswith('http') else LIBRARY_URL})
             return res
         mo, bk = pick('movie'), pick('book')
         parts = ([f'볼거리 {len(mo)}편'] if mo else []) + ([f'읽을거리 {len(bk)}권'] if bk else [])
         if parts:
             sep = '과 ' if len(parts) == 2 else ''
             out.append({'id': f'rec:{d}:{len(mo)}:{len(bk)}', 'app': 'recommend', 'cat': 'know', 'ev': 0, 'date': d, 'when': '주말 추천', 'imp': 2,
-                        't': f'이번 주말 {sep.join(parts)}', 'u': RECOMMEND_BASE, 'kind': 'shelf', 'go': '추천 목록', 'mo': mo, 'bk': bk})
+                        't': f'이번 주말 {sep.join(parts)}', 'u': LIBRARY_URL, 'kind': 'shelf', 'go': '서재와 극장 열기', 'mo': mo, 'bk': bk})
     return out
 
 
